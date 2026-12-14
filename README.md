@@ -1,0 +1,50 @@
+# 🗡️ Aventuras en la Tierra Media (Prototipo Web)
+
+Prototipo jugable de librojuego interactivo inspirado en la clásica serie **Middle-earth Quest** (*Aventuras en la Tierra Media*, publicada en España por Timun Mas) y en el sistema de rol **MERP** (*El Señor de los Anillos*, de Joc Internacional).
+
+Combina exploración libre sobre un tablero de casillas hexagonales, control del paso del tiempo (ciclo día/noche), encuentros narrativos ramificados y resolución de combates mediante tiradas porcentuales (`1d100`).
+
+---
+
+## ✨ Características actuales
+
+* **Mapa hexagonal interactivo:** Desplazamiento casilla a casilla (`1A`–`2D`) con validación de casillas adyacentes y animación de ficha.
+* **Sistema de tiempo:** Cada desplazamiento consume minutos según el terreno y actualiza el reloj de campaña (día/noche).
+* **Narrativa en dos niveles:** Textos de localización al entrar en un hexágono y secciones de encuentro con decisiones.
+* **Combate estilo MERP:** Resolución basada en `1d100 + Puntuación de Ataque (PA) - Puntuación de Defensa (PD)` con tabla de críticos simplificada.
+* **Cero instalaciones:** Funciona en un único archivo `index.html` cargando las librerías desde CDN.
+
+---
+
+## 🛠️ Tecnologías utilizadas
+
+* **HTML5 / CSS3 / JavaScript (ES6+):** Interfaz del librojuego, hoja de personaje y lógica de estados.
+* **[Phaser 3](https://phaser.io):** Renderizado del tablero, eventos de ratón/táctiles y animaciones.
+* **[Honeycomb.js](https://abbekeultjes.nl):** Cálculo matemático de coordenadas hexagonales, vértices y distancia entre casillas.
+
+---
+
+## 🚀 Cómo probarlo
+
+### Opción 1: Online (GitHub Pages)
+Si has activado GitHub Pages en este repositorio, puedes jugarlo directamente desde el navegador en:
+`https://github.io`
+
+### Opción 2: En local
+1. Descarga o clona este repositorio.
+2. Haz doble clic sobre el archivo `index.html` para abrirlo en cualquier navegador moderno (Chrome, Firefox, Edge, Safari).
+
+---
+
+## 🗺️ Próximos pasos (Roadmap)
+
+- [ ] Ampliar la cuadrícula a mapas grandes con cámara arrastrable y zoom (estilo *Night of the Nazgûl*).
+- [ ] Añadir sistema de inventario, equipo y objetos especiales.
+- [ ] Separar los datos narrativos y de mapa en archivos `JSON` externos.
+- [ ] Implementar guardado automático de partida mediante `localStorage`.
+
+---
+
+## 📜 Nota legal
+
+Este es un proyecto educativo y sin ánimo de lucro inspirado en las mecánicas de los librojuegos clásicos de los años 80. *El Señor de los Anillos* y la Tierra Media son marcas registradas de sus respectivos propietarios.
