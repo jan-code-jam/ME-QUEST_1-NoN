@@ -368,11 +368,11 @@
           );
 
           // Etiqueta de coordenada (1A, 1B...)
-          scene.add.text(hex.x + offsetX + 34, hex.y + offsetY + 35, coord, {
+          scene.add.text(hex.x + offsetX, hex.y + offsetY + 22, coord, {
             fontSize: "14px",
             fill: "#f5ebd6",
             fontStyle: "bold",
-          });
+          }).setOrigin(0.5);
           // Evento al hacer clic en una casilla
           poligono.on("pointerdown", () => {
             const hexActual = grid.getHex({ col: estado.col, row: estado.row });
@@ -386,8 +386,8 @@
               // Mover la ficha visualmente con animación suave
               scene.tweens.add({
                 targets: fichaJugador,
-                x: hex.x + offsetX + 42,
-                y: hex.y + offsetY + 24,
+                x: hex.x + offsetX,
+                y: hex.y + offsetY,
                 duration: 250,
               });
             } else if (distancia > 1) {
@@ -399,8 +399,8 @@
         // Dibujar ficha del jugador en la casilla inicial (1D)
         const hexInicio = grid.getHex({ col: estado.col, row: estado.row });
         fichaJugador = scene.add.circle(
-          hexInicio.x + offsetX + 42,
-          hexInicio.y + offsetY + 24,
+          hexInicio.x + offsetX,
+          hexInicio.y + offsetY,
           12,
           0xd4a359,
         );
