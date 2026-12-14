@@ -221,8 +221,8 @@
       // 2. ESTADO DEL JUGADOR Y REGLAS TIPO MERP
       // ==========================================
       const estado = {
-        col: 1,
-        row: 3, // Empieza en 1D (col 1, row 3)
+        col: 26,
+        row: 3, // Empieza en 1D (col 26, row 3)
         pv: 35,
         pvMax: 35,
         pa: 45,
@@ -231,8 +231,8 @@
       };
 
       function coordTexto(col, row) {
-        const letras = ["A", "B", "C", "D", "E", "F"];
-        return `${col + 1}${letras[row]}`;
+        const letras = ["A", "B", "C", "D", "E", "F", "G", "H"];
+        return `${27 - col}${letras[row]}`;
       }
 
       function avanzarTiempo(mins) {
@@ -325,8 +325,13 @@
       const { defineHex, Grid, rectangle } = Honeycomb;
 
       // Definimos el tamaño del hexágono y su origen
-      const Hex = defineHex({ dimensions: 48, origin: "topLeft" });
-      const grid = new Grid(Hex, rectangle({ width: 2, height: 4 }));
+      const Hex = defineHex({
+        dimensions: 38,
+        orientation: Honeycomb.Orientation.FLAT,
+        origin: 'topLeft',
+        offset: -1
+      });
+      const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
 
       const config = {
         type: Phaser.AUTO,
@@ -344,6 +349,15 @@
         const offsetX = 110;
         const offsetY = 70;
         let fichaJugador;
+
+        scene.cameras.main.setBounds(0, 0, 1750, 650);
+        scene.cameras.main.centerOn(1550, 260); // Centra la cámara en Bree (1D) al empezar
+        
+        scene.input.on('pointermove', (p) => {
+          if (!p.isDown) return;
+          scene.cameras.main.scrollX -= (p.x - p.prevPosition.x);
+          scene.cameras.main.scrollY -= (p.y - p.prevPosition.y);
+        });
 
         // Dibujar cada hexágono de la cuadrícula de Honeycomb
         grid.forEach((hex) => {
