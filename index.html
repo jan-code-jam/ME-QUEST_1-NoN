@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aventuras en la Tierra Media - Prototipo</title>
+  <!-- Phaser 3 y Honeycomb.js desde CDN -->
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://cdn.jsdelivr.net/npm/honeycomb-grid@4.1.5/dist/honeycomb-grid.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Georgia', serif; }
+    body { margin: 0; display: flex; height: 100vh; background: #1a1815; color: #e8dec8; }
+    #mapa-container { flex: 1.2; position: relative; border-right: 2px solid #4a3f2d; }
+    #panel-libro { flex: 1; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; background: #24201a; }
+    .hud { display: flex; gap: 15px; background: #171410; padding: 12px; border: 1px solid #5c4d35; border-radius: 4px; font-size: 0.95rem; }
+    .hud span strong { color: #d4a359; }
+    h2 { color: #d4a359; border-bottom: 1px solid #4a3f2d; padding-bottom: 8px; margin-top: 16px; }
+    #texto-narrativo { line-height: 1.6; font-size: 1.05rem; margin: 15px 0; }
+    .opciones { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+    button { background: #3b3122; color: #f0e6d2; border: 1px solid #8a6d3b; padding: 10px 14px; cursor: pointer; text-align: left; font-size: 0.95rem; transition: 0.2s; }
+    button:hover { background: #544530; border-color: #d4a359; }
+    #log-combate { background: #14120f; padding: 10px; border-left: 3px solid #9e3b33; font-size: 0.9rem; margin-top: 12px; color: #cfa89e; }
+  </style>
+</head>
+<body>
+
+  <!-- ZONA IZQUIERDA: TABLERO HEXAGONAL PHASER -->
+  <div id="mapa-container"></div>
+
+  <!-- ZONA DERECHA: LIBROJUEGO Y HOJA DE PERSONAJE -->
+  <div id="panel-libro">
+    <div>
+      <div class="hud">
+        <span>❤️ PV: <strong id="stat-pv">35/35</strong></span>
+        <span>⚔️ PA: <strong id="stat-pa">+45</strong></span>
+        <span>🛡️ PD: <strong id="stat-pd">25</strong></span>
+        <span>⏳ Hora: <strong id="stat-hora">08:00 (Día)</strong></span>
+      </div>
+
+      <h2 id="titulo-seccion">1D - El Poney Pisador (Bree)</h2>
+      <div id="texto-narrativo">
+        Haz clic en una casilla hexagonal adyacente en el mapa para explorar la región, o investiga tu ubicación actual.
+      </div>
+      <div id="log-combate" style="display:none;"></div>
+    </div>
+
+    <div class="opciones" id="contenedor-opciones"></div>
+  </div>
+
+<script>
+// ==========================================
+// 1. DATOS DEL LIBROJUEGO (MAPA Y SECCIONES)
+// ==========================================
+const DATOS_MAPA = {
+  "1A": { nombre: "Camino del Este", terreno: 0x4d5e3c, tiempo: 30, desc: "El camino de tierra serpentea hacia las colinas. Huellas de herraduras pesadas marcan el barro.", encuentro: "sec_patrulla" },
+  "1B": { nombre: "Linde del Bosque Viejo", terreno: 0x2d4227, tiempo: 45, desc: "Los árboles se cierran formando una muralla sombría y silenciosa.", encuentro: null },
+  "1C": { nombre: "Puerta Oeste de Bree", terreno: 0x5c5346, tiempo: 15, desc: "Los guardias observan con recelo a todo aquel que sale hacia La Comarca.", encuentro: null },
+  "1D": { nombre: "El Poney Pisador (Bree)", terreno: 0x785a32, tiempo: 15, desc: "El salón común huele a leña y cerveza. Trancos te aguarda junto al hogar.", encuentro: "sec_trancos" },
+  "2A": { nombre: "Colinas de los Túmulos", terreno: 0x474a4f, tiempo: 60, desc: "Una niebla fría cubre los antiguos monolitos de piedra.", encuentro: "sec_tumulario" },
+  "2B": { nombre: "Sendero de los Hobbits", terreno: 0x566b38, tiempo: 30, desc: "Un atajo discreto usado por los viajeros de Los Gamos.", encuentro: null },
+  "2C": { nombre: "Campos de cultivo", terreno: 0x6b7038, tiempo: 30, desc: "Granjas tranquilas rodeadas de setos bajos.", encuentro: null },
+  "2D": { nombre: "Cruces de Caminos", terreno: 0x635744, tiempo: 20, desc: "Un poste indicador señala hacia Hobbiton al oeste y Rivendel al este.", encuentro: null }
+};
+
+const SECCIONES = {
+  "sec_trancos": {
+    titulo: "Encuentro con Trancos",
+    texto: "«Los Jinetes Negros ya han cruzado el Vado», susurra el montaraz. «Debes llegar a Hobbiton antes del anochecer».",
+    opciones: [
+      { texto: "Aceptar la carta y volver al mapa", accion: () => volverAlMapa("Has guardado la carta sellada en tu jubón.") }
+    ]
+  },
+  "sec_patrulla": {
+    titulo: "¡Emboscada en el camino!",
+    texto: "Un espía sureño sale de entre los matorrales con una daga desenvainada.",
+    opciones: [
+      { texto: "⚔️ Combatir (Tabla de Ataque d100)", accion: () => resolverCombate("Espía Sureño", 30, 15, 22) },
+      { texto: "🏃 Huir hacia la casilla anterior (+30 min)", accion: () => { avanzarTiempo(30); volverAlMapa("Logras perderlo entre la maleza."); } }
+    ]
+  },
+  "sec_tumulario": {
+    titulo: "Sombra en la niebla",
+    texto: "Una figura espectral surge de entre las piedras heladas.",
+    opciones: [
+      { texto: "⚔️ Enfundar tu espada y atacar", accion: () => resolverCombate("Espectro de los Túmulos", 45, 20, 30) }
+    ]
+  }
+};
+
+// ==========================================
+// 2. ESTADO DEL JUGADOR Y REGLAS TIPO MERP
+// ==========================================
+const estado = {
+  col: 1, row: 3, // Empieza en 1D (col 1, row 3)
+  pv: 35, pvMax: 35,
+  pa: 45, pd: 25,
+  minutosTotales: 480 // 08:00 AM
+};
+
+function coordTexto(col, row) {
+  const letras = ["A", "B", "C", "D", "E", "F"];
+  return `${col + 1}${letras[row]}`;
+}
+
+function avanzarTiempo(mins) {
+  estado.minutosTotales += mins;
+  const horas = Math.floor((estado.minutosTotales / 60) % 24);
+  const minsResto = estado.minutosTotales % 60;
+  const esNoche = horas >= 20 || horas < 6;
+  document.getElementById("stat-hora").textContent =
+    `${String(horas).padStart(2, '0')}:${String(minsResto).padStart(2, '0')} (${esNoche ? '🌙 Noche' : '☀️ Día'})`;
+}
+
+// Tabla simplificada de combate estilo MERP (1d100 + PA - PD)
+function resolverCombate(nombreEnemigo, enemigoPA, enemigoPD, enemigoPV) {
+  const log = document.getElementById("log-combate");
+  log.style.display = "block";
+
+  const tiradaJugador = Math.floor(Math.random() * 100) + 1;
+  const resultado = tiradaJugador + estado.pa - enemigoPD;
+  let textoLog = `🎲 Tirada: ${tiradaJugador} + ${estado.pa} (PA) - ${enemigoPD} (PD) = <strong>${resultado}</strong>. `;
+
+  if (resultado >= 100) {
+    textoLog += `¡Crítico letal! Derribas al ${nombreEnemigo} de un solo tajo.`;
+    log.innerHTML = textoLog;
+    volverAlMapa(`Has vencido al ${nombreEnemigo}.`);
+  } else if (resultado >= 60) {
+    const dano = Math.floor((resultado - 50) / 2);
+    textoLog += `Hieres al ${nombreEnemigo} (${dano} PV) y huye malherido.`;
+    log.innerHTML = textoLog;
+    volverAlMapa(`El ${nombreEnemigo} escapa tras recibir tu golpe.`);
+  } else {
+    const danoRecibido = Math.floor(Math.random() * 8) + 4;
+    estado.pv = Math.max(0, estado.pv - danoRecibido);
+    document.getElementById("stat-pv").textContent = `${estado.pv}/${estado.pvMax}`;
+    textoLog += `¡Fallas! El ${nombreEnemigo} te hiere por ${danoRecibido} PV.`;
+    log.innerHTML = textoLog;
+  }
+}
+
+function mostrarLocalizacion(coord) {
+  const info = DATOS_MAPA[coord] || { nombre: "Tierras Salvajes", tiempo: 30, desc: "Terreno sin cartografiar.", encuentro: null };
+  document.getElementById("log-combate").style.display = "none";
+  document.getElementById("titulo-seccion").textContent = `${coord} - ${info.nombre}`;
+  document.getElementById("texto-narrativo").textContent = info.desc;
+
+  const cont = document.getElementById("contenedor-opciones");
+  cont.innerHTML = "";
+
+  if (info.encuentro) {
+    const btn = document.createElement("button");
+    btn.textContent = "🔍 Explorar evento en esta casilla";
+    btn.onclick = () => mostrarSeccion(info.encuentro);
+    cont.appendChild(btn);
+  }
+}
+
+function mostrarSeccion(idSeccion) {
+  const sec = SECCIONES[idSeccion];
+  document.getElementById("titulo-seccion").textContent = sec.titulo;
+  document.getElementById("texto-narrativo").textContent = sec.texto;
+  const cont = document.getElementById("contenedor-opciones");
+  cont.innerHTML = "";
+
+  sec.opciones.forEach(op => {
+    const btn = document.createElement("button");
+    btn.textContent = op.texto;
+    btn.onclick = op.accion;
+    cont.appendChild(btn);
+  });
+}
+
+function volverAlMapa(mensajeExtra) {
+  const coord = coordTexto(estado.col, estado.row);
+  mostrarLocalizacion(coord);
+  if (mensajeExtra) {
+    document.getElementById("texto-narrativo").textContent += " " + mensajeExtra;
+  }
+}
+
+// ==========================================
+// 3. MOTOR GRÁFICO: PHASER 3 + HONEYCOMB.JS
+// ==========================================
+const { defineHex, Grid, rectangle } = Honeycomb;
+
+// Definimos el tamaño del hexágono y su origen
+const Hex = defineHex({ dimensions: 48, origin: 'topLeft' });
+const grid = new Grid(Hex, rectangle({ width: 2, height: 4 }));
+
+const config = {
+  type: Phaser.AUTO,
+  parent: 'mapa-container',
+  width: 500,
+  height: 550,
+  backgroundColor: '#1f1c17',
+  scene: { create }
+};
+
+new Phaser.Game(config);
+
+function create() {
+  const scene = this;
+  const offsetX = 110;
+  const offsetY = 70;
+  let fichaJugador;
+
+  // Dibujar cada hexágono de la cuadrícula de Honeycomb
+  grid.forEach(hex => {
+    const coord = coordTexto(hex.col, hex.row);
+    const info = DATOS_MAPA[coord];
+    const colorRelleno = info ? info.terreno : 0x3a352c;
+
+    // Convertir vértices de Honeycomb a puntos para Phaser
+    const puntos = hex.corners.map(p => ({ x: p.x + offsetX, y: p.y + offsetY }));
+    const poligono = scene.add.polygon(0, 0, puntos, colorRelleno).setOrigin(0);
+    poligono.setStrokeStyle(2, 0x14120e);
+
+    // Hacer el hexágono interactivo
+    poligono.setInteractive(new Phaser.Geom.Polygon(puntos), Phaser.Geom.Polygon.Contains);
+
+    // Etiqueta de coordenada (1A, 1B...)
+    scene.add.text(hex.x + offsetX + 34, hex.y + offsetY + 35, coord, {
+	fontSize: '14px', fill: '#f5ebd6', fontStyle: 'bold'
+});
+// Evento al hacer clic en una casilla
+poligono.on('pointerdown', () => {
+const hexActual = grid.getHex({ col: estado.col, row: estado.row });
+// Comprobar distancia usando Honeycomb (1 = casilla adyacente)
+const distancia = grid.distance(hexActual, hex);
+if (distancia === 1) {
+estado.col = hex.col;
+estado.row = hex.row;
+avanzarTiempo(info ? info.tiempo : 30);
+mostrarLocalizacion(coord);
+// Mover la ficha visualmente con animación suave
+scene.tweens.add({
+targets: fichaJugador,
+x: hex.x + offsetX + 42,
+y: hex.y + offsetY + 24,
+duration: 250
+});
+} else if (distancia > 1) {
+document.getElementById("texto-narrativo").textContent = "⚠️ Solo puedes moverte a una casilla adyacente.";
+}
+});
+});
+// Dibujar ficha del jugador en la casilla inicial (1D)
+const hexInicio = grid.getHex({ col: estado.col, row: estado.row });
+fichaJugador = scene.add.circle(hexInicio.x + offsetX + 42, hexInicio.y + offsetY + 24, 12, 0xd4a359);
+fichaJugador.setStrokeStyle(2, 0x000000);
+mostrarLocalizacion("1D");
+}
