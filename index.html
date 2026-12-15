@@ -329,7 +329,7 @@
         dimensions: 38,
         orientation: Honeycomb.Orientation.POINTY,
         origin: 'topLeft',
-        offset: 27
+        offset: 1
       });
       const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
 
@@ -350,7 +350,7 @@
         const offsetY = 70;
         let fichaJugador;
 
-        scene.cameras.main.setBounds(0, 0, 1750, 650);
+        scene.cameras.main.setBounds(0, 0, 2100, 560);
         scene.cameras.main.centerOn(1550, 260); // Centra la cámara en Bree (1D) al empezar
         
         scene.input.on('pointermove', (p) => {
