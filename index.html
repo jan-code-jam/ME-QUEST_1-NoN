@@ -352,7 +352,6 @@
 
         scene.cameras.main.setBounds(0, 0, 2100, 560);
         scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
-        //scene.cameras.main.centerOn(1550, 260); // Centra la cámara en Bree (1D) al empezar
         
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
@@ -388,6 +387,7 @@
             fill: "#f5ebd6",
             fontStyle: "bold",
           }).setOrigin(0.5);
+          
           // Evento al hacer clic en una casilla
           poligono.on("pointerdown", () => {
             const hexActual = grid.getHex({ col: estado.col, row: estado.row });
@@ -411,6 +411,7 @@
             }
           });
         });
+        
         // Dibujar ficha del jugador en la casilla inicial (1D)
         const hexInicio = grid.getHex({ col: estado.col, row: estado.row });
         fichaJugador = scene.add.circle(
