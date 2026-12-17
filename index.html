@@ -324,6 +324,7 @@
       // ==========================================
       const { defineHex, Grid, rectangle } = Honeycomb;
 
+      // ::::: HONEYCOMB ::::: //
       // Definimos el tamaño del hexágono y su origen
       const Hex = defineHex({
         dimensions: 38,
@@ -333,37 +334,65 @@
       });
       const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
 
+      // ::::: PHASER ::::: //
       const config = {
         type: Phaser.AUTO,
         parent: "mapa-container",
-        width: 500,
+        width: 700,
         height: 550,
         backgroundColor: "#1f1c17",
-        scene: { create },
+        scene: { preload, create },
       };
-
+        
       new Phaser.Game(config);
 
+      function preload() {
+        // Phaser descarga el JSON y espera automáticamente antes de llamar a create()
+        this.load.json('mapa', 'datos_mapa.json');
+      };
+      
       function create() {
         const scene = this;
+        /*
         const offsetX = 110;
-        const offsetY = 70;
-        let fichaJugador;
+        const offsetY = 70;*/
 
-        scene.cameras.main.setBounds(0, 0, 2100, 560);
+        const offsetX = 60;
+        const offsetY = 60;
+        
+        let fichaJugador;
+        let arrastrando = false;
+
+        scene.cameras.main.setBounds(0, 0, 2100, 600);
         scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
         
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
+          if (Math.hypot(p.x - p.downX, p.y - p.downY) > 6) arrastrando = true;
           scene.cameras.main.scrollX -= (p.x - p.prevPosition.x);
           scene.cameras.main.scrollY -= (p.y - p.prevPosition.y);
         });
+        scene.input.on('pointerup', () => {
+          setTimeout(() => { arrastrando = false; }, 50);
+        });
+        // Recuperar el JSON ya cargado desde la caché de Phaser
+        DATOS_MAPA = scene.cache.json.get('mapa');
 
         // Dibujar cada hexágono de la cuadrícula de Honeycomb
         grid.forEach((hex) => {
           const coord = coordTexto(hex.col, hex.row);
           const info = DATOS_MAPA[coord];
-          const colorRelleno = info ? info.terreno : 0x3a352c;
+          const colorRelleno = info ? (COLORES_TERRENO[info.tipo] || 0x3a352c) : 0x3a352c;
+
+          const COLORES_TERRENO = {
+            llanura: 0x6b7038,
+            camino:  0x8c734b,
+            bosque:  0x2d4a26,
+            colina:  0x57534a,
+            rio:     0x355c7d,
+            pantano: 0x3b4d3b,
+            pueblo:  0x9e622b
+          };
 
           // Convertir vértices de Honeycomb a puntos para Phaser
           const puntos = hex.corners.map((p) => ({
@@ -383,13 +412,14 @@
 
           // Etiqueta de coordenada (1A, 1B...)
           scene.add.text(hex.x + offsetX, hex.y + offsetY + 22, coord, {
-            fontSize: "14px",
+            fontSize: "11px",
             fill: "#f5ebd6",
             fontStyle: "bold",
           }).setOrigin(0.5);
           
           // Evento al hacer clic en una casilla
-          poligono.on("pointerdown", () => {
+          /*
+          poligono.on("pointerup", () => {
             const hexActual = grid.getHex({ col: estado.col, row: estado.row });
             // Comprobar distancia usando Honeycomb (1 = casilla adyacente)
             const distancia = grid.distance(hexActual, hex);
@@ -409,7 +439,31 @@
               document.getElementById("texto-narrativo").textContent =
                 "⚠️ Solo puedes moverte a una casilla adyacente.";
             }
+          });*/
+
+          poligono.on('pointerup', () => {
+            if (arrastrando) return;
+            const hexActual = grid.getHex({ col: estado.col, row: estado.row });
+        
+            if (sonAdyacentes(hexActual, hex)) {
+              estado.col = hex.col;
+              estado.row = hex.row;
+              avanzarTiempo(info ? info.tiempo : 30);
+              mostrarLocalizacion(coord);
+        
+              scene.tweens.add({
+                targets: fichaJugador,
+                x: hex.x + offsetX,
+                y: hex.y + offsetY,
+                duration: 250
+              });
+            } else if (hexActual !== hex) {
+              document.getElementById("texto-narrativo").textContent =
+                "⚠️ Solo puedes moverte a una casilla adyacente.";
+            }
           });
+        });
+          
         });
         
         // Dibujar ficha del jugador en la casilla inicial (1D)
