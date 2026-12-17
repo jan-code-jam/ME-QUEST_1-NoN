@@ -83,6 +83,28 @@
         margin-top: 12px;
         color: #cfa89e;
       }
+
+      /* Pestañas del panel derecho */
+      .tabs-panel { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid #4a3f2d; padding-bottom: 8px; }
+      .tab-btn { background: #171410; color: #b8a88a; border: 1px solid #4a3f2d; padding: 7px 12px; cursor: pointer; font-size: 0.9rem; border-radius: 4px 4px 0 0; }
+      .tab-btn.activo { background: #3b3122; color: #f0e6d2; border-color: #d4a359; font-weight: bold; }
+  
+      /* Hoja de personaje e inventario */
+      .ficha-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+      .caja-stat { background: #171410; border: 1px solid #5c4d35; padding: 8px; text-align: center; border-radius: 4px; }
+      .caja-stat small { display: block; color: #a8987a; font-size: 0.78rem; }
+      .caja-stat strong { font-size: 1.1rem; color: #d4a359; }
+  
+      .tabla-habilidades { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 14px; background: #171410; }
+      .tabla-habilidades th, .tabla-habilidades td { border: 1px solid #3d3324; padding: 6px 8px; text-align: left; }
+      .tabla-habilidades th { color: #d4a359; background: #1f1b15; }
+      .tabla-habilidades td.num { text-align: center; font-weight: bold; color: #f0e6d2; }
+  
+      .bloque-equipo { background: #171410; border: 1px solid #5c4d35; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 0.9rem; }
+      .bloque-equipo h4 { margin: 0 0 8px 0; color: #d4a359; font-size: 0.95rem; border-bottom: 1px solid #3d3324; padding-bottom: 4px; }
+      .item-fila { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #2e261b; }
+      .btn-mini { padding: 3px 8px; font-size: 0.8rem; background: #2f4225; border-color: #5b8247; }
+      .btn-mini:hover { background: #3f5932; }
     </style>
   </head>
   <body>
@@ -91,24 +113,66 @@
 
     <!-- ZONA DERECHA: LIBROJUEGO Y HOJA DE PERSONAJE -->
     <div id="panel-libro">
-      <div>
-        <div class="hud">
-          <span>❤️ PV: <strong id="stat-pv">35/35</strong></span>
-          <span>⚔️ PA: <strong id="stat-pa">+45</strong></span>
-          <span>🛡️ PD: <strong id="stat-pd">25</strong></span>
-          <span>⏳ Hora: <strong id="stat-hora">08:00 (Día)</strong></span>
-        </div>
-
-        <h2 id="titulo-seccion">1D - El Poney Pisador (Bree)</h2>
-        <div id="texto-narrativo">
-          Haz clic en una casilla hexagonal adyacente en el mapa para explorar
-          la región, o investiga tu ubicación actual.
-        </div>
-        <div id="log-combate" style="display: none"></div>
+    <div>
+      <!-- Barra de estado siempre visible -->
+      <div class="hud">
+        <span>❤️ Resistencia: <strong id="stat-pv">40/40</strong></span>
+        <span>⏳ Tiempo: <strong id="stat-hora">08:00 (Día 1 · ☀️)</strong></span>
+        <span>⭐ P.Exp: <strong id="stat-exp">0</strong></span>
       </div>
 
-      <div class="opciones" id="contenedor-opciones"></div>
+      <!-- Selector de pestañas -->
+      <div class="tabs-panel">
+        <button class="tab-btn activo" id="btn-tab-historia" onclick="cambiarTab('historia')">📖 Historia y Mapa</button>
+        <button class="tab-btn" id="btn-tab-ficha" onclick="cambiarTab('ficha')">🎒 Personaje e Inventario</button>
+      </div>
+
+      <!-- VISTA 1: NARRATIVA -->
+      <div id="vista-historia">
+        <h2 id="titulo-seccion">Cargando mapa...</h2>
+        <div id="info-terreno"></div>
+        <div id="texto-narrativo">Cargando datos de la Tierra Media...</div>
+        <div id="log-combate"></div>
+        <div class="opciones" id="contenedor-opciones"></div>
+      </div>
+
+      <!-- VISTA 2: TARJETA DE IDENTIFICACIÓN DEL PERSONAJE -->
+      <div id="vista-ficha" style="display: none;">
+        <div class="ficha-grid">
+          <div class="caja-stat"><small>Fuerza (F)</small><strong id="ficha-f">10 (+1)</strong></div>
+          <div class="caja-stat"><small>Agilidad (Ag)</small><strong id="ficha-ag">7 (0)</strong></div>
+          <div class="caja-stat"><small>Inteligencia (In)</small><strong id="ficha-in">4 (-1)</strong></div>
+        </div>
+
+        <table class="tabla-habilidades">
+          <thead>
+            <tr>
+              <th>Habilidad</th>
+              <th style="text-align:center;">Puntos Totales</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-habilidades"></tbody>
+        </table>
+
+        <div class="bloque-equipo">
+          <h4>🛡️ Ataviado (Equipado)</h4>
+          <div id="lista-equipado"></div>
+        </div>
+
+        <div class="bloque-equipo">
+          <h4>💰 Cinturón y Bolsa</h4>
+          <div id="info-dinero"></div>
+        </div>
+
+        <div class="bloque-equipo">
+          <h4>🎒 En Mochila / Transportado (<span id="contador-carga">0</span>/<span id="max-carga">10</span>)</h4>
+          <div id="lista-mochila"></div>
+        </div>
+      </div>
     </div>
+  </div>
+
 
     <script>
       // ==========================================
@@ -220,6 +284,7 @@
       // ==========================================
       // 2. ESTADO DEL JUGADOR Y REGLAS TIPO MERP
       // ==========================================
+      /*
       const estado = {
         col: 26,
         row: 3, // Empieza en 1D (col 26, row 3)
@@ -228,7 +293,138 @@
         pa: 45,
         pd: 25,
         minutosTotales: 480, // 08:00 AM
-      };
+      };*/
+
+          // Personaje precreado oficial de Noche de Nazgûl (Página 4)
+    const estado = {
+      col: 26,
+      row: 3,
+      f: 10, bonF: 1,
+      ag: 7, bonAg: 0,
+      in: 4, bonIn: -1,
+      resistenciaMax: 40, // 20 + (2 * Fuerza)
+      danoSufrido: 0,
+      exp: 0,
+      dias: 1,
+      minutosTotales: 480, // 08:00 AM
+      habilidades: {
+        PACC:       { total: 1,  detalle: "0 hab + 1 F" },
+        PAP:        { total: -2, detalle: "0 hab + 0 Ag" },
+        PD:         { total: 0,  detalle: "no + 0 Ag" },
+        Huida:      { total: 0,  detalle: "no + 0 Ag" },
+        General:    { total: 1,  detalle: "1 hab + 0 Ag" },
+        Pericia:    { total: 1,  detalle: "2 hab - 1 In" },
+        Percepcion: { total: 1,  detalle: "2 hab - 1 In" },
+        Magia:      { total: 0,  detalle: "1 hab - 1 In" }
+      },
+      equipado: {
+        armadura: "Ninguna",
+        capa: "Capa de viaje",
+        daga: "Daga plateada (de Trancos)",
+        bolsa: "Cinturón con bolsa"
+      },
+      dinero: { plata: 3, cobre: 0 },
+      mochila: [
+        { id: "espada", nombre: "Espada (+1 daño)", tipo: "arma" },
+        { id: "lembas", nombre: "Comida (Lembas)", tipo: "comida", cantidad: 7 },
+        { id: "hierba", nombre: "Hierba curativa (Athelas)", tipo: "curacion", cantidad: 3 },
+        { id: "mapa",   nombre: "Mapa de la región", tipo: "especial" }
+      ]
+    };
+
+    function cambiarTab(tab) {
+      const esHistoria = tab === 'historia';
+      document.getElementById('vista-historia').style.display = esHistoria ? 'block' : 'none';
+      document.getElementById('vista-ficha').style.display = esHistoria ? 'none' : 'block';
+      document.getElementById('btn-tab-historia').classList.toggle('activo', esHistoria);
+      document.getElementById('btn-tab-ficha').classList.toggle('activo', !esHistoria);
+      if (!esHistoria) renderizarFicha();
+    }
+
+    function actualizarHUD() {
+      const pvActual = Math.max(0, estado.resistenciaMax - estado.danoSufrido);
+      document.getElementById("stat-pv").textContent = `${pvActual}/${estado.resistenciaMax}`;
+      document.getElementById("stat-exp").textContent = estado.exp;
+
+      const horas = Math.floor((estado.minutosTotales / 60) % 24);
+      const minsResto = estado.minutosTotales % 60;
+      const esNoche = horas >= 20 || horas < 6;
+      document.getElementById("stat-hora").textContent =
+        `${String(horas).padStart(2, '0')}:${String(minsResto).padStart(2, '0')} (Día ${estado.dias} · ${esNoche ? '🌙' : '☀️'})`;
+    }
+
+    function renderizarFicha() {
+      // Habilidades
+      const tbody = document.getElementById("tbody-habilidades");
+      tbody.innerHTML = "";
+      for (const [nombre, datos] of Object.entries(estado.habilidades)) {
+        const signo = datos.total > 0 ? `+${datos.total}` : datos.total;
+        tbody.innerHTML += `<tr>
+          <td><strong>${nombre}</strong></td>
+          <td class="num">${signo}</td>
+          <td style="color:#a8987a; font-size:0.8rem;">${datos.detalle}</td>
+        </tr>`;
+      }
+
+      // Equipado
+      document.getElementById("lista-equipado").innerHTML = `
+        <div><strong>Armadura:</strong> ${estado.equipado.armadura}</div>
+        <div><strong>Daga:</strong> ${estado.equipado.daga}</div>
+        <div><strong>Capa:</strong> ${estado.equipado.capa}</div>
+      `;
+
+      // Dinero
+      document.getElementById("info-dinero").textContent =
+        `${estado.dinero.plata} piezas de plata, ${estado.dinero.cobre} piezas de cobre`;
+
+      // Mochila y carga (Máximo = Fuerza)
+      document.getElementById("max-carga").textContent = estado.f;
+      let totalObjetos = 0;
+      const contMochila = document.getElementById("lista-mochila");
+      contMochila.innerHTML = "";
+
+      estado.mochila.forEach((item, idx) => {
+        const cant = item.cantidad || 1;
+        totalObjetos += cant;
+        let botonUso = "";
+        if (item.tipo === "curacion" && cant > 0) {
+          botonUso = `<button class="btn-mini" onclick="usarHierba(${idx})">Usar (2d6)</button>`;
+        } else if (item.tipo === "comida" && cant > 0) {
+          botonUso = `<button class="btn-mini" onclick="comerRacion(${idx})">Comer</button>`;
+        }
+
+        contMochila.innerHTML += `<div class="item-fila">
+          <span>${item.nombre} ${item.cantidad ? `(x${item.cantidad})` : ''}</span>
+          ${botonUso}
+        </div>`;
+      });
+      document.getElementById("contador-carga").textContent = totalObjetos;
+    }
+
+    function usarHierba(idx) {
+      if (estado.danoSufrido <= 0) {
+        alert("No tienes daño sufrido que curar.");
+        return;
+      }
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      const curacion = d1 + d2;
+      estado.danoSufrido = Math.max(0, estado.danoSufrido - curacion);
+      estado.mochila[idx].cantidad--;
+      if (estado.mochila[idx].cantidad <= 0) estado.mochila.splice(idx, 1);
+      actualizarHUD();
+      renderizarFicha();
+      alert(`🌿 Usas una dosis de Athelas (2d6 = ${curacion}). Reduces tu daño sufrido en ${curacion} puntos.`);
+    }
+
+    function comerRacion(idx) {
+      estado.mochila[idx].cantidad--;
+      if (estado.mochila[idx].cantidad <= 0) estado.mochila.splice(idx, 1);
+      actualizarHUD();
+      renderizarFicha();
+      alert("🍞 Consumes una ración de lembas.");
+    }
+
 
       function coordTexto(col, row) {
         const letras = ["A", "B", "C", "D", "E", "F", "G", "H"];
