@@ -615,30 +615,6 @@
             fill: "#f5ebd6",
             fontStyle: "bold",
           }).setOrigin(0.5);
-          
-          // Evento al hacer clic en una casilla
-          /*
-          poligono.on("pointerup", () => {
-            const hexActual = grid.getHex({ col: estado.col, row: estado.row });
-            // Comprobar distancia usando Honeycomb (1 = casilla adyacente)
-            const distancia = grid.distance(hexActual, hex);
-            if (distancia === 1) {
-              estado.col = hex.col;
-              estado.row = hex.row;
-              avanzarTiempo(info ? info.tiempo : 30);
-              mostrarLocalizacion(coord);
-              // Mover la ficha visualmente con animación suave
-              scene.tweens.add({
-                targets: fichaJugador,
-                x: hex.x + offsetX,
-                y: hex.y + offsetY,
-                duration: 250,
-              });
-            } else if (distancia > 1) {
-              document.getElementById("texto-narrativo").textContent =
-                "⚠️ Solo puedes moverte a una casilla adyacente.";
-            }
-          });*/
 
           poligono.on('pointerup', () => {
             if (arrastrando) return;
@@ -672,7 +648,10 @@
           0xd4a359,
         );
         fichaJugador.setStrokeStyle(2, 0x000000);
-        mostrarLocalizacion("1D");
+        //mostrarLocalizacion("1D");
+        
+        actualizarHUD(); // <-- Aquí, al final de create()
+        mostrarLocalizacion(coordTexto(estado.col, estado.row));
       }
     </script>
   </body>
