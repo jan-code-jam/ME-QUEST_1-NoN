@@ -114,7 +114,7 @@
       // ==========================================
       // 1. DATOS DEL LIBROJUEGO (MAPA Y SECCIONES)
       // ==========================================
-      const DATOS_MAPA = {
+      let DATOS_MAPA = {
         "1A": {
           nombre: "Camino del Este",
           terreno: 0x4d5e3c,
@@ -235,6 +235,10 @@
         return `${27 - col}${letras[row]}`;
       }
 
+      function sonAdyacentes(hexA, hexB) {
+        return grid.distance(hexA, hexB) === 1;
+      }
+
       function avanzarTiempo(mins) {
         estado.minutosTotales += mins;
         const horas = Math.floor((estado.minutosTotales / 60) % 24);
@@ -333,6 +337,15 @@
         offset: 1
       });
       const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
+      const COLORES_TERRENO = {
+        llanura: 0x6b7038,
+        camino: 0x8c734b,
+        bosque: 0x2d4a26,
+        colina: 0x57534a,
+        rio: 0x355c7d,
+        pantano: 0x3b4d3b,
+        pueblo: 0x9e622b
+      };
 
       // ::::: PHASER ::::: //
       const config = {
@@ -383,16 +396,6 @@
           const coord = coordTexto(hex.col, hex.row);
           const info = DATOS_MAPA[coord];
           const colorRelleno = info ? (COLORES_TERRENO[info.tipo] || 0x3a352c) : 0x3a352c;
-
-          const COLORES_TERRENO = {
-            llanura: 0x6b7038,
-            camino:  0x8c734b,
-            bosque:  0x2d4a26,
-            colina:  0x57534a,
-            rio:     0x355c7d,
-            pantano: 0x3b4d3b,
-            pueblo:  0x9e622b
-          };
 
           // Convertir vértices de Honeycomb a puntos para Phaser
           const puntos = hex.corners.map((p) => ({
@@ -462,8 +465,6 @@
                 "⚠️ Solo puedes moverte a una casilla adyacente.";
             }
           });
-        });
-          
         });
         
         // Dibujar ficha del jugador en la casilla inicial (1D)
