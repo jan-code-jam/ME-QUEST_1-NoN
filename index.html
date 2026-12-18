@@ -442,6 +442,7 @@
         const esNoche = horas >= 20 || horas < 6;
         document.getElementById("stat-hora").textContent =
           `${String(horas).padStart(2, "0")}:${String(minsResto).padStart(2, "0")} (${esNoche ? "🌙 Noche" : "☀️ Día"})`;
+        actualizarHUD();
       }
 
       // Tabla simplificada de combate estilo MERP (1d100 + PA - PD)
@@ -650,7 +651,7 @@
         fichaJugador.setStrokeStyle(2, 0x000000);
         //mostrarLocalizacion("1D");
         
-        actualizarHUD(); // <-- Aquí, al final de create()
+        actualizarHUD();
         mostrarLocalizacion(coordTexto(estado.col, estado.row));
       }
     </script>
