@@ -22,6 +22,11 @@
         flex: 1.2;
         position: relative;
         border-right: 2px solid #4a3f2d;
+        min-width: 0;
+        overflow: hidden;
+      }
+      #mapa-container canvas {
+        display: block;
       }
       #panel-libro {
         flex: 1;
@@ -580,6 +585,11 @@
 
         scene.cameras.main.setBounds(0, 0, 2100, 600);
         scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
+
+          // Ajusta el tamaño de la cámara si cambia el tamaño de la ventana
+        scene.scale.on('resize', (gameSize) => {
+          scene.cameras.main.setSize(gameSize.width, gameSize.height);
+        });
         
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
