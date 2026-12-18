@@ -34,18 +34,20 @@ Si has activado GitHub Pages en este repositorio, puedes jugarlo directamente de
 1. Descarga o clona este repositorio.
 2. Haz doble clic sobre el archivo `index.html` para abrirlo en cualquier navegador moderno (Chrome, Firefox, Edge, Safari).
 
+> Nota: El mapa necesita acceso a internet para cargar Phaser y Honeycomb desde sus CDNs. Puedes servir también el repositorio con un servidor local si el navegador bloquea recursos externos.
+
 ---
 
 ## 🗺️ Próximos pasos (Roadmap)
 
 - [X] Ampliar la cuadrícula a mapas grandes con cámara arrastrable y zoom (estilo *Night of the Nazgûl*).
 - [X] Añadir sistema de inventario, equipo y objetos especiales.
-- [ ] Separar los datos narrativos y de mapa en archivos `JSON` externos.
+- [X] Separar los datos narrativos y de mapa en archivos `JSON` externos.
 - [ ] Implementar guardado automático de partida mediante `localStorage`.
 
 ---
 ## Game Assets (ficheros con los datos del juego)
-* **datos_mapa.json**: Las 216 casillas (1A–27H) con terreno, tiempos y texto de ubicación.
+* **datos_mapa.json**: Casillas cartografiadas actualmente con terreno, tiempos y texto de ubicación.
 * **encuentros.json**: Las secciones narrativas (100–455). Si es un combate, solo guarda "enemigo_id": "oso_104"; si es una tienda, solo guarda "tienda_id": "tienda_446".
 * **enemigos.json**: Catálogo de criaturas, PNJ hostiles, grupos y enemigos aleatorios (2d6).
 * **objetos.json**: Catálogo maestro de todos los objetos del juego (armas, armaduras, consumibles, equipo y especiales) con sus bonificadores.

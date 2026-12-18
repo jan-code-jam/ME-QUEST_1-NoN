@@ -2,6 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
     <title>Aventuras en la Tierra Media - Prototipo</title>
     <!-- Phaser 3 y Honeycomb.js desde CDN -->
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.js"></script>
@@ -14,6 +15,7 @@
       body {
         margin: 0;
         display: flex;
+        min-height: 100vh;
         height: 100vh;
         background: #1a1815;
         color: #e8dec8;
@@ -30,15 +32,16 @@
       }
       #panel-libro {
         flex: 1;
+        min-width: 340px;
         padding: 24px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
         overflow-y: auto;
         background: #24201a;
       }
       .hud {
         display: flex;
+        flex-wrap: wrap;
         gap: 15px;
         background: #171410;
         padding: 12px;
@@ -74,11 +77,21 @@
         cursor: pointer;
         text-align: left;
         font-size: 0.95rem;
-        transition: 0.2s;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
       }
       button:hover {
         background: #544530;
         border-color: #d4a359;
+      }
+      button:focus-visible {
+        outline: 2px solid #d4a359;
+        outline-offset: 2px;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
       }
       #log-combate {
         background: #14120f;
@@ -90,9 +103,30 @@
       }
 
       /* Pestañas del panel derecho */
-      .tabs-panel { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid #4a3f2d; padding-bottom: 8px; }
-      .tab-btn { background: #171410; color: #b8a88a; border: 1px solid #4a3f2d; padding: 7px 12px; cursor: pointer; font-size: 0.9rem; border-radius: 4px 4px 0 0; }
-      .tab-btn.activo { background: #3b3122; color: #f0e6d2; border-color: #d4a359; font-weight: bold; }
+      .tabs-panel {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #4a3f2d;
+        padding-bottom: 8px;
+      }
+      .tab-btn {
+        background: #171410;
+        color: #b8a88a;
+        border: 1px solid #4a3f2d;
+        padding: 7px 12px;
+        cursor: pointer;
+        text-align: center;
+        font-size: 0.9rem;
+        border-radius: 4px 4px 0 0;
+      }
+      .tab-btn.activo {
+        background: #3b3122;
+        color: #f0e6d2;
+        border-color: #d4a359;
+        font-weight: bold;
+      }
   
       /* Hoja de personaje e inventario */
       .ficha-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -107,9 +141,52 @@
   
       .bloque-equipo { background: #171410; border: 1px solid #5c4d35; padding: 10px; border-radius: 4px; margin-bottom: 12px; font-size: 0.9rem; }
       .bloque-equipo h4 { margin: 0 0 8px 0; color: #d4a359; font-size: 0.95rem; border-bottom: 1px solid #3d3324; padding-bottom: 4px; }
-      .item-fila { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px dashed #2e261b; }
+      .item-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border-bottom: 1px dashed #2e261b; }
       .btn-mini { padding: 3px 8px; font-size: 0.8rem; background: #2f4225; border-color: #5b8247; }
       .btn-mini:hover { background: #3f5932; }
+      #log-combate:empty {
+        display: none;
+      }
+
+      @media (max-width: 900px) {
+        body {
+          height: auto;
+          min-height: 100vh;
+          flex-direction: column;
+        }
+        #mapa-container {
+          flex: none;
+          width: 100%;
+          height: 55vh;
+          min-height: 360px;
+          border-right: 0;
+          border-bottom: 2px solid #4a3f2d;
+        }
+        #panel-libro {
+          flex: none;
+          min-width: 0;
+          min-height: 45vh;
+        }
+      }
+
+      @media (max-width: 520px) {
+        #panel-libro {
+          padding: 16px;
+        }
+        .hud {
+          gap: 8px;
+        }
+        .ficha-grid {
+          grid-template-columns: 1fr;
+        }
+        .tab-btn {
+          flex: 1;
+        }
+        #mapa-container {
+          height: 48vh;
+          min-height: 300px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -127,9 +204,9 @@
       </div>
 
       <!-- Selector de pestañas -->
-      <div class="tabs-panel">
-        <button class="tab-btn activo" id="btn-tab-historia" onclick="cambiarTab('historia')">📖 Historia y Mapa</button>
-        <button class="tab-btn" id="btn-tab-ficha" onclick="cambiarTab('ficha')">🎒 Personaje e Inventario</button>
+      <div class="tabs-panel" role="tablist" aria-label="Panel de juego">
+        <button class="tab-btn activo" id="btn-tab-historia" type="button" role="tab" aria-selected="true" aria-controls="vista-historia" onclick="cambiarTab('historia')">📖 Historia y Mapa</button>
+        <button class="tab-btn" id="btn-tab-ficha" type="button" role="tab" aria-selected="false" aria-controls="vista-ficha" onclick="cambiarTab('ficha')">🎒 Personaje e Inventario</button>
       </div>
 
       <!-- VISTA 1: NARRATIVA -->
@@ -183,64 +260,10 @@
       // ==========================================
       // 1. DATOS DEL LIBROJUEGO (MAPA Y SECCIONES)
       // ==========================================
-      let DATOS_MAPA = {
-        "1A": {
-          nombre: "Camino del Este",
-          terreno: 0x4d5e3c,
-          tiempo: 30,
-          desc: "El camino de tierra serpentea hacia las colinas. Huellas de herraduras pesadas marcan el barro.",
-          encuentro: "sec_patrulla",
-        },
-        "1B": {
-          nombre: "Linde del Bosque Viejo",
-          terreno: 0x2d4227,
-          tiempo: 45,
-          desc: "Los árboles se cierran formando una muralla sombría y silenciosa.",
-          encuentro: null,
-        },
-        "1C": {
-          nombre: "Puerta Oeste de Bree",
-          terreno: 0x5c5346,
-          tiempo: 15,
-          desc: "Los guardias observan con recelo a todo aquel que sale hacia La Comarca.",
-          encuentro: null,
-        },
-        "1D": {
-          nombre: "El Poney Pisador (Bree)",
-          terreno: 0x785a32,
-          tiempo: 15,
-          desc: "El salón común huele a leña y cerveza. Trancos te aguarda junto al hogar.",
-          encuentro: "sec_trancos",
-        },
-        "2A": {
-          nombre: "Colinas de los Túmulos",
-          terreno: 0x474a4f,
-          tiempo: 60,
-          desc: "Una niebla fría cubre los antiguos monolitos de piedra.",
-          encuentro: "sec_tumulario",
-        },
-        "2B": {
-          nombre: "Sendero de los Hobbits",
-          terreno: 0x566b38,
-          tiempo: 30,
-          desc: "Un atajo discreto usado por los viajeros de Los Gamos.",
-          encuentro: null,
-        },
-        "2C": {
-          nombre: "Campos de cultivo",
-          terreno: 0x6b7038,
-          tiempo: 30,
-          desc: "Granjas tranquilas rodeadas de setos bajos.",
-          encuentro: null,
-        },
-        "2D": {
-          nombre: "Cruces de Caminos",
-          terreno: 0x635744,
-          tiempo: 20,
-          desc: "Un poste indicador señala hacia Hobbiton al oeste y Rivendel al este.",
-          encuentro: null,
-        },
-      };
+      let DATOS_MAPA = [];
+      let ENCUENTROS = [];
+      let ENEMIGOS = [];
+      let TIENDAS = [];
 
       const SECCIONES = {
         sec_trancos: {
@@ -307,6 +330,8 @@
       f: 10, bonF: 1,
       ag: 7, bonAg: 0,
       in: 4, bonIn: -1,
+    pa: 45,
+    pd: 10,
       resistenciaMax: 40, // 20 + (2 * Fuerza)
       danoSufrido: 0,
       exp: 0,
@@ -343,7 +368,19 @@
       document.getElementById('vista-ficha').style.display = esHistoria ? 'none' : 'block';
       document.getElementById('btn-tab-historia').classList.toggle('activo', esHistoria);
       document.getElementById('btn-tab-ficha').classList.toggle('activo', !esHistoria);
+      document.getElementById('btn-tab-historia').setAttribute('aria-selected', String(esHistoria));
+      document.getElementById('btn-tab-ficha').setAttribute('aria-selected', String(!esHistoria));
       if (!esHistoria) renderizarFicha();
+    }
+
+    function obtenerHora() {
+      const diaActual = Math.floor(estado.minutosTotales / 1440) + 1;
+      const minutosDelDia = estado.minutosTotales % 1440;
+      const horas = Math.floor(minutosDelDia / 60);
+      const minutos = minutosDelDia % 60;
+      const esNoche = horas >= 20 || horas < 6;
+      estado.dias = diaActual;
+      return { horas, minutos, esNoche };
     }
 
     function actualizarHUD() {
@@ -351,11 +388,9 @@
       document.getElementById("stat-pv").textContent = `${pvActual}/${estado.resistenciaMax}`;
       document.getElementById("stat-exp").textContent = estado.exp;
 
-      const horas = Math.floor((estado.minutosTotales / 60) % 24);
-      const minsResto = estado.minutosTotales % 60;
-      const esNoche = horas >= 20 || horas < 6;
+      const { horas, minutos, esNoche } = obtenerHora();
       document.getElementById("stat-hora").textContent =
-        `${String(horas).padStart(2, '0')}:${String(minsResto).padStart(2, '0')} (${esNoche ? 'Noche' : 'Día'} · ${estado.dias} · ${esNoche ? '🌙' : '☀️'})`;
+        `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')} (${esNoche ? 'Noche' : 'Día'} ${estado.dias} · ${esNoche ? '🌙' : '☀️'})`;
     }
 
     function renderizarFicha() {
@@ -442,11 +477,6 @@
 
       function avanzarTiempo(mins) {
         estado.minutosTotales += mins;
-        const horas = Math.floor((estado.minutosTotales / 60) % 24);
-        const minsResto = estado.minutosTotales % 60;
-        const esNoche = horas >= 20 || horas < 6;
-        document.getElementById("stat-hora").textContent =
-          `${String(horas).padStart(2, "0")}:${String(minsResto).padStart(2, "0")} (${esNoche ? "🌙 Noche" : "☀️ Día"})`;
         actualizarHUD();
       }
 
@@ -470,38 +500,132 @@
           volverAlMapa(`El ${nombreEnemigo} escapa tras recibir tu golpe.`);
         } else {
           const danoRecibido = Math.floor(Math.random() * 8) + 4;
-          estado.pv = Math.max(0, estado.pv - danoRecibido);
-          document.getElementById("stat-pv").textContent =
-            `${estado.pv}/${estado.pvMax}`;
+          estado.danoSufrido = Math.min(
+            estado.resistenciaMax,
+            estado.danoSufrido + danoRecibido,
+          );
+          actualizarHUD();
           textoLog += `¡Fallas! El ${nombreEnemigo} te hiere por ${danoRecibido} PV.`;
           log.innerHTML = textoLog;
         }
       }
 
-      const info = DATOS_MAPA.find(item => item.coord === coord) || {
+      function mostrarLocalizacion(coord) {
+        const info = DATOS_MAPA.find((item) => item.coord === coord) || {
           nombre: "Tierras Salvajes",
+          tipo: "llanura",
           tiempo: 30,
-          desc: "Terreno sin cartografiar.",
-          encuentro: null,
+          texto: "Terreno sin cartografiar.",
+          opciones: [],
         };
         document.getElementById("log-combate").style.display = "none";
+        document.getElementById("log-combate").textContent = "";
         document.getElementById("titulo-seccion").textContent =
           `${coord} - ${info.nombre}`;
-        document.getElementById("texto-narrativo").textContent = info.desc;
+        document.getElementById("texto-narrativo").textContent = info.texto;
+        document.getElementById("info-terreno").textContent =
+          `Terreno: ${info.tipo || "llanura"} · Viaje: ${info.tiempo || 30} min`;
 
         const cont = document.getElementById("contenedor-opciones");
         cont.innerHTML = "";
 
-        if (info.encuentro) {
+        if (Array.isArray(info.opciones) && info.opciones.length > 0) {
+          info.opciones.forEach((opcion) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = opcion.texto;
+            btn.onclick = () => {
+              if (!opcion.destino || opcion.destino === "mapa") {
+                volverAlMapa();
+              } else {
+                mostrarEncuentro(opcion.destino);
+              }
+            };
+            cont.appendChild(btn);
+          });
+        } else if (info.encuentro) {
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.textContent = "🔍 Explorar evento en esta casilla";
           btn.onclick = () => mostrarSeccion(info.encuentro);
           cont.appendChild(btn);
         }
       }
 
+      function mostrarEncuentro(idSeccion) {
+        const encuentro = ENCUENTROS.find((item) => item.id === idSeccion);
+        if (encuentro) {
+          document.getElementById("titulo-seccion").textContent = encuentro.titulo;
+          document.getElementById("texto-narrativo").textContent = encuentro.texto;
+
+          const cont = document.getElementById("contenedor-opciones");
+          cont.innerHTML = "";
+
+          if (encuentro.rangos && encuentro.rangos.length > 0) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = `🎲 Tirar 2d6 + ${encuentro.habilidad || "habilidad"}`;
+            btn.onclick = () => resolverEncuentroConRango(encuentro);
+            cont.appendChild(btn);
+          }
+
+          if (encuentro.tipo === "tienda") {
+            const tienda = encuentro.tienda;
+            if (tienda) {
+              const stock = TIENDAS.find((item) => item.id === tienda.tienda_id);
+              if (stock) {
+                document.getElementById("texto-narrativo").textContent =
+                  `${encuentro.texto}\n\nLa tienda ofrece ${stock.nombre || "mercancías"}.`;
+              }
+            }
+          }
+
+          (encuentro.opciones || []).forEach((opcion) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = opcion.texto;
+            btn.onclick = () => {
+              if (!opcion.destino || opcion.destino === "mapa") volverAlMapa();
+              else mostrarEncuentro(opcion.destino);
+            };
+            cont.appendChild(btn);
+          });
+        } else {
+          mostrarSeccion(idSeccion);
+        }
+      }
+
+      function resolverEncuentroConRango(encuentro) {
+        const d1 = Math.floor(Math.random() * 6) + 1;
+        const d2 = Math.floor(Math.random() * 6) + 1;
+        const bonificacion = estado.habilidades[encuentro.habilidad]?.total || 0;
+        const resultado = d1 + d2 + bonificacion;
+        const rango = encuentro.rangos.find(
+          (item) =>
+            resultado >= (item.min ?? 2) &&
+            resultado <= (item.max ?? 999),
+        );
+
+        if (!rango) {
+          document.getElementById("texto-narrativo").textContent =
+            `🎲 ${d1}+${d2}${bonificacion >= 0 ? "+" : ""}${bonificacion} = ${resultado}. Ningún resultado coincide.`;
+          return;
+        }
+
+        document.getElementById("texto-narrativo").textContent =
+          `🎲 ${d1}+${d2}${bonificacion >= 0 ? "+" : ""}${bonificacion} = ${resultado}.`;
+        if (rango.destino === "mapa") volverAlMapa();
+        else mostrarEncuentro(rango.destino);
+      }
       function mostrarSeccion(idSeccion) {
         const sec = SECCIONES[idSeccion];
+        if (!sec) {
+          document.getElementById("titulo-seccion").textContent = "Sección no disponible";
+          document.getElementById("texto-narrativo").textContent =
+            "Esta sección todavía no está preparada.";
+          document.getElementById("contenedor-opciones").innerHTML = "";
+          return;
+        }
         document.getElementById("titulo-seccion").textContent = sec.titulo;
         document.getElementById("texto-narrativo").textContent = sec.texto;
         const cont = document.getElementById("contenedor-opciones");
@@ -527,7 +651,13 @@
       // ==========================================
       // 3. MOTOR GRÁFICO: PHASER 3 + HONEYCOMB.JS
       // ==========================================
-      const { defineHex, Grid, rectangle } = Honeycomb;
+      if (typeof Phaser === "undefined" || typeof Honeycomb === "undefined") {
+        document.getElementById("titulo-seccion").textContent =
+          "No se pudo cargar el motor gráfico";
+        document.getElementById("texto-narrativo").textContent =
+          "Comprueba tu conexión e intenta cargar la página de nuevo.";
+      } else {
+        const { defineHex, Grid, rectangle } = Honeycomb;
 
       // ::::: HONEYCOMB ::::: //
       // Definimos el tamaño del hexágono y su origen
@@ -566,30 +696,19 @@
       new Phaser.Game(config);
 
       function preload() {
-        // Phaser descarga el JSON y espera automáticamente antes de llamar a create()
         this.load.json('mapa', 'datos_mapa.json');
+        this.load.json('encuentros', 'encuentros.json');
+        this.load.json('enemigos', 'enemigos.json');
+        this.load.json('tiendas', 'tiendas.json');
       };
       
       function create() {
         const scene = this;
-        /*
-        const offsetX = 110;
-        const offsetY = 70;*/
-
         const offsetX = 60;
         const offsetY = 60;
         
         let fichaJugador;
         let arrastrando = false;
-
-        //scene.cameras.main.setBounds(0, 0, 2100, 600);
-        //scene.cameras.main.setBounds(0, 0, ANCHO_MAPA, ALTO_MAPA);
-        //scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
-        /*
-        // Ajusta el tamaño de la cámara si cambia el tamaño de la ventana
-        scene.scale.on('resize', (gameSize) => {
-          scene.cameras.main.setSize(gameSize.width, gameSize.height);
-        });*/
 
         const cam = this.cameras.main;
         const limites = { ancho: 1860, alto: 560 };
@@ -602,7 +721,7 @@
         cam.centerOn(limites.ancho, limites.alto / 2);
         this.scale.on("resize", ajustar);
         
-        // Dran and Drop para panning en el mapa
+        // Arrastre para desplazar la cámara sobre el mapa.
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
           if (Math.hypot(p.x - p.downX, p.y - p.downY) > 6) arrastrando = true;
@@ -619,9 +738,10 @@
         scene.input.on('pointerup', () => {
           setTimeout(() => { arrastrando = false; }, 50);
         });
-        // Recuperar el JSON ya cargado desde la caché de Phaser
         DATOS_MAPA = scene.cache.json.get('mapa');
-        //datos.forEach(c => DATOS_MAPA[c.coord] = c);
+        ENCUENTROS = scene.cache.json.get('encuentros') || [];
+        ENEMIGOS = scene.cache.json.get('enemigos') || [];
+        TIENDAS = scene.cache.json.get('tiendas') || [];
 
         // Dibujar cada hexágono de la cuadrícula de Honeycomb
         grid.forEach((hex) => {
@@ -684,10 +804,10 @@
           0xd4a359,
         );
         fichaJugador.setStrokeStyle(2, 0x000000);
-        //mostrarLocalizacion("1D");
         
         actualizarHUD();
         mostrarLocalizacion(coordTexto(estado.col, estado.row));
+      }
       }
     </script>
   </body>
