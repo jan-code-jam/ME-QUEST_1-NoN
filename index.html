@@ -583,13 +583,25 @@
         let fichaJugador;
         let arrastrando = false;
 
-        scene.cameras.main.setBounds(0, 0, 2100, 600);
-        scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
-
-          // Ajusta el tamaño de la cámara si cambia el tamaño de la ventana
+        //scene.cameras.main.setBounds(0, 0, 2100, 600);
+        //scene.cameras.main.setBounds(0, 0, ANCHO_MAPA, ALTO_MAPA);
+        //scene.cameras.main.centerOn(2004, 260); // Centra la cámara en Bree (1D) al empezar
+        /*
+        // Ajusta el tamaño de la cámara si cambia el tamaño de la ventana
         scene.scale.on('resize', (gameSize) => {
           scene.cameras.main.setSize(gameSize.width, gameSize.height);
-        });
+        });*/
+
+        const cam = this.cameras.main;
+        const limites = { ancho: 1860, alto: 560 };
+        cam.setBounds(0, 0, limites.ancho, limites.alto);
+        const ajustar = () => {
+          cam.setSize(this.scale.width, this.scale.height);
+          cam.setZoom(Math.max(1, this.scale.width / limites.ancho, this.scale.height / limites.alto));
+        };
+        ajustar();
+        cam.centerOn(limites.ancho, limites.alto / 2);
+        this.scale.on("resize", ajustar);
         
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
