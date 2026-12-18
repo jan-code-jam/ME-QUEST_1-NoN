@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tienda_446",
+    "nombre": "Tienda General de Bree / Archet",
+    "inventario": [
+      { "objeto_id": "sidra", "precio_cobre": 1, "cantidad_lote": 1 },
+      { "objeto_id": "lembas", "precio_cobre": 2, "cantidad_lote": 1 },
+      { "objeto_id": "daga", "precio_cobre": 300, "cantidad_lote": 1 },
+      { "objeto_id": "escudo", "precio_cobre": 500, "cantidad_lote": 1 },
+      { "objeto_id": "lanza", "precio_cobre": 300, "cantidad_lote": 1 },
+      { "objeto_id": "mochila", "precio_cobre": 20, "cantidad_lote": 1 },
+      { "objeto_id": "cuerda", "precio_cobre": 40, "cantidad_lote": 1 },
+      { "objeto_id": "antorchas", "precio_cobre": 2, "cantidad_lote": 6 },
+      { "objeto_id": "odre", "precio_cobre": 2, "cantidad_lote": 1 }
+    ]
+  },
+  {
+    "id": "tienda_416",
+    "nombre": "Tienda General de Cepeda / Surcos Blancos",
+    "inventario": [
+      { "objeto_id": "lembas", "precio_cobre": 1, "cantidad_lote": 1 },
+      { "objeto_id": "daga", "precio_cobre": 400, "cantidad_lote": 1 },
+      { "objeto_id": "escudo", "precio_cobre": 600, "cantidad_lote": 1 },
+      { "objeto_id": "lanza", "precio_cobre": 600, "cantidad_lote": 1 },
+      { "objeto_id": "mochila", "precio_cobre": 20, "cantidad_lote": 1 },
+      { "objeto_id": "cuerda", "precio_cobre": 30, "cantidad_lote": 1 },
+      { "objeto_id": "antorchas", "precio_cobre": 2, "cantidad_lote": 6 },
+      { "objeto_id": "odre", "precio_cobre": 1, "cantidad_lote": 1 },
+      { "objeto_id": "tabaco_pipa", "precio_cobre": 1, "cantidad_lote": 1 }
+    ]
+  }
+]
