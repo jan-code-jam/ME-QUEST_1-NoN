@@ -478,7 +478,7 @@
         }
       }
 
-      function mostrarLocalizacion(coord) {
+      const info = DATOS_MAPA.find(item => item.coord === coord) || {
         const info = DATOS_MAPA[coord] || {
           nombre: "Tierras Salvajes",
           tiempo: 30,
@@ -622,11 +622,12 @@
         });
         // Recuperar el JSON ya cargado desde la caché de Phaser
         DATOS_MAPA = scene.cache.json.get('mapa');
+        //datos.forEach(c => DATOS_MAPA[c.coord] = c);
 
         // Dibujar cada hexágono de la cuadrícula de Honeycomb
         grid.forEach((hex) => {
           const coord = coordTexto(hex.col, hex.row);
-          const info = DATOS_MAPA[coord];
+          const info = DATOS_MAPA.find(item => item.coord === coord);
           const colorRelleno = info ? (COLORES_TERRENO[info.tipo] || 0x3a352c) : 0x3a352c;
 
           // Convertir vértices de Honeycomb a puntos para Phaser
