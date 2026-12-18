@@ -1,0 +1,58 @@
+[
+  {
+    "id": "oso_104",
+    "nombre": "Oso Negro",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 17,
+    "exp": 17,
+    "variantes_2d6": []
+  },
+  {
+    "id": "ferryman_394",
+    "nombre": "Barquero de Balsadera",
+    "tipo": "fijo",
+    "pacc": -1,
+    "pd": 0,
+    "pr": 28,
+    "exp": 13,
+    "variantes_2d6": []
+  },
+  {
+    "id": "nazgul_295",
+    "nombre": "Jinete Negro (Nazgûl)",
+    "tipo": "fijo",
+    "pacc": 15,
+    "pd": 12,
+    "pr": 68,
+    "exp": 90,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hobbits_384",
+    "nombre": "Grupo de 6 Hobbits",
+    "tipo": "grupo",
+    "pacc": 1,
+    "pd": 2,
+    "pr": 60,
+    "exp": 20,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_197",
+    "nombre": "Orco",
+    "tipo": "aleatorio_2d6",
+    "pacc": null,
+    "pd": null,
+    "pr": null,
+    "exp": null,
+    "variantes_2d6": [
+      { "min": 2, "max": 3, "nombre": "Orco #1", "pacc": 2, "pd": 1, "pr": 28, "exp": 28 },
+      { "min": 4, "max": 5, "nombre": "Orco #2", "pacc": 1, "pd": 1, "pr": 25, "exp": 25 },
+      { "min": 6, "max": 9, "nombre": "Orco #3", "pacc": 1, "pd": -1, "pr": 19, "exp": 19 },
+      { "min": 10, "max": 11, "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20, "exp": 20 },
+      { "min": 12, "max": 12, "nombre": "Orco (Tropieza y cae inconsciente)", "pacc": 0, "pd": 0, "pr": 0, "exp": 0 }
+    ]
+  }
+]
