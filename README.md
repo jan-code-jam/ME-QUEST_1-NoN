@@ -38,13 +38,20 @@ Si has activado GitHub Pages en este repositorio, puedes jugarlo directamente de
 
 ## 🗺️ Próximos pasos (Roadmap)
 
-- [ ] Ampliar la cuadrícula a mapas grandes con cámara arrastrable y zoom (estilo *Night of the Nazgûl*).
-- [ ] Añadir sistema de inventario, equipo y objetos especiales.
+- [X] Ampliar la cuadrícula a mapas grandes con cámara arrastrable y zoom (estilo *Night of the Nazgûl*).
+- [X] Añadir sistema de inventario, equipo y objetos especiales.
 - [ ] Separar los datos narrativos y de mapa en archivos `JSON` externos.
 - [ ] Implementar guardado automático de partida mediante `localStorage`.
 
 ---
+## Game Assets (ficheros con los datos del juego)
+* **datos_mapa.json**: Las 216 casillas (1A–27H) con terreno, tiempos y texto de ubicación.
+* **encuentros.json**: Las secciones narrativas (100–455). Si es un combate, solo guarda "enemigo_id": "oso_104"; si es una tienda, solo guarda "tienda_id": "tienda_446".
+* **enemigos.json**: Catálogo de criaturas, PNJ hostiles, grupos y enemigos aleatorios (2d6).
+* **objetos.json**: Catálogo maestro de todos los objetos del juego (armas, armaduras, consumibles, equipo y especiales) con sus bonificadores.
+* **tiendas.json**: Catálogo de tiendas (tienda_446 en Bree/Archet y tienda_416 en Cepeda/Surcos Blancos), referenciando los objeto_id de objetos.json con el precio específico de cada tienda (porque en el libro cambian de precio).
 
+---
 ## 📜 Nota legal
 
 Este es un proyecto educativo y sin ánimo de lucro inspirado en las mecánicas de los librojuegos clásicos de los años 80. *El Señor de los Anillos* y la Tierra Media son marcas registradas de sus respectivos propietarios.
