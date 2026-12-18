@@ -261,6 +261,7 @@
       // 1. DATOS DEL LIBROJUEGO (MAPA Y SECCIONES)
       // ==========================================
       let DATOS_MAPA = [];
+      let grid;
       let ENCUENTROS = [];
       let ENEMIGOS = [];
       let TIENDAS = [];
@@ -667,7 +668,7 @@
         origin: 'topLeft',
         offset: 1
       });
-      const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
+      grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
       const COLORES_TERRENO = {
         llanura: 0x6b7038,
         camino: 0x8c734b,
