@@ -118,7 +118,7 @@
       <div class="hud">
         <span>❤️ Resistencia: <strong id="stat-pv">40/40</strong></span>
         <span>⏳ Tiempo: <strong id="stat-hora">08:00 (Día 1 · ☀️)</strong></span>
-        <span>⭐ P.Exp: <strong id="stat-exp">0</strong></span>
+        <span>⭐ XP: <strong id="stat-exp">0</strong></span>
       </div>
 
       <!-- Selector de pestañas -->
@@ -350,7 +350,7 @@
       const minsResto = estado.minutosTotales % 60;
       const esNoche = horas >= 20 || horas < 6;
       document.getElementById("stat-hora").textContent =
-        `${String(horas).padStart(2, '0')}:${String(minsResto).padStart(2, '0')} (Día ${estado.dias} · ${esNoche ? '🌙' : '☀️'})`;
+        `${String(horas).padStart(2, '0')}:${String(minsResto).padStart(2, '0')} (${esNoche ? 'Noche' : 'Día'} · ${estado.dias} · ${esNoche ? '🌙' : '☀️'})`;
     }
 
     function renderizarFicha() {
