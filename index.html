@@ -603,12 +603,20 @@
         cam.centerOn(limites.ancho, limites.alto / 2);
         this.scale.on("resize", ajustar);
         
+        // Dran and Drop para panning en el mapa
         scene.input.on('pointermove', (p) => {
           if (!p.isDown) return;
           if (Math.hypot(p.x - p.downX, p.y - p.downY) > 6) arrastrando = true;
+
+          /*
           scene.cameras.main.scrollX -= (p.x - p.prevPosition.x);
-          scene.cameras.main.scrollY -= (p.y - p.prevPosition.y);
+          scene.cameras.main.scrollY -= (p.y - p.prevPosition.y);*/
+
+          const cam = scene.cameras.main;
+          cam.scrollX -= (p.x - p.prevPosition.x) / cam.zoom;
+          cam.scrollY -= (p.y - p.prevPosition.y) / cam.zoom;
         });
+        
         scene.input.on('pointerup', () => {
           setTimeout(() => { arrastrando = false; }, 50);
         });
