@@ -1,0 +1,98 @@
+[
+  {
+    "id": "espada",
+    "nombre": "Espada",
+    "categoria": "arma",
+    "ranura": "mano",
+    "ocupa_carga": true,
+    "dano_extra": 1,
+    "bonif_habilidades": {},
+    "es_proyectil": true,
+    "penalizacion_pap": -3,
+    "efecto_uso": null
+  },
+  {
+    "id": "daga",
+    "nombre": "Daga",
+    "categoria": "arma",
+    "ranura": "daga_cinturon",
+    "ocupa_carga": false,
+    "dano_extra": -1,
+    "bonif_habilidades": {},
+    "es_proyectil": true,
+    "penalizacion_pap": -1,
+    "efecto_uso": null
+  },
+  {
+    "id": "daga_plateada",
+    "nombre": "Daga plateada de Trancos",
+    "categoria": "especial",
+    "ranura": "daga_cinturon",
+    "ocupa_carga": false,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "lanza",
+    "nombre": "Lanza",
+    "categoria": "arma",
+    "ranura": "mano",
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": true,
+    "penalizacion_pap": -1,
+    "efecto_uso": null
+  },
+  {
+    "id": "escudo",
+    "nombre": "Escudo",
+    "categoria": "escudo",
+    "ranura": "mano_secundaria",
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": { "PD": 1, "Magia": -1 },
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "cota_malla",
+    "nombre": "Cota de Malla",
+    "categoria": "armadura",
+    "ranura": "armadura",
+    "ocupa_carga": false,
+    "dano_extra": 0,
+    "bonif_habilidades": { "PD": 2, "Pericia": -2, "Huida": -2, "Magia": -2 },
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "lembas",
+    "nombre": "Comida (Ración / Lembas)",
+    "categoria": "consumible",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": "comida"
+  },
+  {
+    "id": "hierba_curativa",
+    "nombre": "Hierba curativa (Athelas)",
+    "categoria": "consumible",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": "curar_2d6"
+  }
+]
