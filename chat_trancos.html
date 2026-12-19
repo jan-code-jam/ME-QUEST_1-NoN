@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Encuentro en El Poney Pisador — Diálogo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentro en El Poney Pisador — Diálogo Interactivo</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -13,6 +14,7 @@
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    padding: 16px;
   }
 
   .scene-container {
@@ -23,17 +25,18 @@
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: #14110f;
   }
 
   .portrait {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    image-rendering: pixelated; /* Mantiene el pixel art nítido */
+    image-rendering: pixelated;
     display: block;
   }
 
-  /* Capa de subtítulos cuando habla Trancos */
+  /* Subtítulos de Trancos (Estado Hablando) */
   .subtitle-box {
     position: absolute;
     bottom: 28px;
@@ -41,31 +44,45 @@
     transform: translateX(-50%);
     width: 88%;
     text-align: center;
-    padding: 14px 24px;
-    background: linear-gradient(to top, rgba(10, 8, 6, 0.92), rgba(10, 8, 6, 0.72));
-    backdrop-filter: blur(6px);
+    padding: 16px 26px;
+    background: linear-gradient(to top, rgba(10, 8, 6, 0.94), rgba(10, 8, 6, 0.78));
+    backdrop-filter: blur(8px);
     border-radius: 8px;
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    border: 1px solid rgba(245, 158, 11, 0.28);
     font-size: 1.2rem;
     line-height: 1.5;
     color: #fcd34d;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
     cursor: pointer;
-    transition: opacity 0.25s ease;
+    user-select: none;
   }
 
-  /* Caja de opciones estilo SCUMM moderno */
+  .continue-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #a8a29e;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .continue-hint.visible {
+    opacity: 1;
+  }
+
+  /* Menú de opciones estilo SCUMM moderno */
   .dialogue-menu {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 24px 32px 28px;
-    background: linear-gradient(to top, rgba(8, 7, 6, 0.96) 65%, rgba(8, 7, 6, 0));
+    padding: 28px 32px 26px;
+    background: linear-gradient(to top, rgba(8, 7, 6, 0.97) 70%, rgba(8, 7, 6, 0));
     backdrop-filter: blur(4px);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .option-btn {
@@ -92,7 +109,7 @@
   }
 
   .option-btn:hover {
-    background: rgba(245, 158, 11, 0.12);
+    background: rgba(245, 158, 11, 0.14);
     color: #fef3c7;
     padding-left: 16px;
   }
@@ -108,19 +125,28 @@
 <body>
 
 <div class="scene-container">
-  <!-- Sustituye "trancos.gif" por la ruta de tu archivo -->
-  <img src="trancos.gif" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
+  <img src="trancos_reposo.png" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
 
-  <!-- Subtítulos del personaje -->
-  <div id="subtitleBox" class="subtitle-box" onclick="showOptions()">
-    «Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.»
+  <div id="subtitleBox" class="subtitle-box" onclick="handleSubtitleClick()">
+    <span id="subtitleText"></span>
+    <span id="continueHint" class="continue-hint">Haz clic para responder ▾</span>
   </div>
 
-  <!-- Árbol de respuestas -->
   <div id="dialogueMenu" class="dialogue-menu hidden"></div>
 </div>
 
 <script>
+  const SPRITES = {
+    idle: 'trancos_reposo.png',
+    talking: 'trancos.gif'
+  };
+
+  // Precarga ambos archivos en memoria
+  Object.values(SPRITES).forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+
   const tree = {
     start: [
       {
@@ -139,39 +165,98 @@
         next: "start"
       },
       {
-        text: "De acuerdo, te escucharé. (Fin de la conversación)",
+        text: "De acuerdo, te escucharé. (Salir)",
         reply: "Bien. Prepárate para partir antes del alba. No dormiremos en las habitaciones esta noche.",
         next: null
       }
     ]
   };
 
+  const portrait = document.getElementById('portrait');
   const subtitleBox = document.getElementById('subtitleBox');
+  const subtitleText = document.getElementById('subtitleText');
+  const continueHint = document.getElementById('continueHint');
   const dialogueMenu = document.getElementById('dialogueMenu');
+
   let currentBranch = 'start';
+  let typingTimer = null;
+  let fullMessage = '';
+  let isTyping = false;
+
+  function setCharacterState(state) {
+    if (state === 'talking') {
+      // Fuerza el reinicio del GIF animado desde el fotograma 1
+      portrait.src = `${SPRITES.talking}?t=${Date.now()}`;
+    } else {
+      portrait.src = SPRITES.idle;
+    }
+  }
+
+  function speakLine(text) {
+    dialogueMenu.classList.add('hidden');
+    continueHint.classList.remove('visible');
+    subtitleText.textContent = '';
+    subtitleBox.classList.remove('hidden');
+
+    fullMessage = `«${text}»`;
+    isTyping = true;
+    let index = 0;
+
+    setCharacterState('talking');
+
+    clearInterval(typingTimer);
+    typingTimer = setInterval(() => {
+      subtitleText.textContent += fullMessage.charAt(index);
+      index++;
+
+      if (index >= fullMessage.length) {
+        finishTyping();
+      }
+    }, 32);
+  }
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    subtitleText.textContent = fullMessage;
+    isTyping = false;
+    setCharacterState('idle');
+
+    if (currentBranch) {
+      continueHint.classList.add('visible');
+    }
+  }
+
+  function handleSubtitleClick() {
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    showOptions();
+  }
 
   function showOptions() {
     if (!currentBranch) return;
     subtitleBox.classList.add('hidden');
+    setCharacterState('idle');
     dialogueMenu.innerHTML = '';
 
     tree[currentBranch].forEach(opt => {
       const btn = document.createElement('button');
       btn.className = 'option-btn';
       btn.textContent = opt.text;
-      btn.onclick = () => selectOption(opt);
+      btn.onclick = () => {
+        currentBranch = opt.next;
+        speakLine(opt.reply);
+      };
       dialogueMenu.appendChild(btn);
     });
 
     dialogueMenu.classList.remove('hidden');
   }
 
-  function selectOption(opt) {
-    dialogueMenu.classList.add('hidden');
-    subtitleBox.textContent = `«${opt.reply}»`;
-    currentBranch = opt.next;
-    subtitleBox.classList.remove('hidden');
-  }
+  window.addEventListener('DOMContentLoaded', () => {
+    speakLine("Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.");
+  });
 </script>
 
 </body>
