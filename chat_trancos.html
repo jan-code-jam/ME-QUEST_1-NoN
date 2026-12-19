@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Encuentro en El Poney Pisador — Diálogo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0a09;
+    color: #e7e5e4;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .scene-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated; /* Mantiene el pixel art nítido */
+    display: block;
+  }
+
+  /* Capa de subtítulos cuando habla Trancos */
+  .subtitle-box {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    text-align: center;
+    padding: 14px 24px;
+    background: linear-gradient(to top, rgba(10, 8, 6, 0.92), rgba(10, 8, 6, 0.72));
+    backdrop-filter: blur(6px);
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #fcd34d;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    cursor: pointer;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Caja de opciones estilo SCUMM moderno */
+  .dialogue-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 32px 28px;
+    background: linear-gradient(to top, rgba(8, 7, 6, 0.96) 65%, rgba(8, 7, 6, 0));
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-btn {
+    background: transparent;
+    border: none;
+    color: #d6d3d1;
+    font-size: 1.05rem;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn::before {
+    content: '▸';
+    color: #f59e0b;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fef3c7;
+    padding-left: 16px;
+  }
+
+  .option-btn:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="scene-container">
+  <!-- Sustituye "trancos.gif" por la ruta de tu archivo -->
+  <img src="trancos.gif" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
+
+  <!-- Subtítulos del personaje -->
+  <div id="subtitleBox" class="subtitle-box" onclick="showOptions()">
+    «Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.»
+  </div>
+
+  <!-- Árbol de respuestas -->
+  <div id="dialogueMenu" class="dialogue-menu hidden"></div>
+</div>
+
+<script>
+  const tree = {
+    start: [
+      {
+        text: "¿Quién eres y qué sabes sobre mí?",
+        reply: "En estas tierras me llaman Trancos. Y sé que llevas algo que los Jinetes Negros llevan días rastreando.",
+        next: "start"
+      },
+      {
+        text: "No necesito la ayuda de un montaraz.",
+        reply: "No llegarás vivo ni a la Cima de los Vientos sin mí. Habla bajo; las paredes de Bree tienen oídos.",
+        next: "start"
+      },
+      {
+        text: "Háblame de los Jinetes Negros.",
+        reply: "Son los Nazgûl, espectros del Anillo. No ven como nosotros, pero huelen la sangre viva y sienten el peso que ocultas.",
+        next: "start"
+      },
+      {
+        text: "De acuerdo, te escucharé. (Fin de la conversación)",
+        reply: "Bien. Prepárate para partir antes del alba. No dormiremos en las habitaciones esta noche.",
+        next: null
+      }
+    ]
+  };
+
+  const subtitleBox = document.getElementById('subtitleBox');
+  const dialogueMenu = document.getElementById('dialogueMenu');
+  let currentBranch = 'start';
+
+  function showOptions() {
+    if (!currentBranch) return;
+    subtitleBox.classList.add('hidden');
+    dialogueMenu.innerHTML = '';
+
+    tree[currentBranch].forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.text;
+      btn.onclick = () => selectOption(opt);
+      dialogueMenu.appendChild(btn);
+    });
+
+    dialogueMenu.classList.remove('hidden');
+  }
+
+  function selectOption(opt) {
+    dialogueMenu.classList.add('hidden');
+    subtitleBox.textContent = `«${opt.reply}»`;
+    currentBranch = opt.next;
+    subtitleBox.classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
