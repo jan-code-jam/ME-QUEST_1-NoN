@@ -43,6 +43,10 @@ Si has activado GitHub Pages en este repositorio, puedes jugarlo directamente de
 - [X] Ampliar la cuadrícula a mapas grandes con cámara arrastrable y zoom (estilo *Night of the Nazgûl*).
 - [X] Añadir sistema de inventario, equipo y objetos especiales.
 - [X] Separar los datos narrativos y de mapa en archivos `JSON` externos.
+- [ ] Pantalla de encuentros (dedicada, en lugar de usar el panel der.).
+- [ ] Diálogos con NPCs.
+- [ ] Pantalla de combates dedicada y sistema completo de combate (reglas básicas).
+- [ ] Sistema de misiones/quests y game log.
 - [ ] Implementar guardado automático de partida mediante `localStorage`.
 
 ---
