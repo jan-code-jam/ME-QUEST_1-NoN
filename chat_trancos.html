@@ -201,6 +201,12 @@
   let currentBranch = 'start';
   let pendingRedirect = null; // Guarda la URL si esta frase cierra la escena
 
+  const portrait = document.getElementById('portrait');
+  const subtitleBox = document.getElementById('subtitleBox');
+  const subtitleText = document.getElementById('subtitleText');
+  const continueHint = document.getElementById('continueHint');
+  const dialogueMenu = document.getElementById('dialogueMenu');
+
   function finishTyping() {
     clearInterval(typingTimer);
     subtitleText.textContent = fullMessage;
@@ -267,12 +273,6 @@
 
     dialogueMenu.classList.remove('hidden');
   };
-
-  const portrait = document.getElementById('portrait');
-  const subtitleBox = document.getElementById('subtitleBox');
-  const subtitleText = document.getElementById('subtitleText');
-  const continueHint = document.getElementById('continueHint');
-  const dialogueMenu = document.getElementById('dialogueMenu');
 
   //let currentBranch = 'start';
   let typingTimer = null;
