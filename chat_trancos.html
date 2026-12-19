@@ -120,10 +120,35 @@
   }
 
   .hidden { display: none !important; }
+    
+ /* Capa negra para el fundido de salida */
+  .fade-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.9s ease-in-out;
+    z-index: 9999;
+  }
+
+  .fade-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .fade-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+
 </style>
 </head>
 <body>
+ 
+<div id="fadeOverlay" class="fade-overlay"></div>
 
+ 
 <div class="scene-container">
   <img src="trancos_reposo.png" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
 
@@ -147,7 +172,7 @@
     img.src = src;
   });
 
-  const tree = {
+    const tree = {
     start: [
       {
         text: "¿Quién eres y qué sabes sobre mí?",
@@ -167,9 +192,80 @@
       {
         text: "De acuerdo, te escucharé. (Salir)",
         reply: "Bien. Prepárate para partir antes del alba. No dormiremos en las habitaciones esta noche.",
-        next: null
+        next: null,
+        redirect: "index.html" // <-- Destino al terminar la frase
       }
     ]
+  };
+
+  let currentBranch = 'start';
+  let pendingRedirect = null; // Guarda la URL si esta frase cierra la escena
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    subtitleText.textContent = fullMessage;
+    isTyping = false;
+    setCharacterState('idle');
+
+    if (currentBranch) {
+      continueHint.textContent = 'Haz clic para responder ▾';
+      continueHint.classList.add('visible');
+    } else if (pendingRedirect) {
+      continueHint.textContent = 'Haz clic para continuar ▸';
+      continueHint.classList.add('visible');
+    }
+  }
+
+  const fadeOverlay = document.getElementById('fadeOverlay');
+
+  // Al cargar la página: despeja el negro suavemente e inicia el diálogo
+  window.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+      fadeOverlay.classList.add('fade-out');
+    });
+
+    setTimeout(() => {
+      speakLine("Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.");
+    }, 450); // Espera medio segundo a que empiece a verse la taberna
+  });
+
+  function handleSubtitleClick() {
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    if (pendingRedirect) {
+      // Vuelve a cubrir la pantalla en negro antes de redirigir
+      fadeOverlay.classList.remove('fade-out');
+
+      setTimeout(() => {
+        window.location.href = pendingRedirect;
+      }, 950);
+      return;
+    }
+    showOptions();
+  };
+
+
+  function showOptions() {
+    if (!currentBranch) return;
+    subtitleBox.classList.add('hidden');
+    setCharacterState('idle');
+    dialogueMenu.innerHTML = '';
+
+    tree[currentBranch].forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.text;
+      btn.onclick = () => {
+        currentBranch = opt.next;
+        pendingRedirect = opt.redirect || null;
+        speakLine(opt.reply);
+      };
+      dialogueMenu.appendChild(btn);
+    });
+
+    dialogueMenu.classList.remove('hidden');
   };
 
   const portrait = document.getElementById('portrait');
