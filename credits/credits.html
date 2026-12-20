@@ -50,10 +50,10 @@
 
   .layer {
     position: absolute;
-    inset: -5%;
-    width: 110%;
-    height: 110%;
-    object-fit: cover;
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+    object-fit: fill; /* Mantiene las 4 capas exactamente alineadas píxel a píxel */
     pointer-events: none;
     will-change: transform;
   }
@@ -185,12 +185,11 @@
 
 <script>
   const viewport = document.getElementById('viewport');
-
   const layers = [
-    { el: document.getElementById('layer-bg'),     depth: 7,  scale: 1.00 },
-    { el: document.getElementById('layer-nazgul'), depth: 18, scale: 1.01 },
-    { el: document.getElementById('layer-wall'),   depth: 28, scale: 1.02 },
-    { el: document.getElementById('layer-hobbit'), depth: 42, scale: 1.04 }
+    { el: document.getElementById('layer-bg'),     depth: 4,  scale: 1.00 }, // Bosque y luna (casi fijo)
+    { el: document.getElementById('layer-nazgul'), depth: 10, scale: 1.00 }, // Nazgûl (plano medio)
+    { el: document.getElementById('layer-wall'),   depth: 16, scale: 1.00 }, // Murete y suelo del camino
+    { el: document.getElementById('layer-hobbit'), depth: 18, scale: 1.00 }  // Hobbit anclado al suelo (apenas +2px respecto al camino)
   ];
 
   let mouseX = 0, mouseY = 0;
