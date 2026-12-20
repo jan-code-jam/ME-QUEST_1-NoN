@@ -11,7 +11,7 @@ Combina exploración libre sobre un tablero de casillas hexagonales, control del
 * **Mapa hexagonal interactivo:** Desplazamiento casilla a casilla (`1A`–`2D`) con validación de casillas adyacentes y animación de ficha.
 * **Sistema de tiempo:** Cada desplazamiento consume minutos según el terreno y actualiza el reloj de campaña (día/noche).
 * **Narrativa en dos niveles:** Textos de localización al entrar en un hexágono y secciones de encuentro con decisiones.
-* **Combate estilo MERP:** Resolución basada en `1d100 + Puntuación de Ataque (PA) - Puntuación de Defensa (PD)` con tabla de críticos simplificada.
+* ~~**Combate estilo MERP:** Resolución basada en `1d100 + Puntuación de Ataque (PA) - Puntuación de Defensa (PD)` con tabla de críticos simplificada.~~
 * **Cero instalaciones:** Funciona en un único archivo `index.html` cargando las librerías desde CDN.
 
 ---
