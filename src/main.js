@@ -15,8 +15,11 @@ async function startGame() {
     const data = await loadGameData();
     const state = createGameState();
     let panel;
+    let movePlayerTo = () => {
+      throw new Error("El mapa todavía no está listo para mover al jugador.");
+    };
 
-    const characterSheet = createCharacterSheet(state, {
+    const characterSheet = createCharacterSheet(state, data.itemsById, {
       onUseHerb(index) {
         const result = useHealingHerb(state, index);
         panel.updateHud();
@@ -35,6 +38,13 @@ async function startGame() {
       state,
       data,
       panel,
+      onStateChange() {
+        panel.updateHud();
+        characterSheet.render();
+      },
+      onMoveTo(coordinate) {
+        movePlayerTo(coordinate);
+      },
       onAdvanceTime(minutes) {
         advanceTime(state, minutes);
         panel.updateHud();
@@ -56,7 +66,8 @@ async function startGame() {
           "⚠️ Solo puedes moverte a una casilla adyacente.",
         );
       },
-      onReady(coordinate) {
+      onReady(coordinate, moveTo) {
+        movePlayerTo = moveTo;
         encounters.renderLocation(coordinate);
       },
     });

@@ -94,5 +94,101 @@
     "es_proyectil": false,
     "penalizacion_pap": 0,
     "efecto_uso": "curar_2d6"
+  },
+  {
+    "id": "sidra",
+    "nombre": "Sidra (1/4 de galón)",
+    "categoria": "consumible",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": "bebida"
+  },
+  {
+    "id": "mochila",
+    "nombre": "Mochila",
+    "categoria": "equipo",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "cuerda",
+    "nombre": "Cuerda",
+    "categoria": "equipo",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "antorchas",
+    "nombre": "Antorchas (6)",
+    "categoria": "equipo",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "odre",
+    "nombre": "Odre de agua",
+    "categoria": "equipo",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "tabaco_pipa",
+    "nombre": "Tabaco para pipa",
+    "categoria": "consumible",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "pipa",
+    "nombre": "Pipa pequeña y bolsa de cuero",
+    "categoria": "especial",
+    "ranura": null,
+    "ocupa_carga": false,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
+  },
+  {
+    "id": "mapa",
+    "nombre": "Mapa de la región",
+    "categoria": "especial",
+    "ranura": null,
+    "ocupa_carga": true,
+    "dano_extra": 0,
+    "bonif_habilidades": {},
+    "es_proyectil": false,
+    "penalizacion_pap": 0,
+    "efecto_uso": null
   }
 ]

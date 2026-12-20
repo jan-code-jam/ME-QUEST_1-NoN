@@ -1,3 +1,5 @@
+import { validateGameData } from "./validate-game-data.js";
+
 const dataFiles = {
   map: "../../data/map.json",
   encounters: "../../data/encounters.json",
@@ -25,12 +27,10 @@ export async function loadGameData() {
     ]),
   );
   const data = Object.fromEntries(entries);
-
-  for (const [name, value] of Object.entries(data)) {
-    if (!Array.isArray(value)) {
-      throw new TypeError(`El archivo de datos "${name}" debe contener una lista.`);
-    }
+  const { indexes, warnings } = validateGameData(data);
+  for (const warning of warnings) {
+    console.warn(`[Datos del juego] ${warning}`);
   }
 
-  return data;
+  return { ...data, ...indexes };
 }

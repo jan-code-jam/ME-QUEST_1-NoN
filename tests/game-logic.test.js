@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { resolveCombatRound } from "../src/game/combat.js";
+import { createEncounterController } from "../src/game/encounters.js";
+import { resolveEnemyVariant } from "../src/game/enemies.js";
 import { eatRation, useHealingHerb } from "../src/game/inventory.js";
+import { createGameState } from "../src/game/state.js";
 import { getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
+import { validateGameData } from "../src/data/validate-game-data.js";
 
 test("campaign clock handles midnight and day changes", () => {
   assert.deepEqual(
@@ -55,4 +60,122 @@ test("combat outcomes update experience and damage", () => {
 
   assert.equal(result.outcome, "victory");
   assert.equal(state.exp, 2);
+});
+
+async function loadRepositoryGameData() {
+  const files = {
+    map: "map.json",
+    encounters: "encounters.json",
+    enemies: "enemies.json",
+    items: "items.json",
+    shops: "shops.json",
+  };
+  const entries = await Promise.all(
+    Object.entries(files).map(async ([name, filename]) => [
+      name,
+      JSON.parse(
+        await readFile(new URL(`../data/${filename}`, import.meta.url), "utf8"),
+      ),
+    ]),
+  );
+  return Object.fromEntries(entries);
+}
+
+function createPanelSpy() {
+  const panel = {
+    options: [],
+    title: "",
+    narrative: "",
+    addOption(text, action) {
+      this.options.push({ text, action });
+    },
+    appendNarrative(text) {
+      this.narrative += `\n${text}`;
+    },
+    clearOptions() {
+      this.options = [];
+    },
+    setCombatLog() {},
+    setNarrative(title, narrative) {
+      this.title = title;
+      this.narrative = narrative;
+    },
+    updateHud() {},
+  };
+  return panel;
+}
+
+test("repository data has valid cross-file references", async () => {
+  const data = await loadRepositoryGameData();
+  const { indexes, warnings } = validateGameData(data);
+  const initialState = createGameState();
+
+  assert.equal(indexes.encountersById.get("446").tienda.tienda_id, "tienda_446");
+  assert(indexes.itemsById.has("pipa"));
+  assert(initialState.mochila.every((item) => indexes.itemsById.has(item.id)));
+  assert(warnings.some((warning) => warning.includes("sección 119")));
+  assert(warnings.every((warning) => warning.includes("aún no está")));
+});
+
+test("data validation rejects references to missing shop items", async () => {
+  const data = await loadRepositoryGameData();
+  data.shops[0].inventario[0].objeto_id = "objeto_inexistente";
+
+  assert.throws(
+    () => validateGameData(data),
+    /referencia al objeto inexistente "objeto_inexistente"/,
+  );
+});
+
+test("random enemy variants are resolved from a 2d6 result", async () => {
+  const data = await loadRepositoryGameData();
+  const enemy = data.enemies.find((entry) => entry.id === "orco_197");
+  const variant = resolveEnemyVariant(enemy, () => 12);
+
+  assert.equal(variant.pr, 0);
+  assert.equal(variant.resultado_2d6, 12);
+  assert.match(variant.nombre, /inconsciente/);
+});
+
+test("time-limit encounters select by campaign minutes without rolling", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.minutosTotales = state.minutosInicio + 4000;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    onAdvanceTime(minutes) {
+      state.minutosTotales += minutes;
+    },
+  });
+
+  controller.showEncounter("tiempo_27H");
+  assert.equal(panel.options[0].text, "⏳ Comprobar el tiempo transcurrido");
+  panel.options[0].action();
+
+  assert.equal(panel.title, "Sección 175 no disponible");
+});
+
+test("encounter rewards use catalog IDs and are applied only once", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    onAdvanceTime() {},
+  });
+
+  controller.showEncounter("134");
+  panel.options[0].action();
+  controller.showEncounter("134");
+  panel.options[0].action();
+
+  assert.equal(state.exp, 2);
+  assert.equal(state.mochila.filter((item) => item.id === "pipa").length, 1);
 });

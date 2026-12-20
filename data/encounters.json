@@ -4,7 +4,6 @@
     "tipo": "tirada",
     "titulo": "Explorando el Bosque de Chet (1A)",
     "tiempo": 0,
-    "exp": 0,
     "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas. (Tira 2d6 + bonificación General).",
     "habilidad": "General",
     "rangos": [
@@ -21,7 +20,6 @@
     "tipo": "tirada",
     "titulo": "Vigilando el Puente del Brandivino (14D)",
     "tiempo": 0,
-    "exp": 0,
     "texto": "Observas el puente y las aguas marrones del Brandivino antes de acercarte. (Tira 2d6 + bonificación Percepción).",
     "habilidad": "Percepción",
     "rangos": [
@@ -39,13 +37,12 @@
     "tipo": "tiempo_limite",
     "titulo": "Llegada a Alforzada (Tuckborough)",
     "tiempo": 0,
-    "exp": 0,
     "texto": "Compruebas cuánto tiempo ha transcurrido desde que saliste de Bree...",
     "habilidad": null,
     "rangos": [
-      { "max_minutos_totales": 3340, "destino": "233" },
-      { "max_minutos_totales": 4600, "destino": "175" },
-      { "max_minutos_totales": 999999, "destino": "299" }
+      { "max_minutos_desde_inicio": 3340, "destino": "233" },
+      { "max_minutos_desde_inicio": 4600, "destino": "175" },
+      { "max_minutos_desde_inicio": 999999, "destino": "299" }
     ],
     "opciones": [],
     "efectos": null,
@@ -57,7 +54,6 @@
     "tipo": "combate",
     "titulo": "104 — Ataque de un Oso Negro",
     "tiempo": 10,
-    "exp": 2,
     "texto": "Un estruendo a través de la maleza detrás de ti provoca una sacudida de puro miedo a través de tu cuerpo. Te volteas para enfrentarte a un gran oso negro que gruñe a la vez que se alza sobre sus patas traseras. Sacas un arma y te mantienes firme.",
     "habilidad": null,
     "rangos": [],
@@ -77,7 +73,7 @@
     "tipo": "decision",
     "titulo": "134 — El contacto en Archet",
     "tiempo": 10,
-    "exp": 2,
+    "recompensa": { "exp": 2 },
     "texto": "Muestras tu daga a un Hobbit bien vestido con peludos pies bien cepillados y le cuentas lo de Trancos y la llegada de los Jinetes Negros. «Estás en grave peligro», dice. «Advertiré a toda la gente buena en el área. Aquí, sólo puedo ofrecerte esto. ¡Ahora vete!».",
     "habilidad": null,
     "rangos": [],
@@ -86,7 +82,7 @@
     ],
     "efectos": {
       "ganar_items": [
-        { "id": "pipa", "nombre": "Pipa pequeña y bolsa de cuero", "tipo": "especial" }
+        { "id": "pipa", "cantidad": 1 }
       ],
       "curar_dano": 0,
       "mover_a": null
@@ -99,7 +95,6 @@
     "tipo": "tienda",
     "titulo": "446 — Tienda General de Bree",
     "tiempo": 30,
-    "exp": 0,
     "texto": "La Tienda General posee comida, bebida, armas y accesorios. (1 pieza de plata = 100 piezas de cobre).",
     "habilidad": null,
     "rangos": [],
@@ -108,16 +103,6 @@
     ],
     "efectos": null,
     "combate": null,
-    "tienda": [
-      { "id": "sidra", "nombre": "Sidra (1/4 de galón)", "precio_cobre": 1, "tipo": "consumible" },
-      { "id": "lembas", "nombre": "Comida (Ración)", "precio_cobre": 2, "tipo": "comida" },
-      { "id": "daga", "nombre": "Daga", "precio_cobre": 300, "tipo": "arma" },
-      { "id": "escudo", "nombre": "Escudo", "precio_cobre": 500, "tipo": "escudo" },
-      { "id": "lanza", "nombre": "Lanza", "precio_cobre": 300, "tipo": "arma" },
-      { "id": "mochila", "nombre": "Mochila", "precio_cobre": 20, "tipo": "equipo" },
-      { "id": "cuerda", "nombre": "Cuerda", "precio_cobre": 40, "tipo": "equipo" },
-      { "id": "antorchas", "nombre": "Antorchas (6)", "precio_cobre": 2, "tipo": "equipo" },
-      { "id": "odre", "nombre": "Odre de agua", "precio_cobre": 2, "tipo": "equipo" }
-    ]
+    "tienda": { "tienda_id": "tienda_446" }
   }
 ]

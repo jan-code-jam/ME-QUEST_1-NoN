@@ -1,4 +1,4 @@
-import { coordTexto } from "./coordinates.js";
+import { coordTexto, parseCoord } from "./coordinates.js";
 
 const TERRAIN_COLORS = {
   llanura: 0x6b7038,
@@ -82,7 +82,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
     grid.forEach((hex) => {
       const coordinate = coordTexto(hex.col, hex.row);
-      const location = data.map.find((item) => item.coord === coordinate);
+      const location = data.mapByCoord.get(coordinate);
       const fill = location
         ? TERRAIN_COLORS[location.tipo] || 0x3a352c
         : 0x3a352c;
@@ -136,7 +136,23 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         0xd4a359,
       )
       .setStrokeStyle(2, 0x000000);
-    onReady(coordTexto(state.col, state.row));
+
+    function movePlayerTo(coordinate) {
+      const position = parseCoord(coordinate);
+      const hex = grid.getHex(position);
+      if (!hex) throw new RangeError(`No existe la casilla ${coordinate}.`);
+
+      state.col = hex.col;
+      state.row = hex.row;
+      scene.tweens.add({
+        targets: playerMarker,
+        x: hex.x + offsetX,
+        y: hex.y + offsetY,
+        duration: 250,
+      });
+    }
+
+    onReady(coordTexto(state.col, state.row), movePlayerTo);
   }
 
   return new Phaser.Game(config);

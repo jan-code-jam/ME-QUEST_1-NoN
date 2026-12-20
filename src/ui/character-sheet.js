@@ -1,4 +1,4 @@
-export function createCharacterSheet(state, { onUseHerb, onEatFood }) {
+export function createCharacterSheet(state, itemsById, { onUseHerb, onEatFood }) {
   const tbody = document.getElementById("tbody-habilidades");
   const equipped = document.getElementById("lista-equipado");
   const money = document.getElementById("info-dinero");
@@ -54,12 +54,16 @@ export function createCharacterSheet(state, { onUseHerb, onEatFood }) {
     let totalItems = 0;
     state.mochila.forEach((item, index) => {
       const quantity = item.cantidad || 1;
-      totalItems += quantity;
+      const itemDefinition = itemsById.get(item.id);
+      if (!itemDefinition) {
+        throw new Error(`El objeto "${item.id}" no existe en el catálogo.`);
+      }
+      if (itemDefinition.ocupa_carga) totalItems += quantity;
 
       const row = document.createElement("div");
       row.className = "item-fila";
       const label = document.createElement("span");
-      label.textContent = `${item.nombre}${item.cantidad ? ` (x${item.cantidad})` : ""}`;
+      label.textContent = `${itemDefinition.nombre}${item.cantidad ? ` (x${item.cantidad})` : ""}`;
       row.appendChild(label);
 
       if (item.tipo === "curacion" || item.tipo === "comida") {

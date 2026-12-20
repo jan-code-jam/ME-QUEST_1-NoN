@@ -1,5 +1,6 @@
 import { resolveCombatRound } from "./combat.js";
-import { coordTexto } from "../map/coordinates.js";
+import { resolveEnemyVariant } from "./enemies.js";
+import { coordTexto, parseCoord } from "../map/coordinates.js";
 
 const legacySections = {
   sec_trancos: {
@@ -60,9 +61,13 @@ export function createEncounterController({
   data,
   panel,
   onAdvanceTime,
+  onStateChange = () => {},
+  onMoveTo = () => {},
 }) {
+  const completedEncounters = new Set();
+
   function renderLocation(coord) {
-    const location = data.map.find((item) => item.coord === coord) || {
+    const location = data.mapByCoord.get(coord) || {
       nombre: "Tierras Salvajes",
       tipo: "llanura",
       tiempo: 30,
@@ -89,43 +94,46 @@ export function createEncounterController({
   }
 
   function showEncounter(id) {
-    const encounter = data.encounters.find((item) => item.id === id);
+    const encounter = data.encountersById.get(id);
     if (!encounter) {
       showLegacySection(id);
       return;
     }
 
+    onAdvanceTime(encounter.tiempo);
     panel.setNarrative(encounter.titulo, encounter.texto);
     panel.clearOptions();
 
-    if (encounter.rangos?.length) {
+    if (encounter.tipo === "tirada") {
       panel.addOption(
         `🎲 Tirar 2d6 + ${encounter.habilidad || "habilidad"}`,
         () => resolveEncounterRoll(encounter),
       );
+    } else if (encounter.tipo === "tiempo_limite") {
+      panel.addOption("⏳ Comprobar el tiempo transcurrido", () =>
+        resolveEncounterRoll(encounter),
+      );
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
-      const enemy = data.enemies.find(
-        (item) => item.id === encounter.combate.enemigo_id,
-      );
-      if (enemy) {
-        panel.addOption(`⚔️ Combatir contra ${enemy.nombre}`, () =>
-          resolveCombat(enemy, encounter.combate),
+      const enemyTemplate = data.enemiesById.get(encounter.combate.enemigo_id);
+      const enemy = resolveEnemyVariant(enemyTemplate);
+      if (enemy.pr === 0) {
+        completeEncounter(encounter);
+        showCombatResult(
+          encounter.combate.destino_victoria,
+          `${enemy.nombre} no puede luchar.`,
         );
-      } else {
-        panel.setNarrative(
-          encounter.titulo,
-          `${encounter.texto}\n\nNo se encontraron los datos del enemigo para este combate.`,
-        );
-        panel.addOption("Volver al mapa", () => returnToMap());
+        return;
       }
+
+      panel.addOption(`⚔️ Combatir contra ${enemy.nombre}`, () =>
+        resolveCombat(enemy, encounter.combate, encounter),
+      );
     }
 
-    if (encounter.tipo === "tienda" && encounter.tienda?.tienda_id) {
-      const shop = data.shops.find(
-        (item) => item.id === encounter.tienda.tienda_id,
-      );
+    if (encounter.tipo === "tienda") {
+      const shop = data.shopsById.get(encounter.tienda.tienda_id);
       if (shop) {
         panel.setNarrative(
           encounter.titulo,
@@ -136,6 +144,7 @@ export function createEncounterController({
 
     for (const option of encounter.opciones || []) {
       panel.addOption(option.texto, () => {
+        completeEncounter(encounter);
         if (!option.destino || option.destino === "mapa") returnToMap();
         else showEncounter(option.destino);
       });
@@ -143,6 +152,25 @@ export function createEncounterController({
   }
 
   function resolveEncounterRoll(encounter) {
+    if (encounter.tipo === "tiempo_limite") {
+      const elapsedMinutes = state.minutosTotales - state.minutosInicio;
+      const range = encounter.rangos.find(
+        (item) => elapsedMinutes <= item.max_minutos_desde_inicio,
+      );
+      if (!range) {
+        throw new Error(`El límite temporal ${encounter.id} no tiene un rango aplicable.`);
+      }
+
+      completeEncounter(encounter);
+      panel.setNarrative(
+        encounter.titulo,
+        `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
+      );
+      if (range.destino === "mapa") returnToMap();
+      else showEncounter(range.destino);
+      return;
+    }
+
     const firstDie = rollD6();
     const secondDie = rollD6();
     const bonus = state.habilidades[encounter.habilidad]?.total || 0;
@@ -161,17 +189,19 @@ export function createEncounterController({
       return;
     }
 
+    completeEncounter(encounter);
     panel.setNarrative(encounter.titulo, resultText);
     if (range.destino === "mapa") returnToMap();
     else showEncounter(range.destino);
   }
 
-  function resolveCombat(enemy, destinations = {}) {
+  function resolveCombat(enemy, destinations = {}, encounter) {
     const result = resolveCombatRound(state, enemy);
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
 
     if (result.outcome === "victory" || result.outcome === "defeat") {
+      if (result.outcome === "victory") completeEncounter(encounter);
       showCombatResult(
         result.outcome === "victory"
           ? destinations.destino_victoria
@@ -190,6 +220,40 @@ export function createEncounterController({
     } else {
       returnToMap(message);
     }
+  }
+
+  function completeEncounter(encounter) {
+    if (completedEncounters.has(encounter.id)) return;
+    completedEncounters.add(encounter.id);
+
+    state.exp += encounter.recompensa?.exp || 0;
+    const effects = encounter.efectos;
+    for (const reward of effects?.ganar_items || []) {
+      const item = data.itemsById.get(reward.id);
+      const quantity = reward.cantidad ?? 1;
+      const existing = state.mochila.find((entry) => entry.id === item.id);
+      if (existing) {
+        existing.cantidad = (existing.cantidad || 1) + quantity;
+      } else {
+        state.mochila.push({
+          id: item.id,
+          tipo: itemType(item),
+          cantidad: quantity,
+        });
+      }
+    }
+
+    if (effects?.curar_dano > 0) {
+      state.danoSufrido = Math.max(0, state.danoSufrido - effects.curar_dano);
+    }
+    if (effects?.mover_a) {
+      const { col, row } = parseCoord(effects.mover_a);
+      state.col = col;
+      state.row = row;
+      onMoveTo(effects.mover_a);
+    }
+
+    onStateChange();
   }
 
   function showLegacySection(id) {
@@ -218,6 +282,12 @@ export function createEncounterController({
   }
 
   return { renderLocation, returnToMap, showEncounter };
+}
+
+function itemType(item) {
+  if (item.efecto_uso === "comida") return "comida";
+  if (item.efecto_uso === "curar_2d6") return "curacion";
+  return item.categoria;
 }
 
 function rollD6() {

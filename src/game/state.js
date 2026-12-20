@@ -14,6 +14,7 @@ export function createGameState() {
     danoSufrido: 0,
     exp: 0,
     dias: 1,
+    minutosInicio: 480,
     minutosTotales: 480,
     habilidades: {
       PACC: { total: 1, detalle: "0 hab + 1 F" },
@@ -33,15 +34,14 @@ export function createGameState() {
     },
     dinero: { plata: 3, cobre: 0 },
     mochila: [
-      { id: "espada", nombre: "Espada (+1 daño)", tipo: "arma" },
-      { id: "lembas", nombre: "Comida (Lembas)", tipo: "comida", cantidad: 7 },
+      { id: "espada", tipo: "arma" },
+      { id: "lembas", tipo: "comida", cantidad: 7 },
       {
-        id: "hierba",
-        nombre: "Hierba curativa (Athelas)",
+        id: "hierba_curativa",
         tipo: "curacion",
         cantidad: 3,
       },
-      { id: "mapa", nombre: "Mapa de la región", tipo: "especial" },
+      { id: "mapa", tipo: "especial" },
     ],
   };
 }
