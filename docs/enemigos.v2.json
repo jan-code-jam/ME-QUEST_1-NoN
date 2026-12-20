@@ -1,0 +1,272 @@
+[
+  {
+    "id": "oso_104",
+    "encuentro_id": "104",
+    "nombre": "Oso Negro",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 17
+  },
+  {
+    "id": "hombre_106",
+    "encuentro_id": "106",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 29
+  },
+  {
+    "id": "hombre_113",
+    "encuentro_id": "113",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 29
+  },
+  {
+    "id": "hombre_115",
+    "encuentro_id": "115",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": -2,
+    "pd": 0,
+    "pr": 40
+  },
+  {
+    "id": "hombre_117",
+    "encuentro_id": "117",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 26
+  },
+  {
+    "id": "tumulario_129",
+    "encuentro_id": "129",
+    "nombre": "Tumulario",
+    "tipo": "aleatorio",
+    "rangos": [
+      { "min": 2, "max": 3, "nombre": "Tumulario #1", "pacc": 3, "pd": 1, "pr": 42 },
+      { "min": 4, "max": 7, "nombre": "Tumulario #2", "pacc": 2, "pd": 2, "pr": 34 },
+      { "min": 8, "max": 11, "nombre": "Tumulario #3", "pacc": 1, "pd": 3, "pr": 23 },
+      { "min": 12, "max": 12, "nombre": "Tumulario (huye)", "pacc": 0, "pd": 0, "pr": 0, "nota": "El Tumulario huye repentinamente" }
+    ]
+  },
+  {
+    "id": "tumulario_135",
+    "encuentro_id": "135",
+    "nombre": "Tumulario",
+    "tipo": "aleatorio",
+    "rangos": [
+      { "min": 2, "max": 4, "nombre": "Tumulario #1", "pacc": 4, "pd": 0, "pr": 38 },
+      { "min": 5, "max": 8, "nombre": "Tumulario #2", "pacc": 3, "pd": 1, "pr": 33 },
+      { "min": 9, "max": 11, "nombre": "Tumulario #3", "pacc": 2, "pd": 1, "pr": 29 },
+      { "min": 12, "max": 12, "nombre": "Sin aparición", "pacc": 0, "pd": 0, "pr": 0, "nota": "No aparece ningún Tumulario" }
+    ]
+  },
+  {
+    "id": "hombre_144",
+    "encuentro_id": "144",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 26
+  },
+  {
+    "id": "hombre_148",
+    "encuentro_id": "148",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 23
+  },
+  {
+    "id": "hombre_156",
+    "encuentro_id": "156",
+    "nombre": "Dos Hombres",
+    "tipo": "secuencial",
+    "enemigos": [
+      { "nombre": "Hombre #1", "pacc": 1, "pd": 0, "pr": 31 },
+      { "nombre": "Hombre #2", "pacc": 0, "pd": 0, "pr": 28 }
+    ]
+  },
+  {
+    "id": "hombre_173",
+    "encuentro_id": "173",
+    "nombre": "Dos Rufianes",
+    "tipo": "secuencial",
+    "enemigos": [
+      { "nombre": "Hombre #1", "pacc": 2, "pd": 0, "pr": 29 },
+      { "nombre": "Hombre #2", "pacc": 1, "pd": -1, "pr": 27 }
+    ]
+  },
+  {
+    "id": "oso_180",
+    "encuentro_id": "180",
+    "nombre": "Oso",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 15
+  },
+  {
+    "id": "orco_197",
+    "encuentro_id": "197",
+    "nombre": "Orco",
+    "tipo": "aleatorio",
+    "rangos": [
+      { "min": 2, "max": 3, "nombre": "Orco #1", "pacc": 2, "pd": 1, "pr": 28 },
+      { "min": 4, "max": 5, "nombre": "Orco #2", "pacc": 1, "pd": 1, "pr": 25 },
+      { "min": 6, "max": 9, "nombre": "Orco #3", "pacc": 1, "pd": -1, "pr": 19 },
+      { "min": 10, "max": 11, "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20 },
+      { "min": 12, "max": 12, "nombre": "Orco (inconsciente)", "pacc": 0, "pd": 0, "pr": 0, "nota": "El Orco tropieza, se golpea con una roca y queda inconsciente" }
+    ]
+  },
+  {
+    "id": "monje_217",
+    "encuentro_id": "217",
+    "nombre": "Monje",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 1,
+    "pr": 31
+  },
+  {
+    "id": "tumulario_224",
+    "encuentro_id": "224",
+    "nombre": "Tumulario invisible",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 2,
+    "pr": 29
+  },
+  {
+    "id": "orcos_245",
+    "encuentro_id": "245",
+    "nombre": "Cuatro Orcos",
+    "tipo": "secuencial",
+    "enemigos": [
+      { "nombre": "Orco #1", "pacc": 2, "pd": 1, "pr": 28 },
+      { "nombre": "Orco #2", "pacc": 1, "pd": 1, "pr": 25 },
+      { "nombre": "Orco #3", "pacc": 1, "pd": -1, "pr": 19 },
+      { "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20 }
+    ]
+  },
+  {
+    "id": "ermitano_260",
+    "encuentro_id": "260",
+    "nombre": "Ermitaño",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": 0,
+    "pr": 32
+  },
+  {
+    "id": "salteador_272",
+    "encuentro_id": "272",
+    "nombre": "Salteadores de caminos",
+    "tipo": "secuencial",
+    "enemigos": [
+      { "nombre": "Salteador #1", "pacc": 1, "pd": -1, "pr": 28 },
+      { "nombre": "Salteador #2", "pacc": 0, "pd": 0, "pr": 24 }
+    ]
+  },
+  {
+    "id": "gildor_294",
+    "encuentro_id": "294",
+    "nombre": "Gildor",
+    "tipo": "fijo",
+    "pacc": 10,
+    "pd": 13,
+    "pr": 54
+  },
+  {
+    "id": "nazgul_295",
+    "encuentro_id": "295",
+    "nombre": "Nazgûl",
+    "tipo": "fijo",
+    "pacc": 15,
+    "pd": 12,
+    "pr": 68
+  },
+  {
+    "id": "serpiente_318",
+    "encuentro_id": "318",
+    "nombre": "Serpiente",
+    "tipo": "fijo",
+    "pacc": -1,
+    "pd": 3,
+    "pr": 8
+  },
+  {
+    "id": "troll_328",
+    "encuentro_id": "328",
+    "nombre": "Tres Trolls",
+    "tipo": "secuencial",
+    "enemigos": [
+      { "nombre": "Troll #1", "pacc": 2, "pd": 0, "pr": 28 },
+      { "nombre": "Troll #2", "pacc": 3, "pd": -1, "pr": 26 },
+      { "nombre": "Troll #3", "pacc": 4, "pd": -2, "pr": 31 }
+    ]
+  },
+  {
+    "id": "hombre_342",
+    "encuentro_id": "342",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": 2,
+    "pr": 36
+  },
+  {
+    "id": "hombre_366",
+    "encuentro_id": "366",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 31
+  },
+  {
+    "id": "hobbits_384",
+    "encuentro_id": "384",
+    "nombre": "Grupo de 6 Hobbits",
+    "tipo": "grupo",
+    "pacc": 1,
+    "pd": 2,
+    "pr": 60
+  },
+  {
+    "id": "ardillas_387",
+    "encuentro_id": "387",
+    "nombre": "Grupo de 12 Ardillas",
+    "tipo": "grupo",
+    "pacc": -3,
+    "pd": 2,
+    "pr": 12
+  },
+  {
+    "id": "troll_388",
+    "encuentro_id": "388",
+    "nombre": "Troll",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 45
+  },
+  {
+    "id": "barquero_394",
+    "encuentro_id": "394",
+    "nombre": "Barquero",
+    "tipo": "fijo",
+    "pacc": -1,
+    "pd": 0,
+    "pr": 28
+  }
+]
