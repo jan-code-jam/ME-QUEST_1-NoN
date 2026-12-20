@@ -522,10 +522,10 @@
         document.getElementById("log-combate").style.display = "none";
         document.getElementById("log-combate").textContent = "";
         document.getElementById("titulo-seccion").textContent =
-          `${coord} - ${info.nombre}`;
+          `${info.nombre}`;
         document.getElementById("texto-narrativo").textContent = info.texto;
-        document.getElementById("info-terreno").textContent =
-          `Terreno: ${info.tipo || "llanura"} · Viaje: ${info.tiempo || 30} min`;
+        /*document.getElementById("info-terreno").textContent =
+          `Terreno: ${info.tipo || "llanura"} · Viaje: ${info.tiempo || 30} min`;*/
 
         const cont = document.getElementById("contenedor-opciones");
         cont.innerHTML = "";
@@ -534,7 +534,7 @@
           info.opciones.forEach((opcion) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.textContent = opcion.texto;
+            btn.textContent = opcion.texto.split("(")[0];
             btn.onclick = () => {
               if (!opcion.destino || opcion.destino === "mapa") {
                 volverAlMapa();
