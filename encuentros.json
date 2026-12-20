@@ -64,7 +64,7 @@
     "opciones": [],
     "efectos": null,
     "combate": {
-      "enemigo_id": "oso_negro_104",
+      "enemigo_id": "oso_104",
       "sorprendido": false,
       "permite_huir": true,
       "destino_victoria": "119",

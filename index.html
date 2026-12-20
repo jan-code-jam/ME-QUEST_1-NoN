@@ -482,25 +482,54 @@
       }
 
       // Tabla simplificada de combate estilo MERP (1d100 + PA - PD)
-      function resolverCombate(nombreEnemigo, enemigoPA, enemigoPD, enemigoPV) {
+      function resolverCombate(
+        nombreEnemigo,
+        enemigoPA,
+        enemigoPD,
+        enemigoPV,
+        enemigoExp = 0,
+        destinos = {},
+      ) {
         const log = document.getElementById("log-combate");
         log.style.display = "block";
 
         const tiradaJugador = Math.floor(Math.random() * 100) + 1;
         const resultado = tiradaJugador + estado.pa - enemigoPD;
         let textoLog = `🎲 Tirada: ${tiradaJugador} + ${estado.pa} (PA) - ${enemigoPD} (PD) = <strong>${resultado}</strong>. `;
+        const dano = Math.floor((resultado - 50) / 2);
 
         if (resultado >= 100) {
           textoLog += `¡Crítico letal! Derribas al ${nombreEnemigo} de un solo tajo.`;
+          estado.exp += enemigoExp;
+          actualizarHUD();
           log.innerHTML = textoLog;
-          volverAlMapa(`Has vencido al ${nombreEnemigo}.`);
+          mostrarResultadoCombate(
+            destinos.destino_victoria,
+            `Has vencido al ${nombreEnemigo}.`,
+          );
         } else if (resultado >= 60) {
-          const dano = Math.floor((resultado - 50) / 2);
+          if (dano >= enemigoPV) {
+            textoLog += `Derribas al ${nombreEnemigo} (${dano} PV).`;
+            estado.exp += enemigoExp;
+            actualizarHUD();
+            log.innerHTML = textoLog;
+            mostrarResultadoCombate(
+              destinos.destino_victoria,
+              `Has vencido al ${nombreEnemigo}.`,
+            );
+            return;
+          }
           textoLog += `Hieres al ${nombreEnemigo} (${dano} PV) y huye malherido.`;
           log.innerHTML = textoLog;
           volverAlMapa(`El ${nombreEnemigo} escapa tras recibir tu golpe.`);
         } else {
-          const danoRecibido = Math.floor(Math.random() * 8) + 4;
+          const bonificacionEnemigo = Number.isFinite(enemigoPA)
+            ? Math.floor((enemigoPA - estado.pd) / 10)
+            : 0;
+          const danoRecibido = Math.max(
+            1,
+            Math.floor(Math.random() * 8) + 4 + bonificacionEnemigo,
+          );
           estado.danoSufrido = Math.min(
             estado.resistenciaMax,
             estado.danoSufrido + danoRecibido,
@@ -508,6 +537,22 @@
           actualizarHUD();
           textoLog += `¡Fallas! El ${nombreEnemigo} te hiere por ${danoRecibido} PV.`;
           log.innerHTML = textoLog;
+          if (estado.danoSufrido >= estado.resistenciaMax) {
+            mostrarResultadoCombate(
+              destinos.destino_derrota,
+              `Has caído ante ${nombreEnemigo}.`,
+            );
+          }
+        }
+      }
+
+      function mostrarResultadoCombate(destino, mensaje) {
+        if (destino && destino !== "mapa") {
+          mostrarEncuentro(destino);
+          document.getElementById("texto-narrativo").textContent +=
+            `\n\n${mensaje}`;
+        } else {
+          volverAlMapa(mensaje);
         }
       }
 
@@ -522,7 +567,7 @@
         document.getElementById("log-combate").style.display = "none";
         document.getElementById("log-combate").textContent = "";
         document.getElementById("titulo-seccion").textContent =
-          `${info.nombre.split(" - ")[1]}`;
+          info.nombre || "Tierras Salvajes";
         document.getElementById("texto-narrativo").textContent = info.texto;
         /*document.getElementById("info-terreno").textContent =
           `Terreno: ${info.tipo || "llanura"} · Viaje: ${info.tiempo || 30} min`;*/
@@ -568,6 +613,35 @@
             btn.textContent = `🎲 Tirar 2d6 + ${encuentro.habilidad || "habilidad"}`;
             btn.onclick = () => resolverEncuentroConRango(encuentro);
             cont.appendChild(btn);
+          }
+
+          if (encuentro.tipo === "combate" && encuentro.combate) {
+            const enemigo = ENEMIGOS.find(
+              (item) => item.id === encuentro.combate.enemigo_id,
+            );
+            if (enemigo) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.textContent = `⚔️ Combatir contra ${enemigo.nombre}`;
+              btn.onclick = () =>
+                resolverCombate(
+                  enemigo.nombre,
+                  enemigo.pacc,
+                  enemigo.pd,
+                  enemigo.pr,
+                  enemigo.exp,
+                  encuentro.combate,
+                );
+              cont.appendChild(btn);
+            } else {
+              document.getElementById("texto-narrativo").textContent +=
+                "\n\nNo se encontraron los datos del enemigo para este combate.";
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.textContent = "Volver al mapa";
+              btn.onclick = () => volverAlMapa();
+              cont.appendChild(btn);
+            }
           }
 
           if (encuentro.tipo === "tienda") {
@@ -621,10 +695,17 @@
       function mostrarSeccion(idSeccion) {
         const sec = SECCIONES[idSeccion];
         if (!sec) {
-          document.getElementById("titulo-seccion").textContent = "Sección no disponible";
+          document.getElementById("titulo-seccion").textContent =
+            `Sección ${idSeccion} no disponible`;
           document.getElementById("texto-narrativo").textContent =
-            "Esta sección todavía no está preparada.";
-          document.getElementById("contenedor-opciones").innerHTML = "";
+            `El contenido de la sección ${idSeccion} todavía no está cargado.`;
+          const cont = document.getElementById("contenedor-opciones");
+          cont.innerHTML = "";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "Volver al mapa";
+          btn.onclick = () => volverAlMapa();
+          cont.appendChild(btn);
           return;
         }
         document.getElementById("titulo-seccion").textContent = sec.titulo;
