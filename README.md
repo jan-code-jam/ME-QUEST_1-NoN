@@ -37,6 +37,10 @@ credits/         Página y estilos de créditos
 npm test
 ```
 
+## Diseño técnico
+
+Consulta [`docs/game-engine-design.md`](docs/game-engine-design.md) para el flujo de estados, los contratos de datos, las responsabilidades de módulos y las decisiones técnicas pendientes.
+
 ## Tecnologías
 
 - HTML, CSS y JavaScript con módulos ES.
