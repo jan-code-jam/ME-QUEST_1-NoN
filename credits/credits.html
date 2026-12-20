@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créditos — Tolkien Quest: Night of the Nazgûl</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #06080b;
+    color: #e4dcc8;
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* Contenedor principal que une la ilustración 2.5D y los créditos */
+  .credits-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 440px) minmax(300px, 480px);
+    gap: 36px;
+    align-items: center;
+    max-width: 980px;
+    width: 100%;
+  }
+
+  @media (max-width: 780px) {
+    .credits-layout {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+    }
+  }
+
+  /* Ventana de la escena 2.5D Parallax */
+  .parallax-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(196, 169, 108, 0.35);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.92);
+    background: #0b1016;
+  }
+
+  .layer {
+    position: absolute;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    object-fit: cover;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  #layer-bg     { z-index: 1; }
+  #layer-nazgul { z-index: 2; }
+  #layer-wall   { z-index: 3; }
+  #layer-hobbit { z-index: 4; }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    box-shadow: inset 0 0 65px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Panel tipográfico de créditos */
+  .credits-panel {
+    background: rgba(13, 17, 23, 0.88);
+    border: 1px solid rgba(196, 169, 108, 0.28);
+    border-radius: 8px;
+    padding: 32px 30px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+  }
+
+  .series-tag {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c4a96c;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    color: #f3ead3;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(196, 169, 108, 0.25);
+  }
+
+  .credit-group {
+    margin-bottom: 16px;
+  }
+
+  .credit-role {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #9ba6b5;
+    margin-bottom: 3px;
+  }
+
+  .credit-name {
+    font-size: 1.05rem;
+    color: #ece3ce;
+  }
+
+  .credit-note {
+    font-size: 0.86rem;
+    color: #8b95a3;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 20px;
+    border: 1px solid #c4a96c;
+    color: #f3ead3;
+    text-decoration: none;
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .back-btn:hover {
+    background: #c4a96c;
+    color: #0b0e13;
+  }
+</style>
+</head>
+<body>
+
+<main class="credits-layout">
+  <!-- Escena ilustrada 2.5D -->
+  <div class="parallax-viewport" id="viewport">
+    <img src="capa1_fondo.png"  alt="Bosque y luna llena"  class="layer" id="layer-bg">
+    <img src="capa2_nazgul.png" alt="Nazgûl a caballo"     class="layer" id="layer-nazgul">
+    <img src="capa3_murete.png" alt="Murete y arbustos"    class="layer" id="layer-wall">
+    <img src="capa4_hobbit.png" alt="Hobbit escondido"     class="layer" id="layer-hobbit">
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Créditos de la obra -->
+  <section class="credits-panel">
+    <div class="series-tag">Tolkien Quest · Middle-Earth Quest (1985)</div>
+    <h1>Night of the Nazgûl</h1>
+
+    <div class="credit-group">
+      <div class="credit-role">Texto y aventura original</div>
+      <div class="credit-name">John David Ruemmler</div>
+    </div>
+
+    <div class="credit-group">
+      <div class="credit-role">Diseño del sistema de juego</div>
+      <div class="credit-name">S. Coleman Charlton</div>
+    </div>
+
+    <div class="credit-group">
+      <div class="credit-role">Ilustraciones interiores (Edición 1985)</div>
+      <div class="credit-name">James Holloway y Richard Britton</div>
+    </div>
+
+    <div class="credit-group">
+      <div class="credit-role">Portada original (Berkley Books)</div>
+      <div class="credit-name">Phil Heffernan</div>
+      <div class="credit-note">Reinterpretación pictórica inspirada en la técnica de Angus McBride</div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Volver al inicio</a>
+  </section>
+</main>
+
+<script>
+  const viewport = document.getElementById('viewport');
+
+  const layers = [
+    { el: document.getElementById('layer-bg'),     depth: 7,  scale: 1.00 },
+    { el: document.getElementById('layer-nazgul'), depth: 18, scale: 1.01 },
+    { el: document.getElementById('layer-wall'),   depth: 28, scale: 1.02 },
+    { el: document.getElementById('layer-hobbit'), depth: 42, scale: 1.04 }
+  ];
+
+  let mouseX = 0, mouseY = 0;
+  let targetX = 0, targetY = 0;
+  let isHovering = false;
+
+  viewport.addEventListener('mousemove', (e) => {
+    isHovering = true;
+    const rect = viewport.getBoundingClientRect();
+    targetX = (e.clientX - rect.left) / rect.width - 0.5;
+    targetY = (e.clientY - rect.top) / rect.height - 0.5;
+  });
+
+  viewport.addEventListener('mouseleave', () => {
+    isHovering = false;
+  });
+
+  // Bucle fluido a 60fps: combina respiración automática suave y seguimiento del ratón
+  function animate(time) {
+    if (!isHovering) {
+      // Movimiento pendular lento y orgánico cuando el usuario solo lee los créditos
+      targetX = Math.sin(time * 0.0007) * 0.22;
+      targetY = Math.cos(time * 0.0005) * 0.15;
+    }
+
+    // Interpolación suave (amortiguación)
+    mouseX += (targetX - mouseX) * 0.06;
+    mouseY += (targetY - mouseY) * 0.06;
+
+    layers.forEach(layer => {
+      const moveX = -mouseX * layer.depth;
+      const moveY = -mouseY * layer.depth;
+      layer.el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) scale(${layer.scale})`;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
