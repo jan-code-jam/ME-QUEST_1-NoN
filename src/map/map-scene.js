@@ -1,0 +1,143 @@
+import { coordTexto } from "./coordinates.js";
+
+const TERRAIN_COLORS = {
+  llanura: 0x6b7038,
+  camino: 0x8c734b,
+  bosque: 0x2d4a26,
+  colina: 0x57534a,
+  rio: 0x355c7d,
+  pantano: 0x3b4d3b,
+  pueblo: 0x9e622b,
+};
+
+export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
+  const Phaser = window.Phaser;
+  const Honeycomb = window.Honeycomb;
+
+  if (!Phaser || !Honeycomb) {
+    throw new Error("No se pudieron cargar Phaser y Honeycomb desde sus CDN.");
+  }
+
+  const { defineHex, Grid, rectangle } = Honeycomb;
+  const Hex = defineHex({
+    dimensions: 38,
+    orientation: Honeycomb.Orientation.POINTY,
+    origin: "topLeft",
+    offset: 1,
+  });
+  const grid = new Grid(Hex, rectangle({ width: 27, height: 8 }));
+  const config = {
+    type: Phaser.AUTO,
+    parent: "mapa-container",
+    backgroundColor: "#1f1c17",
+    scale: {
+      mode: Phaser.Scale.RESIZE,
+      width: "100%",
+      height: "100%",
+    },
+    scene: { create },
+  };
+
+  function create() {
+    const scene = this;
+    const offsetX = 60;
+    const offsetY = 60;
+    const worldWidth = 1860;
+    const worldHeight = 560;
+    let playerMarker;
+    let dragging = false;
+
+    const camera = scene.cameras.main;
+    camera.setBounds(0, 0, worldWidth, worldHeight);
+    const resizeCamera = () => {
+      camera.setSize(scene.scale.width, scene.scale.height);
+      camera.setZoom(
+        Math.max(
+          1,
+          scene.scale.width / worldWidth,
+          scene.scale.height / worldHeight,
+        ),
+      );
+    };
+    resizeCamera();
+    camera.centerOn(worldWidth, worldHeight / 2);
+    scene.scale.on("resize", resizeCamera);
+
+    scene.input.on("pointermove", (pointer) => {
+      if (!pointer.isDown) return;
+      if (Math.hypot(pointer.x - pointer.downX, pointer.y - pointer.downY) > 6) {
+        dragging = true;
+      }
+      camera.scrollX -=
+        (pointer.x - pointer.prevPosition.x) / camera.zoom;
+      camera.scrollY -=
+        (pointer.y - pointer.prevPosition.y) / camera.zoom;
+    });
+
+    scene.input.on("pointerup", () => {
+      setTimeout(() => {
+        dragging = false;
+      }, 50);
+    });
+
+    grid.forEach((hex) => {
+      const coordinate = coordTexto(hex.col, hex.row);
+      const location = data.map.find((item) => item.coord === coordinate);
+      const fill = location
+        ? TERRAIN_COLORS[location.tipo] || 0x3a352c
+        : 0x3a352c;
+      const points = hex.corners.map((point) => ({
+        x: point.x + offsetX,
+        y: point.y + offsetY,
+      }));
+      const polygon = scene.add
+        .polygon(0, 0, points, fill)
+        .setOrigin(0);
+      polygon.setStrokeStyle(2, 0x14120e);
+      polygon.setInteractive(
+        new Phaser.Geom.Polygon(points),
+        Phaser.Geom.Polygon.Contains,
+      );
+
+      scene.add
+        .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
+          fontSize: "11px",
+          fill: "#f5ebd6",
+          fontStyle: "bold",
+        })
+        .setOrigin(0.5);
+
+      polygon.on("pointerup", () => {
+        if (dragging) return;
+        const currentHex = grid.getHex({ col: state.col, row: state.row });
+
+        if (grid.distance(currentHex, hex) === 1) {
+          state.col = hex.col;
+          state.row = hex.row;
+          onMove(coordinate, location);
+          scene.tweens.add({
+            targets: playerMarker,
+            x: hex.x + offsetX,
+            y: hex.y + offsetY,
+            duration: 250,
+          });
+        } else if (currentHex !== hex) {
+          onInvalidMove();
+        }
+      });
+    });
+
+    const startingHex = grid.getHex({ col: state.col, row: state.row });
+    playerMarker = scene.add
+      .circle(
+        startingHex.x + offsetX,
+        startingHex.y + offsetY,
+        12,
+        0xd4a359,
+      )
+      .setStrokeStyle(2, 0x000000);
+    onReady(coordTexto(state.col, state.row));
+  }
+
+  return new Phaser.Game(config);
+}

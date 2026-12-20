@@ -1,0 +1,47 @@
+export function createGameState() {
+  return {
+    col: 26,
+    row: 3,
+    f: 10,
+    bonF: 1,
+    ag: 7,
+    bonAg: 0,
+    in: 4,
+    bonIn: -1,
+    pa: 45,
+    pd: 10,
+    resistenciaMax: 40,
+    danoSufrido: 0,
+    exp: 0,
+    dias: 1,
+    minutosTotales: 480,
+    habilidades: {
+      PACC: { total: 1, detalle: "0 hab + 1 F" },
+      PAP: { total: -2, detalle: "0 hab + 0 Ag" },
+      PD: { total: 0, detalle: "no + 0 Ag" },
+      Huida: { total: 0, detalle: "no + 0 Ag" },
+      General: { total: 1, detalle: "1 hab + 0 Ag" },
+      Pericia: { total: 1, detalle: "2 hab - 1 In" },
+      Percepcion: { total: 1, detalle: "2 hab - 1 In" },
+      Magia: { total: 0, detalle: "1 hab - 1 In" },
+    },
+    equipado: {
+      armadura: "Ninguna",
+      capa: "Capa de viaje",
+      daga: "Daga plateada (de Trancos)",
+      bolsa: "Cinturón con bolsa",
+    },
+    dinero: { plata: 3, cobre: 0 },
+    mochila: [
+      { id: "espada", nombre: "Espada (+1 daño)", tipo: "arma" },
+      { id: "lembas", nombre: "Comida (Lembas)", tipo: "comida", cantidad: 7 },
+      {
+        id: "hierba",
+        nombre: "Hierba curativa (Athelas)",
+        tipo: "curacion",
+        cantidad: 3,
+      },
+      { id: "mapa", nombre: "Mapa de la región", tipo: "especial" },
+    ],
+  };
+}
