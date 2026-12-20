@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentro en El Poney Pisador — Diálogo Interactivo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0a09;
+    color: #e7e5e4;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .scene-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: #14110f;
+  }
+
+  .portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+
+  /* Subtítulos de Trancos (Estado Hablando) */
+  .subtitle-box {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    text-align: center;
+    padding: 16px 26px;
+    background: linear-gradient(to top, rgba(10, 8, 6, 0.94), rgba(10, 8, 6, 0.78));
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #fcd34d;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .continue-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #a8a29e;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .continue-hint.visible {
+    opacity: 1;
+  }
+
+  /* Menú de opciones estilo SCUMM moderno */
+  .dialogue-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 32px 26px;
+    background: linear-gradient(to top, rgba(8, 7, 6, 0.97) 70%, rgba(8, 7, 6, 0));
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .option-btn {
+    background: transparent;
+    border: none;
+    color: #d6d3d1;
+    font-size: 1.05rem;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn::before {
+    content: '▸';
+    color: #f59e0b;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fef3c7;
+    padding-left: 16px;
+  }
+
+  .option-btn:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .hidden { display: none !important; }
+    
+ /* Capa negra para el fundido de salida */
+  .fade-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.9s ease-in-out;
+    z-index: 9999;
+  }
+
+  .fade-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .fade-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+</style>
+</head>
+<body>
+ 
+<div id="fadeOverlay" class="fade-overlay"></div>
+
+ 
+<div class="scene-container">
+  <img src="trancos_reposo.png" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
+
+  <div id="subtitleBox" class="subtitle-box" onclick="handleSubtitleClick()">
+    <span id="subtitleText"></span>
+    <span id="continueHint" class="continue-hint">Haz clic para responder ▾</span>
+  </div>
+
+  <div id="dialogueMenu" class="dialogue-menu hidden"></div>
+</div>
+
+<script>
+  const SPRITES = {
+    idle: 'trancos_reposo.png',
+    talking: 'trancos.gif'
+  };
+
+  // Precarga ambos archivos en memoria
+  Object.values(SPRITES).forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+
+    const tree = {
+    start: [
+      {
+        text: "¿Quién eres y qué sabes sobre mí?",
+        reply: "En estas tierras me llaman Trancos. Y sé que llevas algo que los Jinetes Negros llevan días rastreando.",
+        next: "start"
+      },
+      {
+        text: "No necesito la ayuda de un montaraz.",
+        reply: "No llegarás vivo ni a la Cima de los Vientos sin mí. Habla bajo; las paredes de Bree tienen oídos.",
+        next: "start"
+      },
+      {
+        text: "Háblame de los Jinetes Negros.",
+        reply: "Son los Nazgûl, espectros del Anillo. No ven como nosotros, pero huelen la sangre viva y sienten el peso que ocultas.",
+        next: "start"
+      },
+      {
+        text: "De acuerdo, te escucharé. (Salir)",
+        reply: "Bien. Prepárate para partir antes del alba. No dormiremos en las habitaciones esta noche.",
+        next: null,
+        redirect: "index.html" // <-- Destino al terminar la frase
+      }
+    ]
+  };
+
+  let currentBranch = 'start';
+  let pendingRedirect = null; // Guarda la URL si esta frase cierra la escena
+
+  const portrait = document.getElementById('portrait');
+  const subtitleBox = document.getElementById('subtitleBox');
+  const subtitleText = document.getElementById('subtitleText');
+  const continueHint = document.getElementById('continueHint');
+  const dialogueMenu = document.getElementById('dialogueMenu');
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    subtitleText.textContent = fullMessage;
+    isTyping = false;
+    setCharacterState('idle');
+
+    if (currentBranch) {
+      continueHint.textContent = 'Haz clic para responder ▾';
+      continueHint.classList.add('visible');
+    } else if (pendingRedirect) {
+      continueHint.textContent = 'Haz clic para continuar ▸';
+      continueHint.classList.add('visible');
+    }
+  }
+
+  const fadeOverlay = document.getElementById('fadeOverlay');
+
+  // Al cargar la página: despeja el negro suavemente e inicia el diálogo
+  window.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+      fadeOverlay.classList.add('fade-out');
+    });
+
+    setTimeout(() => {
+      speakLine("Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.");
+    }, 450); // Espera medio segundo a que empiece a verse la taberna
+  });
+
+  function handleSubtitleClick() {
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    if (pendingRedirect) {
+      // Vuelve a cubrir la pantalla en negro antes de redirigir
+      fadeOverlay.classList.remove('fade-out');
+
+      setTimeout(() => {
+        window.location.href = pendingRedirect;
+      }, 950);
+      return;
+    }
+    showOptions();
+  };
+
+
+  function showOptions() {
+    if (!currentBranch) return;
+    subtitleBox.classList.add('hidden');
+    setCharacterState('idle');
+    dialogueMenu.innerHTML = '';
+
+    tree[currentBranch].forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.text;
+      btn.onclick = () => {
+        currentBranch = opt.next;
+        pendingRedirect = opt.redirect || null;
+        speakLine(opt.reply);
+      };
+      dialogueMenu.appendChild(btn);
+    });
+
+    dialogueMenu.classList.remove('hidden');
+  };
+
+  //let currentBranch = 'start';
+  let typingTimer = null;
+  let fullMessage = '';
+  let isTyping = false;
+
+  function setCharacterState(state) {
+    if (state === 'talking') {
+      // Fuerza el reinicio del GIF animado desde el fotograma 1
+      portrait.src = `${SPRITES.talking}?t=${Date.now()}`;
+    } else {
+      portrait.src = SPRITES.idle;
+    }
+  }
+
+  function speakLine(text) {
+    dialogueMenu.classList.add('hidden');
+    continueHint.classList.remove('visible');
+    subtitleText.textContent = '';
+    subtitleBox.classList.remove('hidden');
+
+    fullMessage = `«${text}»`;
+    isTyping = true;
+    let index = 0;
+
+    setCharacterState('talking');
+
+    clearInterval(typingTimer);
+    typingTimer = setInterval(() => {
+      subtitleText.textContent += fullMessage.charAt(index);
+      index++;
+
+      if (index >= fullMessage.length) {
+        finishTyping();
+      }
+    }, 32);
+  }
+
+ /*
+  function finishTyping() {
+    clearInterval(typingTimer);
+    subtitleText.textContent = fullMessage;
+    isTyping = false;
+    setCharacterState('idle');
+
+    if (currentBranch) {
+      continueHint.classList.add('visible');
+    }
+  }
+
+  function handleSubtitleClick() {
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    showOptions();
+  }
+
+  function showOptions() {
+    if (!currentBranch) return;
+    subtitleBox.classList.add('hidden');
+    setCharacterState('idle');
+    dialogueMenu.innerHTML = '';
+
+    tree[currentBranch].forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.text;
+      btn.onclick = () => {
+        currentBranch = opt.next;
+        speakLine(opt.reply);
+      };
+      dialogueMenu.appendChild(btn);
+    });
+
+    dialogueMenu.classList.remove('hidden');
+  } 
+
+  window.addEventListener('DOMContentLoaded', () => {
+    speakLine("Llamas mucho la atención para alguien que intenta pasar desapercibido, pequeño hobbit.");
+  });*/
+</script>
+
+</body>
+</html>
