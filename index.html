@@ -522,7 +522,7 @@
         document.getElementById("log-combate").style.display = "none";
         document.getElementById("log-combate").textContent = "";
         document.getElementById("titulo-seccion").textContent =
-          `${info.nombre}`;
+          `${info.nombre.split(" - ")[1]}`;
         document.getElementById("texto-narrativo").textContent = info.texto;
         /*document.getElementById("info-terreno").textContent =
           `Terreno: ${info.tipo || "llanura"} · Viaje: ${info.tiempo || 30} min`;*/
