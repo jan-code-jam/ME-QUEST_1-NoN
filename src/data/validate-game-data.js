@@ -46,7 +46,12 @@ export function validateGameData(data) {
       typeof destination === "string" && destination.length > 0,
       `${path} necesita un destino de texto.`,
     );
-    if (destination === "mapa" || encountersById.has(destination)) return;
+    if (
+      destination === "mapa" ||
+      destination === "dialogue_trancos" ||
+      destination === "dialogue_cebadilla" ||
+      encountersById.has(destination)
+    ) return;
     if (/^\d+$/.test(destination)) {
       warnings.add(`La sección ${destination} aún no está en encounters.json.`);
       return;

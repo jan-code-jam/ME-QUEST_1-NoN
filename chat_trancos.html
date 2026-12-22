@@ -6,23 +6,24 @@
 <title>Encuentro en El Poney Pisador — Diálogo Interactivo</title>
 <link rel="stylesheet" href="chat_trancos.css" />
 </head>
-<body>
+<body data-npc="trancos">
  
 <div id="fadeOverlay" class="fade-overlay"></div>
 
  
 <div class="scene-container">
-  <img src="assets/characters/trancos_idle.png" alt="Trancos en El Poney Pisador" class="portrait" id="portrait">
+  <img class="portrait" id="portrait" fetchpriority="high" decoding="async">
 
   <div id="subtitleBox" class="subtitle-box">
+    <span id="npcName" class="npc-name">Trancos</span>
     <span id="subtitleText"></span>
     <span id="continueHint" class="continue-hint">Haz clic para responder ▾</span>
   </div>
 
-  <div id="dialogueMenu" class="dialogue-menu hidden"></div>
+  <div id="dialogueMenu" class="dialogue-menu"></div>
 </div>
 
-<script type="module" src="./src/pages/chat-trancos.js"></script>
+<script type="module" src="./src/pages/dialogue.js"></script>
 
 </body>
 </html>

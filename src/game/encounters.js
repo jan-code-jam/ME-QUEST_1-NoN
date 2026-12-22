@@ -94,6 +94,12 @@ export function createEncounterController({
   }
 
   function showEncounter(id) {
+    const dialogueUrl = getDialogueUrl(id);
+    if (dialogueUrl) {
+      navigateToDialogue(dialogueUrl);
+      return;
+    }
+
     const encounter = data.encountersById.get(id);
     if (!encounter) {
       showLegacySection(id);
@@ -292,4 +298,16 @@ function itemType(item) {
 
 function rollD6() {
   return Math.floor(Math.random() * 6) + 1;
+}
+
+export function getDialogueUrl(id) {
+  if (id === "dialogue_trancos") return "chat_trancos.html";
+  if (id === "dialogue_cebadilla") return "chat_cebadilla.html";
+  return null;
+}
+
+function navigateToDialogue(url) {
+  if (typeof window !== "undefined" && window.location) {
+    window.location.href = url;
+  }
 }

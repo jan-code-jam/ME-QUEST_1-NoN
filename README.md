@@ -12,20 +12,21 @@ python3 -m http.server 8000
 
 Abre `http://localhost:8000`. Phaser 3 y Honeycomb.js se cargan desde CDN, por lo que el mapa requiere conexión a internet.
 
-Las páginas auxiliares están disponibles en `/chat_trancos.html` y `/credits/`.
+Las páginas auxiliares están disponibles en `/chat_trancos.html`, `/chat_cebadilla.html` y `/credits/`.
 
 ## Estructura
 
 ```text
 assets/
-  characters/    Sprites de Trancos
+  characters/    Retratos y animaciones de NPC
   credits/       Capas de la ilustración de créditos
 data/            JSON del mapa, encuentros, enemigos, objetos y tiendas
 src/
   data/          Carga y validación de datos
+  dialogue/      Control compartido y configuraciones de diálogos por NPC
   game/          Estado, tiempo, inventario, combate y encuentros
   map/           Coordenadas y escena Phaser
-  pages/         Lógica de las páginas de diálogo y créditos
+  pages/         Entradas de páginas de diálogo y créditos
   ui/            Panel narrativo y hoja de personaje
 tests/           Pruebas unitarias de las reglas del juego
 credits/         Página y estilos de créditos

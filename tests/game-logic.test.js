@@ -9,6 +9,13 @@ import { createGameState } from "../src/game/state.js";
 import { getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
+import { getDialogueUrl } from "../src/game/encounters.js";
+
+test("Bree dialogue destinations map to their close-up pages", () => {
+  assert.equal(getDialogueUrl("dialogue_trancos"), "chat_trancos.html");
+  assert.equal(getDialogueUrl("dialogue_cebadilla"), "chat_cebadilla.html");
+  assert.equal(getDialogueUrl("446"), null);
+});
 
 test("campaign clock handles midnight and day changes", () => {
   assert.deepEqual(
