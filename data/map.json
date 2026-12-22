@@ -47,7 +47,6 @@
       { "texto": "🗨️ Hablar con Cebadilla", "destino": "dialogue_cebadilla" },
       { "texto": "🗨️ Hablar con Trancos", "destino": "dialogue_trancos" },
       { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
-      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
       { "texto": "🧭 Sigue adelante", "destino": "mapa" }
     ]
   },
