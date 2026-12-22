@@ -44,6 +44,9 @@
     "tiempo_calzada": 45,
     "texto": "Estás parado fuera del Poni Pisador, preguntándote qué tipo de coraje o temeridad te ha llevado a emprender este peligroso viaje. En las suaves sombras de la madrugada, el familiar y desgastado camino de la Gran Calzada del Este aparece repentinamente siniestro. Cada cara extraña parece seguirte mientras tomas tu decisión y te diriges de cabeza a esta más que peligrosa misión.",
     "opciones": [
+      { "texto": "🗨️ Hablar con Cebadilla", "destino": "dialogue_cebadilla" },
+      { "texto": "🗨️ Hablar con Trancos", "destino": "dialogue_trancos" },
+      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
       { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
       { "texto": "🧭 Sigue adelante", "destino": "mapa" }
     ]
