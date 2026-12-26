@@ -445,7 +445,7 @@ pacc: variant.pacc,
 pd: variant.pd,
 pr: variant.pr,
 exp: variant.exp,
-intro: (Tirada 2d6: ${roll}) ¡Aparece ${variant.nombre.trim()}!
+intro: `(Tirada 2d6: ${roll}) ¡Aparece ${variant.nombre.trim()}!`
 };
 } else {
 enemy = {
@@ -455,7 +455,7 @@ nombre: found.nombre.trim(),
 sprite: found.sprite || 'assets/sprites/tumulario.png',
 ambiente: found.ambiente || 'tumulos',
 espectral: found.espectral !== undefined ? found.espectral : true,
-intro: found.intro || ¡${found.nombre.trim()} te cierra el paso!
+intro: found.intro || `¡${found.nombre.trim()} te cierra el paso!`
 };
 }
 enemyMaxPr = Math.max(1, enemy.pr);
@@ -485,7 +485,7 @@ enemySprite.src = enemy.sprite;
 updateBars();
 // Caso especial del Orco #197 (sacar 12: tropieza y cae inconsciente)
 if (enemy.pr <= 0) {
-battleLog.textContent = ${enemy.intro} ¡Cae inconsciente sin llegar a atacarte!;
+battleLog.textContent = `${enemy.intro} ¡Cae inconsciente sin llegar a atacarte!`;
 endBattle('index.html');
 }
 }
