@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combate en las Quebradas de los Túmulos — Night of the Nazgûl</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070a0c;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .fade-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.85s ease-in-out;
+    z-index: 9999;
+  }
+  .fade-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Escenario principal 16:10 */
+  .battle-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(103, 232, 249, 0.2);
+    background: radial-gradient(circle at 65% 38%, #1e293b 0%, #0f172a 55%, #06090e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Niebla ambiental del fondo */
+  .mist-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 65%, rgba(34, 211, 238, 0.08) 0%, transparent 55%),
+      linear-gradient(to top, rgba(6, 9, 14, 0.95) 22%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* Plataforma / Suelo estilo JRPG */
+  .enemy-platform {
+    position: absolute;
+    right: 14%;
+    bottom: 29%;
+    width: 260px;
+    height: 64px;
+    background: radial-gradient(ellipse at center, rgba(51, 65, 85, 0.65) 0%, rgba(15, 23, 42, 0.2) 70%, transparent 100%);
+    border-radius: 50%;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    transform: rotateX(55deg);
+  }
+
+  /* Sombra proyectada en el suelo (sincronizada con la flotación) */
+  .enemy-shadow {
+    position: absolute;
+    right: 19%;
+    bottom: 31%;
+    width: 160px;
+    height: 28px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, transparent 75%);
+    border-radius: 50%;
+    animation: shadowPulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes shadowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(0.82); opacity: 0.5; }
+  }
+
+  /* Contenedor del sprite del Tumulario */
+  .enemy-wrapper {
+    position: absolute;
+    right: 15%;
+    bottom: 32%;
+    width: 250px;
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: ghostFloat 3.2s ease-in-out infinite;
+    z-index: 5;
+  }
+
+  .enemy-sprite {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  @keyframes ghostFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+
+  /* Animaciones de acción */
+  .anim-attack {
+    animation: enemyLunge 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  @keyframes enemyLunge {
+    0% { transform: translate(0, 0) scale(1); }
+    35% { transform: translate(-90px, 24px) scale(1.12); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  .anim-hit {
+    animation: enemyHit 0.4s steps(2) !important;
+  }
+  @keyframes enemyHit {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25)); }
+    25%, 75% { opacity: 0.2; filter: brightness(2.5) hue-rotate(140deg); }
+    50% { opacity: 0.9; transform: translateX(10px); }
+  }
+
+  .screen-shake {
+    animation: shake 0.35s ease-in-out;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-8px, 4px); }
+    40% { transform: translate(8px, -4px); }
+    60% { transform: translate(-5px, 2px); }
+    80% { transform: translate(5px, -2px); }
+  }
+
+  /* HUD Enemigo (Arriba Izquierda - estilo Pokémon) */
+  .hud-enemy {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    width: 310px;
+    padding: 14px 18px;
+    background: rgba(10, 15, 24, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(103, 232, 249, 0.28);
+    border-radius: 10px;
+    z-index: 10;
+  }
+
+  /* HUD Jugador (Abajo Derecha sobre el menú) */
+  .hud-player {
+    position: absolute;
+    bottom: 168px;
+    right: 28px;
+    width: 310px;
+    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: 10px;
+    z-index: 10;
+  }
+
+  .hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .hud-name {
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hud-tag {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+  }
+
+  .hp-bar-bg {
+    width: 100%;
+    height: 10px;
+    background: #1e293b;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hp-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    transition: width 0.4s ease, background 0.3s ease;
+  }
+
+  .hp-text {
+    text-align: right;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Panel Inferior: Consola de combate + Botones de acción */
+  .battle-footer {
+    position: relative;
+    margin-top: auto;
+    height: 148px;
+    padding: 16px 24px;
+    background: linear-gradient(to top, rgba(6, 9, 15, 0.98) 80%, rgba(6, 9, 15, 0.88));
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    z-index: 15;
+  }
+
+  .battle-log {
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .action-btn {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    transition: all 0.15s ease;
+  }
+
+  .action-btn:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+  }
+
+  .action-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .key-badge {
+    font-size: 0.75rem;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div id="fadeOverlay" class="fade-overlay"></div>
+
+<div class="battle-container" id="battleContainer">
+  <div class="mist-bg"></div>
+
+  <!-- HUD Enemigo -->
+  <div class="hud-enemy">
+    <div class="hud-header">
+      <span class="hud-name" style="color: #67e8f9;">Tumulario de Cardolan</span>
+      <span class="hud-tag">Espectro</span>
+    </div>
+    <div class="hp-bar-bg">
+      <div class="hp-bar-fill" id="enemyHpBar"></div>
+    </div>
+    <div class="hp-text" id="enemyHpText">45 / 45 PV</div>
+  </div>
+
+  <!-- Escenario y Sprite -->
+  <div class="enemy-platform"></div>
+  <div class="enemy-shadow"></div>
+  <div class="enemy-wrapper" id="enemyWrapper">
+    <!-- Sustituye "tumulario.png" por el nombre de tu archivo -->
+    <img src="tumulario.png" alt="Tumulario" class="enemy-sprite" id="enemySprite" crossorigin="anonymous">
+  </div>
+
+  <!-- HUD Jugador -->
+  <div class="hud-player">
+    <div class="hud-header">
+      <span class="hud-name" style="color: #fcd34d;">Viajero de Bree</span>
+      <span class="hud-tag">Nivel 2</span>
+    </div>
+    <div class="hp-bar-bg">
+      <div class="hp-bar-fill" id="playerHpBar"></div>
+    </div>
+    <div class="hp-text" id="playerHpText">30 / 30 PV</div>
+  </div>
+
+  <!-- Consola inferior y comandos -->
+  <div class="battle-footer">
+    <div class="battle-log" id="battleLog">
+      ¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.
+    </div>
+
+    <div class="action-grid" id="actionGrid">
+      <button class="action-btn" onclick="playerAction('attack')">
+        <span class="key-badge">1</span> Atacar
+      </button>
+      <button class="action-btn" onclick="playerAction('song')">
+        <span class="key-badge">2</span> Cantar verso
+      </button>
+      <button class="action-btn" onclick="playerAction('heal')">
+        <span class="key-badge">3</span> Pan de Bree
+      </button>
+      <button class="action-btn" onclick="playerAction('flee')">
+        <span class="key-badge">4</span> Huir
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const state = {
+    playerHp: 30,
+    playerMaxHp: 30,
+    enemyHp: 45,
+    enemyMaxHp: 45,
+    breadCount: 2,
+    busy: false,
+    over: false
+  };
+
+  const fadeOverlay = document.getElementById('fadeOverlay');
+  const battleContainer = document.getElementById('battleContainer');
+  const enemyWrapper = document.getElementById('enemyWrapper');
+  const enemySprite = document.getElementById('enemySprite');
+  const battleLog = document.getElementById('battleLog');
+  const buttons = document.querySelectorAll('.action-btn');
+
+  // Elimina automáticamente el fondo blanco puro (#FFFFFF) del sprite mediante Canvas
+  function removeWhiteBackground(imgEl) {
+    const tempImg = new Image();
+    tempImg.crossOrigin = 'anonymous';
+    tempImg.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = tempImg.width;
+      canvas.height = tempImg.height;
+      const ctx = canvas.getContext('2d');
+ctx.drawImage(tempImg, 0, 0);
+try {
+const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+const data = imgData.data;
+for (let i = 0; i < data.length; i += 4) {
+// Si el píxel es blanco o casi blanco, lo vuelve transparente
+if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
+data[i + 3] = 0;
+}
+}
+ctx.putImageData(imgData, 0, 0);
+imgEl.src = canvas.toDataURL('image/png');
+} catch (e) {
+// Si se abre en local sin servidor (file://), algunos navegadores bloquean getImageData
+console.warn('Para quitar el fondo blanco automático abre mediante servidor local o recórtalo en Photopea.');
+}
+};
+tempImg.src = imgEl.src;
+}
+function setButtonsDisabled(disabled) {
+buttons.forEach(btn => btn.disabled = disabled);
+}
+function updateBars() {
+const pPct = Math.max(0, (state.playerHp / state.playerMaxHp) * 100);
+const ePct = Math.max(0, (state.enemyHp / state.enemyMaxHp) * 100);
+const pBar = document.getElementById('playerHpBar');
+const eBar = document.getElementById('enemyHpBar');
+pBar.style.width = ${pPct}%;
+eBar.style.width = ${ePct}%;
+pBar.style.background = pPct < 30 ? '#ef4444' : pPct < 60 ? '#f59e0b' : 'linear-gradient(90deg, #10b981, #34d399)';
+eBar.style.background = ePct < 30 ? '#ef4444' : ePct < 60 ? '#f59e0b' : 'linear-gradient(90deg, #06b6d4, #67e8f9)';
+document.getElementById('playerHpText').textContent = ${Math.max(0, state.playerHp)} / ${state.playerMaxHp} PV;
+document.getElementById('enemyHpText').textContent = ${Math.max(0, state.enemyHp)} / ${state.enemyMaxHp} PV;
+}
+function playerAction(type) {
+if (state.busy || state.over) return;
+state.busy = true;
+setButtonsDisabled(true);
+if (type === 'attack') {
+const dmg = Math.floor(Math.random() * 6) + 7; // 7-12 daño
+state.enemyHp -= dmg;
+battleLog.textContent = ¡Lanzas un tajo rápido contra el Tumulario e infliges ${dmg} puntos de daño!;
+triggerHitEffect();
+}
+else if (type === 'song') {
+const dmg = Math.floor(Math.random() * 8) + 11; // 11-18 daño espiritual
+state.enemyHp -= dmg;
+battleLog.textContent = ¡Entonas los versos de Tom Bombadil! La luz de tus palabras quema al espectro (-${dmg} PV).;
+triggerHitEffect();
+}
+else if (type === 'heal') {
+if (state.breadCount <= 0) {
+battleLog.textContent = "Buscas en tu zurrón, pero ya no te queda Pan de Bree.";
+state.busy = false;
+setButtonsDisabled(false);
+return;
+}
+state.breadCount--;
+const heal = 14;
+state.playerHp = Math.min(state.playerMaxHp, state.playerHp + heal);
+battleLog.textContent = Comes un trozo de Pan de Bree y recuperas ${heal} PV. (Quedan ${state.breadCount});
+updateBars();
+}
+else if (type === 'flee') {
+battleLog.textContent = "¡Aprovechas la espesura de la niebla para escapar hacia el oeste!";
+endBattle('index.html');
+return;
+}
+if (state.enemyHp <= 0) {
+setTimeout(() => {
+battleLog.textContent = "¡El Tumulario se disuelve entre lamentos en la niebla! Has despejado el sendero.";
+endBattle('index.html');
+}, 1100);
+return;
+}
+// Turno del enemigo tras 1.3 segundos
+setTimeout(enemyTurn, 1300);
+}
+function triggerHitEffect() {
+updateBars();
+enemySprite.classList.remove('anim-hit');
+void enemySprite.offsetWidth;
+enemySprite.classList.add('anim-hit');
+}
+function enemyTurn() {
+const dmg = Math.floor(Math.random() * 5) + 5; // 5-9 daño
+state.playerHp -= dmg;
+battleLog.textContent = ¡El Tumulario se abalanza con un alarido helado y te hiere por ${dmg} PV!;
+enemyWrapper.classList.remove('anim-attack');
+void enemyWrapper.offsetWidth;
+enemyWrapper.classList.add('anim-attack');
+battleContainer.classList.remove('screen-shake');
+void battleContainer.offsetWidth;
+battleContainer.classList.add('screen-shake');
+updateBars();
+if (state.playerHp <= 0) {
+setTimeout(() => {
+battleLog.textContent = "El frío de los túmulos nubla tu vista... Has caído en la oscuridad.";
+endBattle('index.html');
+}, 1200);
+return;
+}
+setTimeout(() => {
+state.busy = false;
+setButtonsDisabled(false);
+}, 900);
+}
+function endBattle(targetUrl) {
+state.over = true;
+setTimeout(() => {
+fadeOverlay.classList.remove('fade-out');
+setTimeout(() => {
+window.location.href = targetUrl;
+}, 900);
+}, 1500);
+}
+// Atajos de teclado 1-4
+document.addEventListener('keydown', (e) => {
+if (state.busy || state.over) return;
+if (e.key === '1') playerAction('attack');
+if (e.key === '2') playerAction('song');
+if (e.key === '3') playerAction('heal');
+if (e.key === '4') playerAction('flee');
+});
+window.addEventListener('DOMContentLoaded', () => {
+removeWhiteBackground(enemySprite);
+requestAnimationFrame(() => {
+fadeOverlay.classList.add('fade-out');
+});
+});
