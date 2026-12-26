@@ -54,5 +54,20 @@
       { "min": 10, "max": 11, "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20, "exp": 20 },
       { "min": 12, "max": 12, "nombre": "Orco (Tropieza y cae inconsciente)", "pacc": 0, "pd": 0, "pr": 0, "exp": 0 }
     ]
+  },
+  {
+    "id": "tumulario_wight",
+    "nombre": "Tumulario de Cardolan",
+    "tipo": "fijo",
+    "pacc": 6,
+    "pd": 4,
+    "pr": 45,
+    "exp": 45,
+    "sprite": "assets/sprites/tumulario.png",
+    "ambiente": "tumulos",
+    "espectral": true,
+    "intro": "¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.",
+    "variantes_2d6": []
   }
+
 ]
