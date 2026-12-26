@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuentro junto al Tornasauce — Tom Bombadil</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090d08;
+    color: #ecfdf5;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  /* Capa negra para fundido de entrada y salida */
+  .fade-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.9s ease-in-out;
+    z-index: 9999;
+  }
+
+  .fade-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scene-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(163, 230, 53, 0.18);
+    background: #111a0e;
+  }
+
+  .portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+
+  /* Capa atmosférica: rayos de sol filtrados entre los sauces */
+  .sunbeams {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      rgba(254, 240, 138, 0.14) 0%,
+      rgba(254, 240, 138, 0.03) 35%,
+      transparent 60%,
+      rgba(190, 242, 100, 0.08) 85%,
+      transparent 100%
+    );
+    mix-blend-mode: screen;
+    animation: sunPulse 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes sunPulse {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+
+  /* Contenedor de motas de polen pixeladas */
+  .pollen-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .pollen {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fef08a;
+    box-shadow: 0 0 4px rgba(254, 240, 138, 0.85);
+    opacity: 0;
+    animation: floatPollen linear infinite;
+  }
+
+  @keyframes floatPollen {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.85;
+    }
+    80% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translate(36px, -68px);
+      opacity: 0;
+    }
+  }
+
+  /* Subtítulos de Tom Bombadil */
+  .subtitle-box {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    text-align: center;
+    padding: 16px 26px;
+    background: linear-gradient(to top, rgba(10, 16, 9, 0.94), rgba(14, 23, 12, 0.82));
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+    border: 1px solid rgba(163, 230, 53, 0.35);
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #fef08a;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+  }
+
+  .continue-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #bef264;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .continue-hint.visible {
+    opacity: 1;
+  }
+
+  /* Menú de opciones estilo SCUMM moderno */
+  .dialogue-menu {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 32px 26px;
+    background: linear-gradient(to top, rgba(8, 14, 7, 0.97) 70%, rgba(8, 14, 7, 0));
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+  }
+
+  .option-btn {
+    background: transparent;
+    border: none;
+    color: #d9f99d;
+    font-size: 1.05rem;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s ease;
+  }
+
+  .option-key {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #a3e635;
+    background: rgba(163, 230, 53, 0.14);
+    border: 1px solid rgba(163, 230, 53, 0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    min-width: 22px;
+    text-align: center;
+  }
+
+  .option-btn:hover {
+    background: rgba(163, 230, 53, 0.16);
+    color: #fef9c3;
+    padding-left: 16px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="fadeOverlay" class="fade-overlay"></div>
+
+<div class="scene-container">
+  <img src="tom_reposo.png" alt="Tom Bombadil junto al Tornasauce" class="portrait" id="portrait">
+  
+  <!-- Efectos atmosféricos del Bosque Viejo -->
+  <div class="sunbeams"></div>
+  <div class="pollen-layer" id="pollenLayer"></div>
+
+  <!-- Subtítulos de Tom -->
+  <div id="subtitleBox" class="subtitle-box" onclick="handleSubtitleClick()">
+    <span id="subtitleText"></span>
+    <span id="continueHint" class="continue-hint">Haz clic o pulsa Espacio para responder ▾</span>
+  </div>
+
+  <!-- Árbol de diálogo -->
+  <div id="dialogueMenu" class="dialogue-menu hidden"></div>
+</div>
+
+<script>
+  const SPRITES = {
+    idle: 'tom_reposo.png',
+    talking: 'tom.gif'
+  };
+
+  Object.values(SPRITES).forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+
+  const fadeOverlay = document.getElementById('fadeOverlay');
+  const portrait = document.getElementById('portrait');
+  const subtitleBox = document.getElementById('subtitleBox');
+  const subtitleText = document.getElementById('subtitleText');
+  const continueHint = document.getElementById('continueHint');
+  const dialogueMenu = document.getElementById('dialogueMenu');
+  const pollenLayer = document.getElementById('pollenLayer');
+
+  // Genera 12 motas de polen pixeladas con posiciones y velocidades aleatorias
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'pollen';
+    dot.style.left = `${8 + Math.random() * 84}%`;
+    dot.style.top = `${18 + Math.random() * 68}%`;
+    dot.style.animationDuration = `${6 + Math.random() * 7}s`;
+    dot.style.animationDelay = `${Math.random() * 6}s`;
+    pollenLayer.appendChild(dot);
+  }
+
+  const tree = {
+    start: [
+      {
+        text: "¿Quién eres tú, cantando solo en mitad de este bosque?",
+        reply: "¡Soy Tom Bombadil, viejo como las colinas y el agua del Tornasauce! ¡Hey dol! ¡Merry dol! Aquí los árboles escuchan mis canciones.",
+        next: "start"
+      },
+      {
+        text: "Huyo de unos Jinetes Negros que buscan La Comarca.",
+        reply: "Esas sombras frías no tienen poder bajo mis sauces, pero fuera de mis lindes acechan los caminos hacia Los Gamos y Hobbiton.",
+        next: "advice"
+      },
+      {
+        text: "¿Cómo puedo cruzar el Bosque Viejo sin perderme?",
+        reply: "No te fíes del Viejo Hombre Sauce ni de los senderos que se cierran a tu espalda. Sigue el curso del río hacia el oeste hasta la linde de Los Gamos.",
+        next: "advice"
+      },
+      {
+        text: "Debo apresurarme a llevar el aviso. ¡Gracias, Tom! (Salir)",
+        reply: "¡Corre ligero como el viento, pequeño viajero! ¡Ring a ding dillo! Que las estrellas guíen tus pasos fuera del bosque.",
+        next: null,
+        redirect: "index.html"
+      }
+    ],
+    advice: [
+      {
+        text: "¿Tienes algún consejo para esquivar a los Espectros?",
+        reply: "Mantente lejos de los caminos abiertos cuando caiga la noche y no respondas a sus llamadas. ¡Canta fuerte si el miedo te encoge el corazón!",
+        next: "start"
+      },
+      {
+        text: "¿Qué ruta es más segura hacia Hobbiton y Alforzaburgo?",
+        reply: "Cruza por Los Gamos hacia el Puente del Brandivino antes de medianoche, cuando las sombras aún vigilan el Camino Este.",
+        next: "start"
+      },
+      {
+        text: "Me marcho ya mismo hacia La Comarca. (Salir)",
+        reply: "¡Adiós, buen amigo! ¡Hop along, my little friend! Baya de Oro y yo velaremos porque los árboles te dejen pasar en paz.",
+        next: null,
+        redirect: "index.html"
+      }
+    ]
+  };
+
+  let currentBranch = 'start';
+  let pendingRedirect = null;
+  let typingTimer = null;
+  let fullMessage = '';
+  let isTyping = false;
+
+  function setCharacterState(state) {
+    if (state === 'talking') {
+      portrait.src = `${SPRITES.talking}?t=${Date.now()}`;
+    } else {
+      portrait.src = SPRITES.idle;
+    }
+  }
+
+  function speakLine(text) {
+    dialogueMenu.classList.add('hidden');
+    continueHint.classList.remove('visible');
+    subtitleText.textContent = '';
+    subtitleBox.classList.remove('hidden');
+
+    fullMessage = `«${text}»`;
+    isTyping = true;
+    let index = 0;
+
+    setCharacterState('talking');
+
+    clearInterval(typingTimer);
+    typingTimer = setInterval(() => {
+      subtitleText.textContent += fullMessage.charAt(index);
+      index++;
+
+      if (index >= fullMessage.length) {
+        finishTyping();
+      }
+    }, 30);
+  }
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    subtitleText.textContent = fullMessage;
+    isTyping = false;
+    setCharacterState('idle');
+
+    if (currentBranch) {
+      continueHint.textContent = 'Haz clic o pulsa Espacio para responder ▾';
+      continueHint.classList.add('visible');
+    } else if (pendingRedirect) {
+      continueHint.textContent = 'Haz clic o pulsa Espacio para volver al mapa ▸';
+      continueHint.classList.add('visible');
+    }
+  }
+
+  function handleSubtitleClick() {
+    if (isTyping) {
+      finishTyping();
+      return;
+    }
+    if (pendingRedirect) {
+      fadeOverlay.classList.remove('fade-out');
+      setTimeout(() => {
+        window.location.href = pendingRedirect;
+      }, 950);
+      return;
+    }
+    showOptions();
+  }
+
+  function showOptions() {
+    if (!currentBranch) return;
+    subtitleBox.classList.add('hidden');
+    setCharacterState('idle');
+    dialogueMenu.innerHTML = '';
+
+    tree[currentBranch].forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+btn.innerHTML = <span class="option-key">${idx + 1}</span><span>${opt.text}</span>;
+btn.onclick = () => selectOption(opt);
+dialogueMenu.appendChild(btn);
+});
+dialogueMenu.classList.remove('hidden');
+}
+function selectOption(opt) {
+currentBranch = opt.next;
+pendingRedirect = opt.redirect || null;
+speakLine(opt.reply);
+}
+// Soporte de teclado clásico (Espacio / Intro / 1-4)
+document.addEventListener('keydown', (e) => {
+if (!subtitleBox.classList.contains('hidden')) {
+if (e.code === 'Space' || e.code === 'Enter') {
+e.preventDefault();
+handleSubtitleClick();
+}
+} else if (!dialogueMenu.classList.contains('hidden')) {
+const num = parseInt(e.key, 10);
+const options = tree[currentBranch];
+if (num >= 1 && num <= options.length) {
+selectOption(options[num - 1]);
+}
+}
+});
+window.addEventListener('DOMContentLoaded', () => {
+requestAnimationFrame(() => {
+fadeOverlay.classList.add('fade-out');
+});
+setTimeout(() => {
+speakLine("¡Hey dol! ¡Merry dol! ¡Ring a dong dillo! ¿Qué trae a un viajero tan apresurado junto a los sauces del Tornasauce?");
+}, 450);
+});
