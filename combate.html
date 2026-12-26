@@ -455,7 +455,7 @@ nombre: found.nombre.trim(),
 sprite: found.sprite || 'assets/sprites/tumulario.png',
 ambiente: found.ambiente || 'tumulos',
 espectral: found.espectral !== undefined ? found.espectral : true,
-intro: found.intro || `¡${found.nombre.trim()} te cierra el paso!`
+intro: found.intro || '¡' + found.nombre.trim() + ' te cierra el paso!'
 };
 }
 enemyMaxPr = Math.max(1, enemy.pr);
@@ -463,8 +463,8 @@ setupBattleUI();
 }
 function setupBattleUI() {
 document.getElementById('enemyName').textContent = enemy.nombre;
-document.getElementById('enemyStats').textContent = PACC ${enemy.pacc >= 0 ? '+' + enemy.pacc : enemy.pacc} | PD ${enemy.pd >= 0 ? '+' + enemy.pd : enemy.pd};
-document.getElementById('playerStats').textContent = PACC +${player.pacc} | PD +${player.pd};
+document.getElementById('enemyStats').textContent = 'PACC ' + (enemy.pacc >= 0 ? '+' + enemy.pacc : enemy.pacc) + ' | PD ' + (enemy.pd >= 0 ? '+' + enemy.pd : enemy.pd);
+document.getElementById('playerStats').textContent = 'PACC ' + (player.pacc) + ' | PD ' + (player.pd);
 battleLog.textContent = enemy.intro;
 // Configura ambiente y animaciones (espectral vs físico)
 battleContainer.className = battle-container env-${enemy.ambiente};
@@ -485,7 +485,7 @@ enemySprite.src = enemy.sprite;
 updateBars();
 // Caso especial del Orco #197 (sacar 12: tropieza y cae inconsciente)
 if (enemy.pr <= 0) {
-battleLog.textContent = `${enemy.intro} ¡Cae inconsciente sin llegar a atacarte!`;
+battleLog.textContent = (enemy.intro) + ' ¡Cae inconsciente sin llegar a atacarte!';
 endBattle('index.html');
 }
 }
@@ -512,7 +512,7 @@ if (type === 'attack') {
 const roll = roll2d6();
 const dmg = Math.max(1, (roll + player.pacc) - enemy.pd);
 enemy.pr -= dmg;
-battleLog.textContent = Atacas (2d6: ${roll} + ${player.pacc} vs PD ${enemy.pd}) e infliges ${dmg} puntos de daño a ${enemy.nombre}.;
+battleLog.textContent = 'Atacas (2d6: ' + roll + (player.pacc) + ' vs PD ' + (enemy.pd) + ' e infliges ' + (dmg) + ' puntos de daño a ' + enemy.nombre + '.';
 triggerHitEffect();
 }
 else if (type === 'song') {
@@ -535,7 +535,7 @@ return;
 player.provisions--;
 const heal = 14;
 player.pr = Math.min(player.maxPr, player.pr + heal);
-battleLog.textContent = Tomas provisiones de viaje y recuperas ${heal} PR. (Quedan ${player.provisions});
+battleLog.textContent = 'Tomas provisiones de viaje y recuperas ' + heal ' + ' PR. (Quedan ' + (player.provisions) + ')';
 updateBars();
 }
 else if (type === 'flee') {
@@ -545,7 +545,7 @@ return;
 }
 if (enemy.pr <= 0) {
 setTimeout(() => {
-battleLog.textContent = ¡Has derrotado a ${enemy.nombre}! Obtienes ${enemy.exp} puntos de experiencia.;
+battleLog.textContent = '¡Has derrotado a ' + (enemy.nombre) + '! Obtienes ' + ${enemy.exp} + ' puntos de experiencia.';
 endBattle('index.html');
 }, 1150);
 return;
@@ -562,7 +562,7 @@ function enemyTurn() {
 const roll = roll2d6();
 const dmg = Math.max(1, (roll + enemy.pacc) - player.pd);
 player.pr -= dmg;
-battleLog.textContent = ¡${enemy.nombre} te golpea (2d6: ${roll}) y te resta ${dmg} PR!;
+battleLog.textContent = '¡' + (enemy.nombre) + ' te golpea (2d6: '+ ${roll} +') y te resta '+ ${dmg} +' PR!';
 enemyWrapper.classList.remove('anim-attack');
 void enemyWrapper.offsetWidth;
 enemyWrapper.classList.add('anim-attack');
