@@ -100,8 +100,8 @@
   }
 
   @keyframes shadowPulse {
-    0%, 100% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(0.82); opacity: 0.5; }
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+    50% { transform: translateX(-50%) scale(0.82); opacity: 0.5; }
   }
 
   /* Contenedor del sprite enemigo */
@@ -156,9 +156,8 @@
     animation: enemyLunge 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   @keyframes enemyLunge {
-    0% { transform: translate(0, 0) scale(1); }
-    35% { transform: translate(-90px, 24px) scale(1.12); }
-    100% { transform: translate(0, 0) scale(1); }
+    0%, 100% { transform: translate(-50%, 0) scale(1); }
+    35% { transform: translate(calc(-50% - 60px), 24px) scale(1.12); }
   }
 
   .anim-hit {
