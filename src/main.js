@@ -28,13 +28,13 @@ async function startGame() {
         panel.updateHud();
         characterSheet.render();
         //window.alert(result.message);
-        await showModal({ icon: "🌿", title: "Hierba curativa", body: res.message });
+        await showModal({ icon: "🌿", title: "Hierba curativa", body: result.message });
       },
       async onEatFood(index) {
         const message = eatRation(state, index);
         characterSheet.render();
         //window.alert(`🍞 ${message}`);
-        await showModal({ icon: "🍞", title: "Provisiones", body: msg });
+        await showModal({ icon: "🍞", title: "Provisiones", body: message });
       },
     });
 
@@ -57,6 +57,40 @@ async function startGame() {
       },
     });
 
+    async function handleTimeStep(minutes) {
+      const result = advanceTime(state, minutes);
+      syncNightFilter(result.isNight);
+      panel.updateHud();
+      characterSheet.render();
+    
+      if (result.justFellNight) {
+        const choice = await showModal({
+          icon: "🌙",
+          title: "Cae la noche sobre la Tierra Media",
+          body: "Son las 20:00 y las sombras cubren los caminos. Los Jinetes Negros acechan en la oscuridad.\n\nSi continuas viajando de noche, el tiempo se triplicará, recibirás 1 punto de daño por hora y tus bonificadores se reducirán a la mitad.",
+          choices: [
+            { id: "rest", label: "⛺ Acampar y descansar hasta el amanecer (-1 ración)" },
+            { id: "continue", label: "🌑 Continuar aventurándose en la noche", secondary: true },
+          ],
+        });
+    
+        if (choice === "rest") {
+          const restResult = restAtNight(state);
+          syncNightFilter(restResult.time.isNight);
+          panel.updateHud();
+          characterSheet.render();
+          await showModal({
+            icon: "☀️",
+            title: `Amanece el Día ${restResult.time.day}`,
+            body: `Despiertas con las primeras luces del alba.\n\n${restResult.summary}`,
+            choices: [{ id: "ok", label: "Continuar el viaje" }],
+          });
+        } else {
+          state.enActividadNocturna = true;
+        }
+      }
+    }
+    
     panel.updateHud();
     startMapGame({
       state,
@@ -97,40 +131,6 @@ async function startGame() {
     mapContainer.style.filter = isNight
       ? "brightness(0.55) hue-rotate(190deg) saturate(1.25)"
       : "none";
-  }
-  
-  async function handleTimeStep(minutes) {
-    const result = advanceTime(state, minutes);
-    syncNightFilter(result.isNight);
-    panel.updateHud();
-    characterSheet.render();
-  
-    if (result.justFellNight) {
-      const choice = await showModal({
-        icon: "🌙",
-        title: "Cae la noche sobre la Tierra Media",
-        body: "Son las 20:00 y las sombras cubren los caminos. Los Jinetes Negros acechan en la oscuridad.\n\nSi continuas viajando de noche, el tiempo se triplicará, recibirás 1 punto de daño por hora y tus bonificadores se reducirán a la mitad.",
-        choices: [
-          { id: "rest", label: "⛺ Acampar y descansar hasta el amanecer (-1 ración)" },
-          { id: "continue", label: "🌑 Continuar aventurándose en la noche", secondary: true },
-        ],
-      });
-  
-      if (choice === "rest") {
-        const restResult = restAtNight(state);
-        syncNightFilter(restResult.time.isNight);
-        panel.updateHud();
-        characterSheet.render();
-        await showModal({
-          icon: "☀️",
-          title: `Amanece el Día ${restResult.time.day}`,
-          body: `Despiertas con las primeras luces del alba.\n\n${restResult.summary}`,
-          choices: [{ id: "ok", label: "Continuar el viaje" }],
-        });
-      } else {
-        state.enActividadNocturna = true;
-      }
-    }
   }
 }
 
