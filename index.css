@@ -228,3 +228,17 @@
           min-height: 300px;
         }
       }
+
+        .diario-separador {
+          text-align: center;
+          color: #d4a359;
+          font-weight: bold;
+          font-size: 0.88rem;
+          letter-spacing: 0.08em;
+          margin: 14px 0 8px 0;
+        }
+        
+        .diario-hora {
+          color: #d4a359;
+          font-weight: bold;
+        }
