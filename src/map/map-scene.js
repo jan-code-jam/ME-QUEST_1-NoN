@@ -1,4 +1,5 @@
 import { coordTexto, parseCoord } from "./coordinates.js";
+import { isModalOpen } from "../ui/modal.js";
 
 const TERRAIN_COLORS = {
   llanura: 0x6b7038,
@@ -90,7 +91,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     scene.scale.on("resize", resizeCamera);
 
     scene.input.on("pointermove", (pointer) => {
-      if (!pointer.isDown) return;
+      if (isModalOpen() || !pointer.isDown) return;
       if (Math.hypot(pointer.x - pointer.downX, pointer.y - pointer.downY) > 6) {
         dragging = true;
       }
@@ -148,6 +149,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       debugLabels.push(debugText);
       
       polygon.on("pointerover", () => {
+        if (isModalOpen()) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
         if (grid.distance(currentHex, hex) === 1) {
           polygon.setDepth(2);
@@ -171,7 +173,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       });
       
       polygon.on("pointerup", () => {
-        if (dragging) return;
+        if (dragging || isModalOpen()) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
         if (grid.distance(currentHex, hex) === 1) {
