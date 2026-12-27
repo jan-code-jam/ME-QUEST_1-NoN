@@ -12,7 +12,70 @@ export function getCampaignTime(state) {
   };
 }
 
+/*
 export function advanceTime(state, minutes) {
   state.minutosTotales += minutes;
   return getCampaignTime(state);
+}*/
+
+
+export function advanceTime(state, baseMinutes) {
+  const before = getCampaignTime(state);
+  const effectiveMinutes = state.enActividadNocturna ? baseMinutes * 3 : baseMinutes;
+
+  state.minutosTotales += effectiveMinutes;
+
+  // Regla nocturna: 1 punto de daño por cada hora de actividad en la oscuridad
+  if (state.enActividadNocturna) {
+    const damage = Math.floor(effectiveMinutes / 60);
+    if (damage > 0) {
+      state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
+    }
+  }
+
+  const after = getCampaignTime(state);
+  const justFellNight = !before.isNight && after.isNight && !state.enActividadNocturna;
+
+  return {
+    ...after,
+    effectiveMinutes,
+    justFellNight,
+  };
+}
+
+export function restAtNight(state) {
+  const minutesOfDay = state.minutosTotales % 1440;
+  const activityMinutes = Math.max(0, minutesOfDay - (state.minutosInicio ?? 480));
+
+  // Penalización si trasnochó: el nuevo día empieza con (actividad - 780) minutos extra
+  const carryOver = state.enActividadNocturna ? Math.max(0, activityMinutes - 780) : 0;
+
+  const currentDayIndex = Math.floor(state.minutosTotales / 1440);
+  const nextMorningBase = (currentDayIndex + 1) * 1440 + (state.minutosInicio ?? 480);
+  state.minutosTotales = nextMorningBase + carryOver;
+  state.enActividadNocturna = false;
+
+  // Consumo de ración/comida según las reglas del manual
+  const foodIndex = state.mochila.findIndex(
+    (item) => item.tipo === "comida" && item.cantidad > 0
+  );
+
+  let summary = "";
+  if (foodIndex !== -1) {
+    state.mochila[foodIndex].cantidad -= 1;
+    if (state.mochila[foodIndex].cantidad <= 0) {
+      state.mochila.splice(foodIndex, 1);
+    }
+    const healed = Math.min(15, state.danoSufrido);
+    state.danoSufrido -= healed;
+    summary = `Consumes 1 ración de viaje y recuperas ${healed} puntos de Resistencia.`;
+  } else {
+    state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + 5);
+    summary = "No te quedan provisiones: pasas la noche con hambre y sufres +5 de daño.";
+  }
+
+  return {
+    time: getCampaignTime(state),
+    summary,
+  };
 }
