@@ -3,6 +3,7 @@ import { createGameState } from "./game/state.js";
 import { advanceTime } from "./game/time.js";
 import { eatRation, useHealingHerb } from "./game/inventory.js";
 import { createEncounterController } from "./game/encounters.js";
+import { logJournal } from "./game/journal.js";
 import { startMapGame } from "./map/map-scene.js";
 import { createCharacterSheet } from "./ui/character-sheet.js";
 import { createStoryPanel } from "./ui/story-panel.js";
@@ -27,14 +28,14 @@ async function startGame() {
         const result = useHealingHerb(state, index);
         panel.updateHud();
         characterSheet.render();
-        //window.alert(result.message);
         await showModal({ icon: "🌿", title: "Hierba curativa", body: result.message });
+        logJournal(state, result.message); 
       },
       async onEatFood(index) {
         const message = eatRation(state, index);
         characterSheet.render();
-        //window.alert(`🍞 ${message}`);
         await showModal({ icon: "🍞", title: "Provisiones", body: message });
+        logJournal(state, message);
       },
     });
 
@@ -79,6 +80,7 @@ async function startGame() {
           syncNightFilter(restResult.time.isNight);
           panel.updateHud();
           characterSheet.render();
+          logJournal(state, `Acampas y descansas hasta el amanecer. ${restResult.summary}`);
           await showModal({
             icon: "☀️",
             title: `Amanece el Día ${restResult.time.day}`,
@@ -106,9 +108,10 @@ async function startGame() {
       state,
       data,
       async onMove(coordinate, location) {
-        //advanceTime(state, location ? location.tiempo : 30);
+        const destino = location?.nombre ? `${location.nombre} (${coordinate})` : coordinate;
+        const terreno = location?.tipo ? ` siguiendo el ${location.tipo}` : "";
+        logJournal(state, `Viajas hacia ${destino}${terreno}.`);
         await handleTimeStep(location ? location.tiempo : 30);
-        //panel.updateHud();
         encounters.renderLocation(coordinate);
       },
       onInvalidMove() {
