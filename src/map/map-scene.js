@@ -52,6 +52,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     const worldHeight = 560;
     let playerMarker;
     let dragging = false;
+    let isMoving = false;
 
     const isDebug = new URLSearchParams(window.location.search).has("debug");
     const debugLabels = [];
@@ -221,19 +222,19 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       repeat: -1,
       ease: "Sine.easeInOut",
     });
-
+    
     // Pausa o reanuda el parpadeo según si hay modal abierto o está viajando
     scene.events.on("update", () => {
       const busy = isModalOpen() || state.enCombate || isMoving;
       if (busy && idlePulseTween.isPlaying()) {
         idlePulseTween.pause();
+        hoverTooltip.setVisible(false);
         playerMarker.setAlpha(1);
       } else if (!busy && idlePulseTween.isPaused()) {
         idlePulseTween.resume();
+        hoverTooltip.setVisible(true);
       }
     });
-
-    let isMoving = false;
 
     function animateMarkerTo(hex) {
       const targetX = hex.x + offsetX;
