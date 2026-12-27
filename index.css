@@ -28,6 +28,7 @@
         display: flex;
         flex-direction: column;
         background: #24201a;
+        padding: 24px;
       }
 
         #panel-libro > div {
@@ -183,7 +184,9 @@
           z-index: 20;   
         }
         .tabs-panel {
-          top: 48px; 
+          top: 48px;
+        position: sticky; 
+        z-index: 19;
         }
       }
 
