@@ -23,16 +23,18 @@ async function startGame() {
     };
 
     const characterSheet = createCharacterSheet(state, data.itemsById, {
-      onUseHerb(index) {
+      async onUseHerb(index) {
         const result = useHealingHerb(state, index);
         panel.updateHud();
         characterSheet.render();
-        window.alert(result.message);
+        //window.alert(result.message);
+        await showModal({ icon: "🌿", title: "Hierba curativa", body: res.message });
       },
-      onEatFood(index) {
+      async onEatFood(index) {
         const message = eatRation(state, index);
         characterSheet.render();
-        window.alert(`🍞 ${message}`);
+        //window.alert(`🍞 ${message}`);
+        await showModal({ icon: "🍞", title: "Provisiones", body: msg });
       },
     });
 
