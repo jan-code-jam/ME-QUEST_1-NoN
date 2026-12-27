@@ -34,12 +34,15 @@ export function advanceTime(state, baseMinutes) {
   }
 
   const after = getCampaignTime(state);
-  const justFellNight = !before.isNight && after.isNight && !state.enActividadNocturna;
+  //const justFellNight = !before.isNight && after.isNight && !state.enActividadNocturna;
+  const justFellNight = !before.isNight && after.isNight;
+  const justDawned = before.isNight && !after.isNight;
 
   return {
     ...after,
     effectiveMinutes,
     justFellNight,
+    justDawned,
   };
 }
 
