@@ -150,6 +150,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       polygon.on("pointerover", () => {
         const currentHex = grid.getHex({ col: state.col, row: state.row });
         if (grid.distance(currentHex, hex) === 1) {
+          polygon.setDepth(2);
           polygon.setFillStyle(fill, 0.85);
           polygon.setStrokeStyle(2, 0xf5ebd6);
           const label = location?.nombre
@@ -163,6 +164,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       });
       
       polygon.on("pointerout", () => {
+        polygon.setDepth(0);
         polygon.setFillStyle(fill, 1);
         polygon.setStrokeStyle(2, 0x14120e);
         hoverTooltip.setVisible(false);
