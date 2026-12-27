@@ -57,7 +57,7 @@ export function advanceTime(state, baseMinutes) {
   state.minutosDespierto = (state.minutosDespierto ?? 0) + effectiveMinutes;
 
   // Regla nocturna: 1 punto de daño por cada hora de actividad en la oscuridad
-  if (state.enActividadNocturna && before.isNight) {
+  /*if (state.enActividadNocturna && before.isNight) {
     const nightPortion = Math.min(
       effectiveMinutes,
       state.minutosTotales % 1440 >= 1200 || state.minutosTotales % 1440 < 360
@@ -68,7 +68,13 @@ export function advanceTime(state, baseMinutes) {
     if (damage > 0) {
       state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
     }
+  }*/
+
+  let nightSpent = 0;
+  if (state.enActividadNocturna && before.isNight) {
+    nightSpent = Math.min(effectiveMinutes, minsUntilDawn);
   }
+  const hourlyDamage = Math.floor(nightSpent / 60);
 
   const after = getCampaignTime(state);
   //const justFellNight = !before.isNight && after.isNight && !state.enActividadNocturna;
