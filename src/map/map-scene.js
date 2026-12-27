@@ -211,6 +211,52 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     const scale = targetHeight / playerMarker.height;
     playerMarker.setScale(scale);
     
+    // Parpadeo/pulso suave mientras espera movimiento del jugador
+    const idlePulseTween = scene.tweens.add({
+      targets: playerMarker,
+      alpha: 0.45,
+      duration: 650,
+      yoyo: true,
+      repeat: -1,
+      ease: "Sine.easeInOut",
+    });
+
+    // Pausa o reanuda el parpadeo según si hay modal abierto o está viajando
+    scene.events.on("update", () => {
+      const busy = isModalOpen() || state.enCombate || isMoving;
+      if (busy && idlePulseTween.isPlaying()) {
+        idlePulseTween.pause();
+        playerMarker.setAlpha(1);
+      } else if (!busy && idlePulseTween.isPaused()) {
+        idlePulseTween.resume();
+      }
+    });
+
+    let isMoving = false;
+
+    function animateMarkerTo(hex) {
+      const targetX = hex.x + offsetX;
+      const targetY = hex.y + offsetY;
+
+      // Mira a la derecha por defecto: flipX = true si va hacia la izquierda
+      if (targetX < playerMarker.x - 1) {
+        playerMarker.setFlipX(true);
+      } else if (targetX > playerMarker.x + 1) {
+        playerMarker.setFlipX(false);
+      }
+
+      isMoving = true;
+      scene.tweens.add({
+        targets: playerMarker,
+        x: targetX,
+        y: targetY,
+        duration: 250,
+        onComplete: () => {
+          isMoving = false;
+        },
+      });
+    }
+    
     function movePlayerTo(coordinate) {
       const position = parseCoord(coordinate);
       const hex = grid.getHex(position);
