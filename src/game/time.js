@@ -25,6 +25,7 @@ export function advanceTime(state, baseMinutes) {
   const effectiveMinutes = state.enActividadNocturna ? baseMinutes * 3 : baseMinutes;
 
   state.minutosTotales += effectiveMinutes;
+  state.minutosDespierto = (state.minutosDespierto ?? 0) + effectiveMinutes;
 
   // Regla nocturna: 1 punto de daño por cada hora de actividad en la oscuridad
   if (state.enActividadNocturna) {
@@ -48,7 +49,7 @@ export function advanceTime(state, baseMinutes) {
 }
 
 export function restAtNight(state) {
-  const minutesOfDay = state.minutosTotales % 1440;
+  const minutesOfDay = (state.minutosTotales - 360) % 1440;
   const activityMinutes = Math.max(0, minutesOfDay - (state.minutosInicio ?? 480));
 
   // Penalización si trasnochó: el nuevo día empieza con (actividad - 780) minutos extra
