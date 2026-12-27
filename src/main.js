@@ -114,7 +114,7 @@ async function startGame() {
         logJournal(state, `Viajas hacia ${destino}${terreno}.`);
         await handleTimeStep(location ? location.tiempo : 30);
         encounters.renderLocation(coordinate);
-      },*/
+      },
       async onMove(coordinate, location, fromCoordinate) {
         await handleTimeStep(location ? location.tiempo : 30);
       
@@ -125,7 +125,18 @@ async function startGame() {
       
         logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
         encounters.renderLocation(coordinate);
+      },*/
+      async onMove(coordinate, location, direction) {
+        await handleTimeStep(location ? location.tiempo : 30);
+      
+        const rumbo = direction ? ` hacia el ${direction}` : "";
+        const lugar = location?.nombre ? ` (${location.nombre} - ${coordinate})` : ` (${coordinate})`;
+        const terreno = location?.tipo === "camino" ? " siguiendo el camino" : "";
+      
+        logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
+        encounters.renderLocation(coordinate);
       },
+      
       onInvalidMove() {
         panel.setNarrative(
           title.textContent,
