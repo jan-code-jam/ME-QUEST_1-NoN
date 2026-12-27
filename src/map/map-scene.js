@@ -127,16 +127,6 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         Phaser.Geom.Polygon.Contains,
       );
 
-      // Antiguo texto de coords en el hex
-      /*
-      scene.add
-        .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
-          fontSize: "11px",
-          fill: "#f5ebd6",
-          fontStyle: "bold",
-        })
-        .setOrigin(0.5); */
-
       const debugText = scene.add
       .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
         fontSize: "11px",
@@ -178,15 +168,10 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
         if (grid.distance(currentHex, hex) === 1) {
+          const fromCoordinate = coordTexto(state.col, state.row);
           state.col = hex.col;
           state.row = hex.row;
           onMove(coordinate, location);
-          /*scene.tweens.add({
-            targets: playerMarker,
-            x: hex.x + offsetX,
-            y: hex.y + offsetY,
-            duration: 250,
-          });*/
           animateMarkerTo(hex);
         } else if (currentHex !== hex) {
           onInvalidMove();
@@ -195,14 +180,6 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     });
 
     const startingHex = grid.getHex({ col: state.col, row: state.row });
-    /*playerMarker = scene.add
-      .circle(
-        startingHex.x + offsetX,
-        startingHex.y + offsetY,
-        12,
-        0xd4a359,
-      )
-      .setStrokeStyle(2, 0x000000);*/
 
     playerMarker = scene.add
       .image(startingHex.x + offsetX, startingHex.y + offsetY, "player-token")
@@ -232,7 +209,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         playerMarker.setAlpha(1);
       } else if (!busy && idlePulseTween.isPaused()) {
         idlePulseTween.resume();
-        hoverTooltip.setVisible(true);
+        //hoverTooltip.setVisible(true);
       }
     });
 
@@ -266,12 +243,6 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
       state.col = hex.col;
       state.row = hex.row;
-      /*scene.tweens.add({
-        targets: playerMarker,
-        x: hex.x + offsetX,
-        y: hex.y + offsetY,
-        duration: 250,
-      });*/
       animateMarkerTo(hex);
     }
 
