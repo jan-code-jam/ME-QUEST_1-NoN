@@ -53,11 +53,22 @@ export function restAtNight(state) {
   const activityMinutes = Math.max(0, minutesOfDay - (state.minutosInicio ?? 480));
 
   // Penalización si trasnochó: el nuevo día empieza con (actividad - 780) minutos extra
-  const carryOver = state.enActividadNocturna ? Math.max(0, activityMinutes - 780) : 0;
+  /*const carryOver = state.enActividadNocturna ? Math.max(0, activityMinutes - 780) : 0;
 
   const currentDayIndex = Math.floor(state.minutosTotales / 1440);
   const nextMorningBase = (currentDayIndex + 1) * 1440 + (state.minutosInicio ?? 480);
   state.minutosTotales = nextMorningBase + carryOver;
+  state.enActividadNocturna = false;*/
+
+  const carryOver = state.enActividadNocturna
+    ? Math.max(0, (state.minutosDespierto ?? 0) - 780)
+    : 0;
+
+  const currentJourneyIndex = Math.floor(Math.max(0, state.minutosTotales - 360) / 1440);
+  const nextMorningBase = (currentJourneyIndex + 1) * 1440 + (state.minutosInicio ?? 480);
+
+  state.minutosTotales = nextMorningBase + carryOver;
+  state.minutosDespierto = 0;
   state.enActividadNocturna = false;
 
   // Consumo de ración/comida según las reglas del manual
