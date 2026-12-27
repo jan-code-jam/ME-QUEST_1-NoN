@@ -115,6 +115,7 @@
         background: #24201a;
       }
         #vista-historia,
+        #vista-diario,
         #vista-ficha {
           flex: 1;
           overflow-y: auto;
@@ -137,6 +138,25 @@
         border-color: #d4a359;
         font-weight: bold;
       }
+
+      /* Diario y log de eventos */  
+        .diario-entrada {
+          background: #171410;
+          border: 1px solid #3d3324;
+          border-left: 3px solid #d4a359;
+          padding: 10px 12px;
+          border-radius: 4px;
+          margin-bottom: 10px;
+          font-size: 0.92rem;
+          line-height: 1.5;
+        }
+        
+        .diario-meta {
+          display: block;
+          font-size: 0.8rem;
+          color: #d4a359;
+          margin-bottom: 4px;
+        }
 
       /* Hoja de personaje e inventario */
       .ficha-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
