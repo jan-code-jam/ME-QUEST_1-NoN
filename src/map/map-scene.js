@@ -171,7 +171,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
           const fromCoordinate = coordTexto(state.col, state.row);
           state.col = hex.col;
           state.row = hex.row;
-          onMove(coordinate, location);
+          onMove(coordinate, location, fromCoordinate);
           animateMarkerTo(hex);
         } else if (currentHex !== hex) {
           onInvalidMove();
