@@ -7,6 +7,9 @@ import { startMapGame } from "./map/map-scene.js";
 import { createCharacterSheet } from "./ui/character-sheet.js";
 import { createStoryPanel } from "./ui/story-panel.js";
 
+import { restAtNight } from "./game/time.js";
+import { showModal } from "./ui/modal.js";
+
 async function startGame() {
   const title = document.getElementById("titulo-seccion");
   const narrative = document.getElementById("texto-narrativo");
@@ -45,9 +48,10 @@ async function startGame() {
       onMoveTo(coordinate) {
         movePlayerTo(coordinate);
       },
-      onAdvanceTime(minutes) {
-        advanceTime(state, minutes);
-        panel.updateHud();
+      async onAdvanceTime(minutes) {
+        //advanceTime(state, minutes);
+        await handleTimeStep(minutes);
+        //panel.updateHud();
       },
     });
 
@@ -55,9 +59,10 @@ async function startGame() {
     startMapGame({
       state,
       data,
-      onMove(coordinate, location) {
-        advanceTime(state, location ? location.tiempo : 30);
-        panel.updateHud();
+      async onMove(coordinate, location) {
+        //advanceTime(state, location ? location.tiempo : 30);
+        await handleTimeStep(location ? location.tiempo : 30);
+        //panel.updateHud();
         encounters.renderLocation(coordinate);
       },
       onInvalidMove() {
@@ -78,6 +83,52 @@ async function startGame() {
       error instanceof Error
         ? `${error.message} Comprueba la conexión y vuelve a cargar la página.`
         : "Comprueba la conexión y vuelve a cargar la página.";
+  }
+
+  const mapContainer = document.getElementById("mapa-container");
+  if (mapContainer) {
+    mapContainer.style.transition = "filter 1.6s ease";
+  }
+  
+  function syncNightFilter(isNight) {
+    if (!mapContainer) return;
+    mapContainer.style.filter = isNight
+      ? "brightness(0.55) hue-rotate(190deg) saturate(1.25)"
+      : "none";
+  }
+  
+  async function handleTimeStep(minutes) {
+    const result = advanceTime(state, minutes);
+    syncNightFilter(result.isNight);
+    panel.updateHud();
+    characterSheet.render();
+  
+    if (result.justFellNight) {
+      const choice = await showModal({
+        icon: "🌙",
+        title: "Cae la noche sobre la Tierra Media",
+        body: "Son las 20:00 y las sombras cubren los caminos. Los Jinetes Negros acechan en la oscuridad.\n\nSi continuas viajando de noche, el tiempo se triplicará, recibirás 1 punto de daño por hora y tus bonificadores se reducirán a la mitad.",
+        choices: [
+          { id: "rest", label: "⛺ Acampar y descansar hasta el amanecer (-1 ración)" },
+          { id: "continue", label: "🌑 Continuar aventurándose en la noche", secondary: true },
+        ],
+      });
+  
+      if (choice === "rest") {
+        const restResult = restAtNight(state);
+        syncNightFilter(restResult.time.isNight);
+        panel.updateHud();
+        characterSheet.render();
+        await showModal({
+          icon: "☀️",
+          title: `Amanece el Día ${restResult.time.day}`,
+          body: `Despiertas con las primeras luces del alba.\n\n${restResult.summary}`,
+          choices: [{ id: "ok", label: "Continuar el viaje" }],
+        });
+      } else {
+        state.enActividadNocturna = true;
+      }
+    }
   }
 }
 
