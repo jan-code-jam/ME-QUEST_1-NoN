@@ -1,5 +1,6 @@
 export function getCampaignTime(state) {
-  const day = Math.floor(state.minutosTotales / 1440) + 1;
+  //const day = Math.floor(state.minutosTotales / 1440) + 1;
+  const day = Math.floor(state.minutosTotales - 360 / 1440) + 1;
   const minutesOfDay = state.minutosTotales % 1440;
   const hours = Math.floor(minutesOfDay / 60);
   const minutes = minutesOfDay % 60;
