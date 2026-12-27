@@ -1,7 +1,8 @@
 import { getCampaignTime } from "../game/time.js";
 
-/*
 export function createStoryPanel(state, characterSheet) {
+  
+/*
   const storyView = document.getElementById("vista-historia");
   const characterView = document.getElementById("vista-ficha");
   const storyTab = document.getElementById("btn-tab-historia");
@@ -114,4 +115,4 @@ export function createStoryPanel(state, characterSheet) {
     setTab,
     updateHud,
   };
-//}
+}
