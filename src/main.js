@@ -6,7 +6,7 @@ import { createEncounterController } from "./game/encounters.js";
 import { logJournal } from "./game/journal.js";
 import { restAtNight } from "./game/time.js";
 import { startMapGame } from "./map/map-scene.js";
-import { getHexDirection } from "./map/coordinates.js";
+//import { getHexDirection } from "./map/coordinates.js";
 
 import { createCharacterSheet } from "./ui/character-sheet.js";
 import { createStoryPanel } from "./ui/story-panel.js";
