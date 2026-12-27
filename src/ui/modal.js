@@ -1,5 +1,11 @@
 let modalOverlay = null;
 
+let openModalCount = 0;
+
+export function isModalOpen() {
+  return openModalCount > 0;
+}
+
 function ensureModalDom() {
   if (modalOverlay) return modalOverlay;
 
@@ -110,6 +116,7 @@ export function showModal({
 
   const actionsEl = document.getElementById("meqModalActions");
   actionsEl.innerHTML = "";
+  openModalCount += 1;
   overlay.style.display = "flex";
   requestAnimationFrame(() => overlay.classList.add("visible"));
 
@@ -120,6 +127,7 @@ export function showModal({
       btn.className = `meq-modal-btn ${choice.secondary ? "secondary" : ""}`;
       btn.textContent = choice.label;
       btn.addEventListener("click", () => {
+        openModalCount = Math.max(0, openModalCount - 1);
         overlay.classList.remove("visible");
         setTimeout(() => {
           overlay.style.display = "none";
