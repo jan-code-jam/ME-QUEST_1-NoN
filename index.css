@@ -23,12 +23,19 @@
       #panel-libro {
         flex: 1;
         min-width: 340px;
-        padding: 24px;
+        overflow: hidden;
+        padding: 0 24px 24px 24px;
         display: flex;
         flex-direction: column;
-        overflow-y: auto;
         background: #24201a;
       }
+
+        #panel-libro div {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-height: 0;
+        }
       .hud {
         display: flex;
         flex-wrap: wrap;
@@ -38,6 +45,9 @@
         border: 1px solid #5c4d35;
         border-radius: 4px;
         font-size: 0.95rem;
+        flex-shrink: 0;
+        padding-top: 24px;
+        background: #24201a;
       }
       .hud span strong {
         color: #d4a359;
@@ -100,6 +110,9 @@
         margin-bottom: 14px;
         border-bottom: 1px solid #4a3f2d;
         padding-bottom: 8px;
+        flex-shrink: 0;
+        padding-top: 24px;
+        background: #24201a;
       }
       .tab-btn {
         background: #171410;
