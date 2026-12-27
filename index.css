@@ -30,7 +30,7 @@
         background: #24201a;
       }
 
-        #panel-libro div {
+        #panel-libro > div {
                 display: flex;
                 flex-direction: column;
                 flex: 1;
@@ -46,8 +46,6 @@
         border-radius: 4px;
         font-size: 0.95rem;
         flex-shrink: 0;
-        padding-top: 24px;
-        background: #24201a;
       }
       .hud span strong {
         color: #d4a359;
@@ -111,9 +109,17 @@
         border-bottom: 1px solid #4a3f2d;
         padding-bottom: 8px;
         flex-shrink: 0;
-        padding-top: 24px;
+        padding-top: 0px;
+        margin-top: 14px;
         background: #24201a;
       }
+        #vista-historia,
+        #vista-ficha {
+          flex: 1;
+          overflow-y: auto;
+          min-height: 0;
+          padding-right: 4px;
+        }
       .tab-btn {
         background: #171410;
         color: #b8a88a;
@@ -169,6 +175,15 @@
           flex: none;
           min-width: 0;
           min-height: 45vh;
+          overflow: visible;
+        }
+        .hud {
+          position: sticky;
+          top: 0;
+          z-index: 20;   
+        }
+        .tabs-panel {
+          top: 48px; 
         }
       }
 
