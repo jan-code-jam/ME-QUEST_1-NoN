@@ -89,6 +89,16 @@ async function startGame() {
           state.enActividadNocturna = true;
         }
       }
+      if (result.justDawned) {
+        await showModal({
+          icon: "☀️",
+          title: `Amanece el Día ${result.day}`,
+          body: state.enActividadNocturna
+            ? "Los primeros rayos del sol disipan las sombras, pero sigues exhausto por haber viajado toda la noche sin descanso.\n\nTus bonificadores siguen reducidos a la mitad hasta que acampes."
+            : "Amanece un nuevo día sobre la Tierra Media.",
+          choices: [{ id: "ok", label: "Continuar el viaje" }],
+        });
+      }
     }
     
     panel.updateHud();
