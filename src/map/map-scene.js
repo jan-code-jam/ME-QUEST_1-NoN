@@ -180,12 +180,13 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
           state.col = hex.col;
           state.row = hex.row;
           onMove(coordinate, location);
-          scene.tweens.add({
+          /*scene.tweens.add({
             targets: playerMarker,
             x: hex.x + offsetX,
             y: hex.y + offsetY,
             duration: 250,
-          });
+          });*/
+          animateMarkerTo(hex);
         } else if (currentHex !== hex) {
           onInvalidMove();
         }
@@ -264,12 +265,13 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
       state.col = hex.col;
       state.row = hex.row;
-      scene.tweens.add({
+      /*scene.tweens.add({
         targets: playerMarker,
         x: hex.x + offsetX,
         y: hex.y + offsetY,
         duration: 250,
-      });
+      });*/
+      animateMarkerTo(hex);
     }
 
     onReady(coordTexto(state.col, state.row), movePlayerTo);
