@@ -1,5 +1,6 @@
 import { getCampaignTime } from "../game/time.js";
 
+/*
 export function createStoryPanel(state, characterSheet) {
   const storyView = document.getElementById("vista-historia");
   const characterView = document.getElementById("vista-ficha");
@@ -22,6 +23,45 @@ export function createStoryPanel(state, characterSheet) {
     storyTab.setAttribute("aria-selected", String(isStory));
     characterTab.setAttribute("aria-selected", String(!isStory));
     if (!isStory) characterSheet.render();
+  }*/
+
+ const tabs = {
+    diario: {
+      view: document.getElementById("vista-diario"),
+      btn: document.getElementById("btn-tab-diario"),
+    },
+    historia: {
+      view: document.getElementById("vista-historia"),
+      btn: document.getElementById("btn-tab-historia"),
+    },
+    ficha: {
+      view: document.getElementById("vista-ficha"),
+      btn: document.getElementById("btn-tab-ficha"),
+      onActivate: () => characterSheet.render(),
+    },
+  };
+
+  const title = document.getElementById("titulo-seccion");
+  const narrative = document.getElementById("texto-narrativo");
+  const options = document.getElementById("contenedor-opciones");
+  const combatLog = document.getElementById("log-combate");
+
+  Object.entries(tabs).forEach(([key, { btn }]) => {
+    btn?.addEventListener("click", () => setTab(key));
+  });
+
+  function setTab(activeTab) {
+    Object.entries(tabs).forEach(([key, { view, btn, onActivate }]) => {
+      const isActive = key === activeTab;
+      if (view) view.style.display = isActive ? "block" : "none";
+      if (btn) {
+        btn.classList.toggle("activo", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      }
+      if (isActive && onActivate) {
+        onActivate();
+      }
+    });
   }
 
   function updateHud() {
@@ -71,6 +111,7 @@ export function createStoryPanel(state, characterSheet) {
     clearOptions,
     setCombatLog,
     setNarrative,
+    setTab,
     updateHud,
   };
 }
