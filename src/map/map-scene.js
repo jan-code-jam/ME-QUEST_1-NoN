@@ -52,6 +52,27 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     let playerMarker;
     let dragging = false;
 
+    const isDebug = new URLSearchParams(window.location.search).has("debug");
+    const debugLabels = [];
+
+    // Preparar el tooltip único del hex
+    const hoverTooltip = scene.add
+      .text(0, 0, "", {
+        fontSize: "12px",
+        fill: "#f5ebd6",
+        backgroundColor: "#14120e",
+        padding: { x: 6, y: 3 },
+      })
+      .setOrigin(0.5, 1.4)
+      .setDepth(20)
+      .setVisible(false);
+
+    // Activar el modo depuración
+    scene.input.keyboard?.on("keydown-D", () => {
+      const nextVisible = debugLabels.length > 0 ? !debugLabels[0].visible : false;
+      debugLabels.forEach((label) => label.setVisible(nextVisible));
+    });
+
     const camera = scene.cameras.main;
     camera.setBounds(0, 0, worldWidth, worldHeight);
     const resizeCamera = () => {
@@ -104,14 +125,49 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         Phaser.Geom.Polygon.Contains,
       );
 
+      // Antiguo texto de coords en el hex
+      /*
       scene.add
         .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
           fontSize: "11px",
           fill: "#f5ebd6",
           fontStyle: "bold",
         })
-        .setOrigin(0.5);
+        .setOrigin(0.5); */
 
+      const debugText = scene.add
+      .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
+        fontSize: "11px",
+        fill: "#f5ebd6",
+        fontStyle: "bold",
+      })
+      .setOrigin(0.5)
+      .setDepth(5)
+      .setVisible(isDebug);
+      
+      debugLabels.push(debugText);
+      
+      polygon.on("pointerover", () => {
+        const currentHex = grid.getHex({ col: state.col, row: state.row });
+        if (grid.distance(currentHex, hex) === 1) {
+          polygon.setFillStyle(fill, 0.85);
+          polygon.setStrokeStyle(2, 0xf5ebd6);
+          const label = location?.nombre
+            ? `${location.nombre} (${coordinate})`
+            : coordinate;
+          hoverTooltip
+            .setText(label)
+            .setPosition(hex.x + offsetX, hex.y + offsetY - 12)
+            .setVisible(true);
+        }
+      });
+      
+      polygon.on("pointerout", () => {
+        polygon.setFillStyle(fill, 1);
+        polygon.setStrokeStyle(2, 0x14120e);
+        hoverTooltip.setVisible(false);
+      });
+      
       polygon.on("pointerup", () => {
         if (dragging) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
