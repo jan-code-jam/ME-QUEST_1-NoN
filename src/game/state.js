@@ -43,5 +43,6 @@ export function createGameState() {
       },
       { id: "mapa", tipo: "especial" },
     ],
+    diario: [],
   };
 }
