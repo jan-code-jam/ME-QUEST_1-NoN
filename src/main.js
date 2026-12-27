@@ -4,11 +4,12 @@ import { advanceTime } from "./game/time.js";
 import { eatRation, useHealingHerb } from "./game/inventory.js";
 import { createEncounterController } from "./game/encounters.js";
 import { logJournal } from "./game/journal.js";
+import { restAtNight } from "./game/time.js";
 import { startMapGame } from "./map/map-scene.js";
+import { getHexDirection } from "./map/coordinates.js";
+
 import { createCharacterSheet } from "./ui/character-sheet.js";
 import { createStoryPanel } from "./ui/story-panel.js";
-
-import { restAtNight } from "./game/time.js";
 import { showModal } from "./ui/modal.js";
 
 async function startGame() {
@@ -107,11 +108,22 @@ async function startGame() {
     startMapGame({
       state,
       data,
-      async onMove(coordinate, location) {
+      /*async onMove(coordinate, location) {
         const destino = location?.nombre ? `${location.nombre} (${coordinate})` : coordinate;
         const terreno = location?.tipo ? ` siguiendo el ${location.tipo}` : "";
         logJournal(state, `Viajas hacia ${destino}${terreno}.`);
         await handleTimeStep(location ? location.tiempo : 30);
+        encounters.renderLocation(coordinate);
+      },*/
+      async onMove(coordinate, location, fromCoordinate) {
+        await handleTimeStep(location ? location.tiempo : 30);
+      
+        const dir = fromCoordinate ? getHexDirection(fromCoordinate, coordinate) : "";
+        const rumbo = dir ? ` hacia el ${dir}` : "";
+        const lugar = location?.nombre ? ` (${location.nombre} - ${coordinate})` : ` (${coordinate})`;
+        const terreno = location?.tipo ? ` siguiendo el ${location.tipo}` : "";
+      
+        logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
         encounters.renderLocation(coordinate);
       },
       onInvalidMove() {
