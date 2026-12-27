@@ -1,6 +1,6 @@
 export function getCampaignTime(state) {
   //const day = Math.floor(state.minutosTotales / 1440) + 1;
-  const day = Math.floor((state.minutosTotales - 360) / 1440) + 1;
+  const day = Math.max(Math.floor((state.minutosTotales - 360) / 1440) + 1);
   const minutesOfDay = state.minutosTotales % 1440;
   const hours = Math.floor(minutesOfDay / 60);
   const minutes = minutesOfDay % 60;
@@ -51,6 +51,12 @@ export function advanceTime(state, baseMinutes) {
       const remainingDayBase = baseMinutes - maxBaseAtNight;
       effectiveMinutes = minsUntilDawn + remainingDayBase;
     }
+
+    let nightSpent = 0;
+    if (state.enActividadNocturna && before.isNight) {
+      nightSpent = Math.min(effectiveMinutes, minsUntilDawn);
+    }
+    const hourlyDamage = Math.floor(nightSpent / 60);
   }
 
   state.minutosTotales += effectiveMinutes;
@@ -70,11 +76,7 @@ export function advanceTime(state, baseMinutes) {
     }
   }*/
 
-  let nightSpent = 0;
-  if (state.enActividadNocturna && before.isNight) {
-    nightSpent = Math.min(effectiveMinutes, minsUntilDawn);
-  }
-  const hourlyDamage = Math.floor(nightSpent / 60);
+
 
   const after = getCampaignTime(state);
   //const justFellNight = !before.isNight && after.isNight && !state.enActividadNocturna;
@@ -90,8 +92,8 @@ export function advanceTime(state, baseMinutes) {
 }
 
 export function restAtNight(state) {
-  const minutesOfDay = (state.minutosTotales - 360) % 1440;
-  const activityMinutes = Math.max(0, minutesOfDay - (state.minutosInicio ?? 480));
+  //const minutesOfDay = (state.minutosTotales - 360) % 1440;
+  //const activityMinutes = Math.max(0, minutesOfDay - (state.minutosInicio ?? 480));
 
   // Penalización si trasnochó: el nuevo día empieza con (actividad - 780) minutos extra
   /*const carryOver = state.enActividadNocturna ? Math.max(0, activityMinutes - 780) : 0;
