@@ -1,3 +1,5 @@
+import { logJournal } from "./journal.js";
+
 export function getCampaignTime(state) {
   const day = Math.floor(Math.max(0, state.minutosTotales - 360) / 1440) + 1;
   const minutesOfDay = state.minutosTotales % 1440;
@@ -38,6 +40,7 @@ export function advanceTime(state, baseMinutes) {
     const hourlyDamage = Math.floor(nightSpent / 60);
     if (hourlyDamage > 0) {
       state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + hourlyDamage);
+      logJournal(state, `Recibes ${hourlyDamage} punto(s) de daño por viajar en la oscuridad.`);
     }
   }
 
