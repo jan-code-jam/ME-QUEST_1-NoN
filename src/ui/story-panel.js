@@ -1,4 +1,5 @@
 import { getCampaignTime } from "../game/time.js";
+import { renderJournal } from "../game/journal.js";
 
 export function createStoryPanel(state, characterSheet) {
   
@@ -30,6 +31,7 @@ export function createStoryPanel(state, characterSheet) {
     diario: {
       view: document.getElementById("vista-diario"),
       btn: document.getElementById("btn-tab-diario"),
+      onActivate: () => renderJournal(state),
     },
     historia: {
       view: document.getElementById("vista-historia"),
