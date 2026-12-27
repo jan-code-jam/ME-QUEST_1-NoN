@@ -30,14 +30,19 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     type: Phaser.AUTO,
     parent: "mapa-container",
     backgroundColor: "#1f1c17",
+    pixelArt: true,
     scale: {
       mode: Phaser.Scale.RESIZE,
       width: "100%",
       height: "100%",
     },
-    scene: { create },
+    scene: { preload, create },
   };
 
+  function preload() {
+    this.load.image("player-token", "./assets/map_icons/player_token.png");
+  }
+  
   function create() {
     const scene = this;
     const offsetX = 60;
@@ -128,15 +133,24 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     });
 
     const startingHex = grid.getHex({ col: state.col, row: state.row });
-    playerMarker = scene.add
+    /*playerMarker = scene.add
       .circle(
         startingHex.x + offsetX,
         startingHex.y + offsetY,
         12,
         0xd4a359,
       )
-      .setStrokeStyle(2, 0x000000);
+      .setStrokeStyle(2, 0x000000);*/
 
+    playerMarker = scene.add
+      .image(startingHex.x + offsetX, startingHex.y + offsetY, "player-token")
+      .setOrigin(0.5, 0.82)
+      .setDepth(10);
+    
+    const targetHeight = 52;
+    const scale = targetHeight / playerMarker.height;
+    playerMarker.setScale(scale);
+    
     function movePlayerTo(coordinate) {
       const position = parseCoord(coordinate);
       const hex = grid.getHex(position);
