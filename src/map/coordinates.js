@@ -16,3 +16,21 @@ export function parseCoord(coordinate) {
 
   return { col, row };
 }
+
+export function getHexDirection(fromCoord, toCoord) {
+  const from = typeof fromCoord === "string" ? parseCoord(fromCoord) : fromCoord;
+  const to = typeof toCoord === "string" ? parseCoord(toCoord) : toCoord;
+
+  // Honeycomb pointy-top con offset: 1 (filas impares desplazadas +0.5 a la derecha)
+  const x1 = from.col + (from.row % 2 !== 0 ? 0.5 : 0);
+  const y1 = from.row * 0.866;
+  const x2 = to.col + (to.row % 2 !== 0 ? 0.5 : 0);
+  const y2 = to.row * 0.866;
+
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+
+  if (Math.abs(dy) < 0.2) return dx > 0 ? "E" : "O";
+  if (dy < 0) return dx >= 0 ? "NE" : "NO";
+  return dx >= 0 ? "SE" : "SO";
+}
