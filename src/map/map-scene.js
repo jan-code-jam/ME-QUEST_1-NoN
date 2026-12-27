@@ -40,6 +40,14 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     scene: { preload, create },
   };
 
+  function getVisualDirection(fromHex, toHex) {
+    const dx = toHex.x - fromHex.x;
+    const dy = toHex.y - fromHex.y;
+    if (Math.abs(dy) < 5) return dx > 0 ? "E" : "O";
+    if (dy < 0) return dx > 0 ? "NE" : "NO";
+    return dx > 0 ? "SE" : "SO";
+  };
+  
   function preload() {
     this.load.image("player-token", "./assets/map_icons/player_token.png");
   }
@@ -168,10 +176,13 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
         if (grid.distance(currentHex, hex) === 1) {
-          const fromCoordinate = coordTexto(state.col, state.row);
+          /*const fromCoordinate = coordTexto(state.col, state.row);
           state.col = hex.col;
           state.row = hex.row;
           onMove(coordinate, location, fromCoordinate);
+          */
+          const direction = getVisualDirection(currentHex, hex);
+          onMove(coordinate, location, direction);
           animateMarkerTo(hex);
         } else if (currentHex !== hex) {
           onInvalidMove();
