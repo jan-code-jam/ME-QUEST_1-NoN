@@ -176,12 +176,9 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
         if (grid.distance(currentHex, hex) === 1) {
-          /*const fromCoordinate = coordTexto(state.col, state.row);
+          const direction = getVisualDirection(currentHex, hex);
           state.col = hex.col;
           state.row = hex.row;
-          onMove(coordinate, location, fromCoordinate);
-          */
-          const direction = getVisualDirection(currentHex, hex);
           onMove(coordinate, location, direction);
           animateMarkerTo(hex);
         } else if (currentHex !== hex) {
