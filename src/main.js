@@ -126,7 +126,7 @@ async function startGame() {
           "⚠️ Solo puedes moverte a una casilla adyacente.",
         );
       },
-      onReady(coordinate, moveTo) {
+      onReady(coordinate, moveTo, setNightMode) {
         movePlayerTo = moveTo;
         setMapNightMode = setNightMode;
         encounters.renderLocation(coordinate);
