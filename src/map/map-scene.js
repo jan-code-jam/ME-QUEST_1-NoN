@@ -65,8 +65,12 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     // controlar el tono nocturno sin afectar al sprite del jugador
     const hexPolygons = [];
     let isNightMode = false;
+    /*
+      (Asegúrate de registrar la casilla inicial nada más empezar: if (!Array.isArray(state.visitados)) state.visitados = []; y añadir coordTexto(state.col, state.row) si no está).
+      En hexPolygons guarda también la referencia al objeto hex y su coordinate
+    */
 
-    const isDebug = new URLSearchParams(window.location.search).has("debug");
+    let isDebug = new URLSearchParams(window.location.search).has("debug");
     const debugLabels = [];
 
     // Preparar el tooltip único del hex
@@ -82,9 +86,12 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       .setVisible(false);
 
     // Activar el modo depuración
+    // Al pulsar la tecla D: Alterna isDebug = !isDebug, muestra/oculta debugLabels y llama a updateMapVisibility()
     scene.input.keyboard?.on("keydown-D", () => {
       const nextVisible = debugLabels.length > 0 ? !debugLabels[0].visible : false;
+      isDebug = !isDebug;
       debugLabels.forEach((label) => label.setVisible(nextVisible));
+      updateMapVisibility();
     });
 
     const camera = scene.cameras.main;
@@ -133,13 +140,15 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       const polygon = scene.add
         .polygon(0, 0, points, fill)
         .setOrigin(0);
-      polygon.setStrokeStyle(2, 0x14120e);
+      // Al crear polygon, ponle borde invisible por defecto si no estás en debug
+      polygon.setStrokeStyle(isDebug ? 2 : 0, 0x14120e);
       polygon.setInteractive(
         new Phaser.Geom.Polygon(points),
         Phaser.Geom.Polygon.Contains,
       );
 
-      hexPolygons.push({ polygon, fill });
+      //hexPolygons.push({ polygon, fill });
+      hexPolygons.push({ polygon, fill, hex, coordinate });
 
       const debugText = scene.add
       .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
@@ -182,8 +191,10 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         polygon.on("pointerout", () => {
           scene.tweens.killTweensOf(polygon);
           polygon.setDepth(0);
+          //polygon.setAlpha(isNightMode ? 0.55 : 1);
           polygon.setAlpha(isNightMode ? 0.55 : 1);
-          polygon.setStrokeStyle(2, 0x14120e);
+          //polygon.setStrokeStyle(2, 0x14120e);
+          polygon.setStrokeStyle(isDebug ? 2 : 0, 0x14120e);
           hoverTooltip.setVisible(false);
         });
 
@@ -222,6 +233,9 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
           state.row = hex.row;
           onMove(coordinate, location, direction);
           animateMarkerTo(hex);
+          // TODO FIXME
+          state.visitados.add(hex);
+          updateMapVisibility();
         } else if (currentHex !== hex) {
           onInvalidMove();
         }
@@ -260,6 +274,9 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       }
     });
 
+    /*
+      En setNightMode(isNight) y al terminar create(): Sustituye el bucle antiguo de setNightMode por una llamada directa a updateMapVisibility(), y llámala también una vez justo antes de onReady(...) para que la partida arranque revelando solo la casilla inicial y sus adyacentes.
+    */
     function setNightMode(isNight) {
       isNightMode = Boolean(isNight);
       scene.cameras.main.setBackgroundColor(isNightMode ? "#0e1118" : "#1f1c17");
@@ -326,6 +343,25 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       state.row = hex.row;
       animateMarkerTo(hex);
     }
+
+    function updateMapVisibility() {
+      const currentHex = grid.getHex({ col: state.col, row: state.row });
+    
+      hexPolygons.forEach(({ polygon, hex, coordinate }) => {
+        const isVisited = state.visitados.includes(coordinate);
+        const isAdjacent = grid.distance(currentHex, hex) === 1;
+        const isVisible = isDebug || isVisited || isAdjacent;
+    
+        scene.tweens.killTweensOf(polygon);
+        polygon.setVisible(isVisible);
+    
+        if (isVisible) {
+          polygon.setAlpha(isNightMode ? 0.55 : 1);
+          polygon.setStrokeStyle(isDebug ? 2 : 0, 0x14120e);
+        }
+      });
+    }
+
 
     //onReady(coordTexto(state.col, state.row), movePlayerTo);
     
