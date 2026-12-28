@@ -44,5 +44,9 @@ export function createGameState() {
       { id: "mapa", tipo: "especial" },
     ],
     diario: [],
+    visitados: new Set(["2D"]), // o la coordenada inicial donde empiece el jugador
+    /*
+      (Si prefieres que sea un array serializable para guardar partida en JSON más adelante, usa visitados: [] y en map-scene.js lo conviertes o compruebas con .includes(coordinate)).
+    */
   };
 }
