@@ -22,6 +22,8 @@ async function startGame() {
     let movePlayerTo = () => {
       throw new Error("El mapa todavía no está listo para mover al jugador.");
     };
+    
+    let setMapNightMode = () => {};
 
     const characterSheet = createCharacterSheet(state, data.itemsById, {
       async onUseHerb(index) {
@@ -126,6 +128,7 @@ async function startGame() {
       },
       onReady(coordinate, moveTo) {
         movePlayerTo = moveTo;
+        setMapNightMode = setNightMode;
         encounters.renderLocation(coordinate);
       },
     });
@@ -144,10 +147,12 @@ async function startGame() {
   }
   
   function syncNightFilter(isNight) {
+    /*
     if (!mapContainer) return;
     mapContainer.style.filter = isNight
       ? "brightness(0.55) hue-rotate(190deg) saturate(1.25)"
-      : "none";
+      : "none";*/
+    setMapNightMode(isNight);
   }
 }
 
