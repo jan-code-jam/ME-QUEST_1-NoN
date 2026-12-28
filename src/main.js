@@ -1,10 +1,9 @@
 import { loadGameData } from "./data/load-game-data.js";
 import { createGameState } from "./game/state.js";
-import { advanceTime } from "./game/time.js";
+import { advanceTime, restAtNight } from "./game/time.js";
 import { eatRation, useHealingHerb } from "./game/inventory.js";
 import { createEncounterController } from "./game/encounters.js";
 import { logJournal } from "./game/journal.js";
-import { restAtNight } from "./game/time.js";
 import { startMapGame } from "./map/map-scene.js";
 
 import { createCharacterSheet } from "./ui/character-sheet.js";
@@ -140,11 +139,11 @@ async function startGame() {
         ? `${error.message} Comprueba la conexión y vuelve a cargar la página.`
         : "Comprueba la conexión y vuelve a cargar la página.";
   }
-
+/*
   const mapContainer = document.getElementById("mapa-container");
   if (mapContainer) {
     mapContainer.style.transition = "filter 1.6s ease";
-  }
+  }*/
   
   function syncNightFilter(isNight) {
     /*
