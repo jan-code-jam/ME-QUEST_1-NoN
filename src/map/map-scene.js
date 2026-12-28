@@ -62,6 +62,10 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     let dragging = false;
     let isMoving = false;
 
+    // controlar el tono nocturno sin afectar al sprite del jugador
+    const hexPolygons = [];
+    let isNightMode = false;
+
     const isDebug = new URLSearchParams(window.location.search).has("debug");
     const debugLabels = [];
 
@@ -135,6 +139,8 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         Phaser.Geom.Polygon.Contains,
       );
 
+      hexPolygons.push({ polygon, fill });
+
       const debugText = scene.add
       .text(hex.x + offsetX, hex.y + offsetY + 22, coordinate, {
         fontSize: "11px",
@@ -146,7 +152,42 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       .setVisible(isDebug);
       
       debugLabels.push(debugText);
-      
+
+      polygon.on("pointerover", () => {
+          if (isModalOpen()) return;
+          const currentHex = grid.getHex({ col: state.col, row: state.row });
+          if (grid.distance(currentHex, hex) === 1) {
+            polygon.setDepth(2);
+            polygon.setStrokeStyle(3, 0xfacc15);
+            scene.tweens.killTweensOf(polygon);
+            scene.tweens.add({
+              targets: polygon,
+              alpha: 0.62,
+              duration: 600,
+              yoyo: true,
+              repeat: -1,
+              ease: "Sine.easeInOut",
+            });
+
+            const label = location?.nombre
+              ? `${location.nombre} (${coordinate})`
+              : coordinate;
+            hoverTooltip
+              .setText(label)
+              .setPosition(hex.x + offsetX, hex.y + offsetY - 12)
+              .setVisible(true);
+          }
+        });
+
+        polygon.on("pointerout", () => {
+          scene.tweens.killTweensOf(polygon);
+          polygon.setDepth(0);
+          polygon.setAlpha(isNightMode ? 0.55 : 1);
+          polygon.setStrokeStyle(2, 0x14120e);
+          hoverTooltip.setVisible(false);
+        });
+
+      /*
       polygon.on("pointerover", () => {
         if (isModalOpen()) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
@@ -169,7 +210,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         polygon.setFillStyle(fill, 1);
         polygon.setStrokeStyle(2, 0x14120e);
         hoverTooltip.setVisible(false);
-      });
+      });*/
       
       polygon.on("pointerup", () => {
         if (dragging || isModalOpen()) return;
@@ -197,7 +238,39 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     const targetHeight = 52;
     const scale = targetHeight / playerMarker.height;
     playerMarker.setScale(scale);
+
+    // Parpadeo encendido/apagado (corte seco) mientras espera movimiento
+    const idleBlinkTimer = scene.time.addEvent({
+      delay: 500,
+      loop: true,
+      callback: () => {
+        const busy = isModalOpen() || state.enCombate || isMoving;
+        if (busy) {
+          playerMarker.setAlpha(1);
+          return;
+        }
+        playerMarker.setAlpha(playerMarker.alpha < 1 ? 1 : 0.3);
+      },
+    });
+
+    scene.events.on("update", () => {
+      if (isModalOpen() || state.enCombate || isMoving) {
+        hoverTooltip.setVisible(false);
+        if (playerMarker.alpha !== 1) playerMarker.setAlpha(1);
+      }
+    });
+
+    function setNightMode(isNight) {
+      isNightMode = Boolean(isNight);
+      scene.cameras.main.setBackgroundColor(isNightMode ? "#0e1118" : "#1f1c17");
+      hexPolygons.forEach(({ polygon }) => {
+        scene.tweens.killTweensOf(polygon);
+        polygon.setAlpha(isNightMode ? 0.55 : 1);
+        polygon.setStrokeStyle(2, 0x14120e);
+      });
+    }
     
+    /*
     // Parpadeo/pulso suave mientras espera movimiento del jugador
     const idlePulseTween = scene.tweens.add({
       targets: playerMarker,
@@ -219,7 +292,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         idlePulseTween.resume();
         //hoverTooltip.setVisible(true);
       }
-    });
+    });*/
 
     function animateMarkerTo(hex) {
       const targetX = hex.x + offsetX;
@@ -254,7 +327,9 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       animateMarkerTo(hex);
     }
 
-    onReady(coordTexto(state.col, state.row), movePlayerTo);
+    //onReady(coordTexto(state.col, state.row), movePlayerTo);
+    
+    onReady(coordTexto(state.col, state.row), movePlayerTo, setNightMode);
   }
 
   return new Phaser.Game(config);
