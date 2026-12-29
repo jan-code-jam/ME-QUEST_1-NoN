@@ -225,3 +225,50 @@ test("rest clears the accumulated partial night hour", async () => {
   assert.equal(state.minutosNocturnosAcumulados, 0);
   assert.equal(state.enActividadNocturna, false);
 });
+
+
+test("encounter waits for its time step before showing its options", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  let finishTimeStep;
+  const timeStep = new Promise((resolve) => {
+    finishTimeStep = resolve;
+  });
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    onAdvanceTime() {
+      return timeStep;
+    },
+  });
+
+  const opening = controller.showEncounter("134");
+  assert.equal(panel.title, "");
+  finishTimeStep();
+  await opening;
+  assert.equal(panel.title, indexes.encountersById.get("134").titulo);
+  assert(panel.options.length > 0);
+});
+
+test("legacy combat victory does not require a JSON encounter object", async () => {
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { mapByCoord: new Map() },
+    onAdvanceTime() {},
+  });
+
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.99;
+    await controller.showEncounter("sec_patrulla");
+    assert.doesNotThrow(() => panel.options[0].action());
+  } finally {
+    Math.random = originalRandom;
+  }
+});
