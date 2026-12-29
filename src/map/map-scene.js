@@ -90,7 +90,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     scene.input.keyboard?.on("keydown-D", () => {
       const nextVisible = debugLabels.length > 0 ? !debugLabels[0].visible : false;
       isDebug = !isDebug;
-      debugLabels.forEach((label) => label.setVisible(nextVisible));
+      debugLabels.forEach((label) => label.setVisible(isDebug));
       updateMapVisibility();
     });
 
@@ -233,8 +233,11 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
           state.row = hex.row;
           onMove(coordinate, location, direction);
           animateMarkerTo(hex);
-          // TODO FIXME
-          state.visitados.add(hex);
+          // 
+          //state.visitados.add(hex);
+          if (!state.visitados.includes(coordinate)) {
+            state.visitados.push(coordinate);
+          }
           updateMapVisibility();
         } else if (currentHex !== hex) {
           onInvalidMove();
@@ -276,7 +279,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
     /*
       En setNightMode(isNight) y al terminar create(): Sustituye el bucle antiguo de setNightMode por una llamada directa a updateMapVisibility(), y llámala también una vez justo antes de onReady(...) para que la partida arranque revelando solo la casilla inicial y sus adyacentes.
-    */
+    
     function setNightMode(isNight) {
       isNightMode = Boolean(isNight);
       scene.cameras.main.setBackgroundColor(isNightMode ? "#0e1118" : "#1f1c17");
@@ -285,6 +288,12 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         polygon.setAlpha(isNightMode ? 0.55 : 1);
         polygon.setStrokeStyle(2, 0x14120e);
       });
+    }*/
+
+    function setNightMode(isNight) {
+      isNightMode = Boolean(isNight);
+      scene.cameras.main.setBackgroundColor(isNightMode ? "#0e1118" : "#1f1c17");
+      updateMapVisibility();
     }
     
     /*
@@ -342,6 +351,11 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       state.col = hex.col;
       state.row = hex.row;
       animateMarkerTo(hex);
+      
+      if (!state.visitados.includes(coordinate)) {
+        state.visitados.push(coordinate);
+      }
+      updateMapVisibility();
     }
 
     function updateMapVisibility() {
@@ -364,7 +378,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
 
     //onReady(coordTexto(state.col, state.row), movePlayerTo);
-    
+    updateMapVisibility();
     onReady(coordTexto(state.col, state.row), movePlayerTo, setNightMode);
   }
 
