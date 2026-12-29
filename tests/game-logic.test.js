@@ -6,7 +6,7 @@ import { createEncounterController } from "../src/game/encounters.js";
 import { resolveEnemyVariant } from "../src/game/enemies.js";
 import { eatRation, useHealingHerb } from "../src/game/inventory.js";
 import { createGameState } from "../src/game/state.js";
-import { getCampaignTime } from "../src/game/time.js";
+import { advanceTime, getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
 import { getDialogueUrl } from "../src/game/encounters.js";
@@ -276,4 +276,43 @@ test("legacy combat victory does not require a JSON encounter object", async () 
   } finally {
     Math.random = originalRandom;
   }
+});
+
+
+test("travel crossing 20:00 triggers night once and applies night travel rules afterwards", () => {
+  const state = {
+    minutosTotales: 19 * 60 + 50, // 19:50
+    minutosDespierto: 0,
+    minutosNocturnosAcumulados: 0,
+    enActividadNocturna: false,
+    danoSufrido: 0,
+    resistenciaMax: 40,
+  };
+
+  // A 20-minute move crosses the 20:00 boundary without being retroactively
+  // charged as night travel: the player must first choose to continue at night.
+  const crossing = advanceTime(state, 20);
+  assert.equal(state.minutosTotales, 20 * 60 + 10);
+  assert.equal(crossing.hours, 20);
+  assert.equal(crossing.minutes, 10);
+  assert.equal(crossing.isNight, true);
+  assert.equal(crossing.effectiveMinutes, 20);
+  assert.equal(crossing.justFellNight, true);
+  assert.equal(crossing.justDawned, false);
+  assert.equal(state.danoSufrido, 0);
+  assert.equal(state.enActividadNocturna, false);
+
+  // Simulate choosing "continue travelling at night" in the 20:00 prompt.
+  state.enActividadNocturna = true;
+  const nightMove = advanceTime(state, 20);
+
+  // Night travel triples elapsed time and one full hour causes one damage.
+  assert.equal(nightMove.effectiveMinutes, 60);
+  assert.equal(state.minutosTotales, 21 * 60 + 10);
+  assert.equal(nightMove.hours, 21);
+  assert.equal(nightMove.minutes, 10);
+  assert.equal(nightMove.isNight, true);
+  assert.equal(nightMove.justFellNight, false);
+  assert.equal(state.danoSufrido, 1);
+  assert.equal(state.minutosNocturnosAcumulados, 0);
 });
