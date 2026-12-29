@@ -22,9 +22,14 @@ test("campaign clock handles midnight and day changes", () => {
     getCampaignTime({ minutosTotales: 480 }),
     { day: 1, hours: 8, minutes: 0, isNight: false },
   );
+  // The campaign day starts at 06:00, so midnight is still day 1.
   assert.deepEqual(
     getCampaignTime({ minutosTotales: 1440 }),
-    { day: 2, hours: 0, minutes: 0, isNight: true },
+    { day: 1, hours: 0, minutes: 0, isNight: true },
+  );
+  assert.deepEqual(
+    getCampaignTime({ minutosTotales: 1800 }),
+    { day: 2, hours: 6, minutes: 0, isNight: false },
   );
 });
 
@@ -159,7 +164,7 @@ test("time-limit encounters select by campaign minutes without rolling", async (
     },
   });
 
-  controller.showEncounter("tiempo_27H");
+  await controller.showEncounter("tiempo_27H");
   assert.equal(panel.options[0].text, "⏳ Comprobar el tiempo transcurrido");
   panel.options[0].action();
 
@@ -178,11 +183,97 @@ test("encounter rewards use catalog IDs and are applied only once", async () => 
     onAdvanceTime() {},
   });
 
-  controller.showEncounter("134");
+  await controller.showEncounter("134");
   panel.options[0].action();
-  controller.showEncounter("134");
+  await controller.showEncounter("134");
   panel.options[0].action();
 
   assert.equal(state.exp, 2);
   assert.equal(state.mochila.filter((item) => item.id === "pipa").length, 1);
+});
+
+
+test("night travel carries partial hours across actions", async () => {
+  const { advanceTime } = await import("../src/game/time.js");
+  const state = {
+    minutosTotales: 1200,
+    minutosDespierto: 0,
+    minutosNocturnosAcumulados: 0,
+    enActividadNocturna: true,
+    danoSufrido: 0,
+    resistenciaMax: 40,
+  };
+
+  advanceTime(state, 10); // 30 effective night minutes
+  assert.equal(state.danoSufrido, 0);
+  assert.equal(state.minutosNocturnosAcumulados, 30);
+
+  advanceTime(state, 10); // another 30 effective night minutes
+  assert.equal(state.danoSufrido, 1);
+  assert.equal(state.minutosNocturnosAcumulados, 0);
+});
+
+test("rest clears the accumulated partial night hour", async () => {
+  const { restAtNight } = await import("../src/game/time.js");
+  const state = {
+    minutosTotales: 1320,
+    minutosInicio: 480,
+    minutosDespierto: 840,
+    minutosNocturnosAcumulados: 35,
+    enActividadNocturna: true,
+    danoSufrido: 0,
+    resistenciaMax: 40,
+    mochila: [{ tipo: "comida", cantidad: 1 }],
+  };
+
+  restAtNight(state);
+  assert.equal(state.minutosNocturnosAcumulados, 0);
+  assert.equal(state.enActividadNocturna, false);
+});
+
+
+test("encounter waits for its time step before showing its options", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  let finishTimeStep;
+  const timeStep = new Promise((resolve) => {
+    finishTimeStep = resolve;
+  });
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    onAdvanceTime() {
+      return timeStep;
+    },
+  });
+
+  const opening = controller.showEncounter("134");
+  assert.equal(panel.title, "");
+  finishTimeStep();
+  await opening;
+  assert.equal(panel.title, indexes.encountersById.get("134").titulo);
+  assert(panel.options.length > 0);
+});
+
+test("legacy combat victory does not require a JSON encounter object", async () => {
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { mapByCoord: new Map(), encountersById: new Map() },
+    onAdvanceTime() {},
+  });
+
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.99;
+    await controller.showEncounter("sec_patrulla");
+    assert.doesNotThrow(() => panel.options[0].action());
+  } finally {
+    Math.random = originalRandom;
+  }
 });

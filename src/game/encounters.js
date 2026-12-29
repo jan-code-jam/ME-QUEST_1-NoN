@@ -9,7 +9,7 @@ const legacySections = {
     options: [
       {
         text: "Aceptar la carta y volver al mapa",
-        action: () => returnToMap("Has guardado la carta sellada en tu jubón."),
+        actionKey: "trancos",
       },
     ],
   },
@@ -19,21 +19,11 @@ const legacySections = {
     options: [
       {
         text: "⚔️ Combatir (Tabla de Ataque d100)",
-        action: () =>
-          resolveCombat({
-            nombre: "Espía Sureño",
-            pacc: 30,
-            pd: 15,
-            pr: 22,
-            exp: 0,
-          }),
+        actionKey: "patrol-combat",
       },
       {
         text: "🏃 Huir hacia la casilla anterior (+30 min)",
-        action: () => {
-          onAdvanceTime(30);
-          returnToMap("Logras perderlo entre la maleza.");
-        },
+        actionKey: "patrol-flee",
       },
     ],
   },
@@ -43,14 +33,7 @@ const legacySections = {
     options: [
       {
         text: "⚔️ Enfundar tu espada y atacar",
-        action: () =>
-          resolveCombat({
-            nombre: "Espectro de los Túmulos",
-            pacc: 45,
-            pd: 20,
-            pr: 30,
-            exp: 0,
-          }),
+        actionKey: "tomb-combat",
       },
     ],
   },
@@ -65,6 +48,7 @@ export function createEncounterController({
   onMoveTo = () => {},
 }) {
   const completedEncounters = new Set();
+  const encounterTimeSteps = new Map();
 
   function renderLocation(coord) {
     const location = data.mapByCoord.get(coord) || {
@@ -93,7 +77,7 @@ export function createEncounterController({
     }
   }
 
-  function showEncounter(id) {
+  async function showEncounter(id) {
     const dialogueUrl = getDialogueUrl(id);
     if (dialogueUrl) {
       navigateToDialogue(dialogueUrl);
@@ -106,7 +90,20 @@ export function createEncounterController({
       return;
     }
 
-    onAdvanceTime(encounter.tiempo);
+    // Share one in-flight time step between repeated opens of the same encounter.
+    // Keep the fulfilled promise so reopening it never charges time twice.
+    if (!encounterTimeSteps.has(encounter.id)) {
+      const timeStep = Promise.resolve().then(() =>
+        onAdvanceTime(encounter.tiempo),
+      );
+      encounterTimeSteps.set(encounter.id, timeStep);
+      timeStep.catch(() => {
+        if (encounterTimeSteps.get(encounter.id) === timeStep) {
+          encounterTimeSteps.delete(encounter.id);
+        }
+      });
+    }
+    await encounterTimeSteps.get(encounter.id);
     panel.setNarrative(encounter.titulo, encounter.texto);
     panel.clearOptions();
 
@@ -229,6 +226,9 @@ export function createEncounterController({
   }
 
   function completeEncounter(encounter) {
+    // Legacy encounters (for example sec_patrulla) have no JSON encounter
+    // object and therefore cannot award JSON-defined rewards.
+    if (!encounter?.id) return;
     if (completedEncounters.has(encounter.id)) return;
     completedEncounters.add(encounter.id);
 
@@ -277,7 +277,34 @@ export function createEncounterController({
     panel.setNarrative(section.title, section.text);
     panel.clearOptions();
     for (const option of section.options) {
-      panel.addOption(option.text, option.action);
+      const action = () => {
+        switch (option.actionKey) {
+          case "trancos":
+            return returnToMap("Has guardado la carta sellada en tu jubón.");
+          case "patrol-combat":
+            return resolveCombat({
+              nombre: "Espía Sureño",
+              pacc: 30,
+              pd: 15,
+              pr: 22,
+              exp: 0,
+            });
+          case "patrol-flee":
+            onAdvanceTime(30);
+            return returnToMap("Logras perderlo entre la maleza.");
+          case "tomb-combat":
+            return resolveCombat({
+              nombre: "Espectro de los Túmulos",
+              pacc: 45,
+              pd: 20,
+              pr: 30,
+              exp: 0,
+            });
+          default:
+            return returnToMap();
+        }
+      };
+      panel.addOption(option.text, action);
     }
   }
 

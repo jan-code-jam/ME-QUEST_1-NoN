@@ -224,7 +224,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       });*/
       
       polygon.on("pointerup", () => {
-        if (dragging || isModalOpen()) return;
+        if (dragging || isMoving || state.enCombate || isModalOpen()) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
         if (grid.distance(currentHex, hex) === 1) {
