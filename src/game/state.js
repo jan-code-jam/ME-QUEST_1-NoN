@@ -16,6 +16,7 @@ export function createGameState() {
     dias: 1,
     minutosInicio: 480,
     minutosTotales: 480,
+    minutosNocturnosAcumulados: 0,
     habilidades: {
       PACC: { total: 1, detalle: "0 hab + 1 F" },
       PAP: { total: -2, detalle: "0 hab + 0 Ag" },
