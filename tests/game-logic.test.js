@@ -159,7 +159,7 @@ test("time-limit encounters select by campaign minutes without rolling", async (
     },
   });
 
-  controller.showEncounter("tiempo_27H");
+  await controller.showEncounter("tiempo_27H");
   assert.equal(panel.options[0].text, "⏳ Comprobar el tiempo transcurrido");
   panel.options[0].action();
 
@@ -178,11 +178,50 @@ test("encounter rewards use catalog IDs and are applied only once", async () => 
     onAdvanceTime() {},
   });
 
-  controller.showEncounter("134");
+  await controller.showEncounter("134");
   panel.options[0].action();
-  controller.showEncounter("134");
+  await controller.showEncounter("134");
   panel.options[0].action();
 
   assert.equal(state.exp, 2);
   assert.equal(state.mochila.filter((item) => item.id === "pipa").length, 1);
+});
+
+
+test("night travel carries partial hours across actions", async () => {
+  const { advanceTime } = await import("../src/game/time.js");
+  const state = {
+    minutosTotales: 1200,
+    minutosDespierto: 0,
+    minutosNocturnosAcumulados: 0,
+    enActividadNocturna: true,
+    danoSufrido: 0,
+    resistenciaMax: 40,
+  };
+
+  advanceTime(state, 10); // 30 effective night minutes
+  assert.equal(state.danoSufrido, 0);
+  assert.equal(state.minutosNocturnosAcumulados, 30);
+
+  advanceTime(state, 10); // another 30 effective night minutes
+  assert.equal(state.danoSufrido, 1);
+  assert.equal(state.minutosNocturnosAcumulados, 0);
+});
+
+test("rest clears the accumulated partial night hour", async () => {
+  const { restAtNight } = await import("../src/game/time.js");
+  const state = {
+    minutosTotales: 1320,
+    minutosInicio: 480,
+    minutosDespierto: 840,
+    minutosNocturnosAcumulados: 35,
+    enActividadNocturna: true,
+    danoSufrido: 0,
+    resistenciaMax: 40,
+    mochila: [{ tipo: "comida", cantidad: 1 }],
+  };
+
+  restAtNight(state);
+  assert.equal(state.minutosNocturnosAcumulados, 0);
+  assert.equal(state.enActividadNocturna, false);
 });
