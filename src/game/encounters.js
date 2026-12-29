@@ -65,7 +65,7 @@ export function createEncounterController({
   onMoveTo = () => {},
 }) {
   const completedEncounters = new Set();
-  const encountersWithAdvancedTime = new Set();
+  const encounterTimeSteps = new Map();
 
   function renderLocation(coord) {
     const location = data.mapByCoord.get(coord) || {
@@ -107,16 +107,20 @@ export function createEncounterController({
       return;
     }
 
-    // Mark before awaiting so rapid repeated clicks cannot charge time twice.
-    if (!encountersWithAdvancedTime.has(encounter.id)) {
-      encountersWithAdvancedTime.add(encounter.id);
-      try {
-        await onAdvanceTime(encounter.tiempo);
-      } catch (error) {
-        encountersWithAdvancedTime.delete(encounter.id);
-        throw error;
-      }
+    // Share one in-flight time step between repeated opens of the same encounter.
+    // Keep the fulfilled promise so reopening it never charges time twice.
+    if (!encounterTimeSteps.has(encounter.id)) {
+      const timeStep = Promise.resolve().then(() =>
+        onAdvanceTime(encounter.tiempo),
+      );
+      encounterTimeSteps.set(encounter.id, timeStep);
+      timeStep.catch(() => {
+        if (encounterTimeSteps.get(encounter.id) === timeStep) {
+          encounterTimeSteps.delete(encounter.id);
+        }
+      });
     }
+    await encounterTimeSteps.get(encounter.id);
     panel.setNarrative(encounter.titulo, encounter.texto);
     panel.clearOptions();
 
