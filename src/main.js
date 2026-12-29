@@ -97,11 +97,16 @@ async function startGame() {
           icon: "☀️",
           title: `Amanece el Día ${result.day}`,
           body: state.enActividadNocturna
-            ? "Los primeros rayos del sol disipan las sombras, pero sigues exhausto por haber viajado toda la noche sin descanso.\n\nTus bonificadores siguen reducidos a la mitad hasta que acampes."
+            ? "Los primeros rayos del sol disipan las sombras, pero sigues exhausto por haber viajado toda la noche sin descansar.\n\nTus bonificadores siguen reducidos a la mitad hasta que acampes."
             : "Amanece un nuevo día sobre la Tierra Media.",
           choices: [{ id: "ok", label: "Continuar el viaje" }],
         });
       }
+
+      // Refresh again after any night/dawn modal: resting can change the
+      // campaign clock while the modal is open.
+      panel.updateHud();
+      characterSheet.render();
     }
     
     panel.updateHud();
@@ -122,6 +127,9 @@ async function startGame() {
         logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
         encounters.renderLocation(coordinate);
         await timeStep;
+        // Keep the HUD synchronized with the final clock value after the
+        // travel step and any night/dawn decision have completed.
+        panel.updateHud();
       },
       
       onInvalidMove() {
