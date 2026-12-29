@@ -88,7 +88,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
     // Activar el modo depuración
     // Al pulsar la tecla D: Alterna isDebug = !isDebug, muestra/oculta debugLabels y llama a updateMapVisibility()
     scene.input.keyboard?.on("keydown-D", () => {
-      const nextVisible = debugLabels.length > 0 ? !debugLabels[0].visible : false;
+      //const nextVisible = debugLabels.length > 0 ? !debugLabels[0].visible : false;
       isDebug = !isDebug;
       debugLabels.forEach((label) => label.setVisible(isDebug));
       updateMapVisibility();
