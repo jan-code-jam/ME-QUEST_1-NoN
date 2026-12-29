@@ -65,6 +65,7 @@ export function createEncounterController({
   onMoveTo = () => {},
 }) {
   const completedEncounters = new Set();
+  const encountersWithAdvancedTime = new Set();
 
   function renderLocation(coord) {
     const location = data.mapByCoord.get(coord) || {
@@ -93,7 +94,7 @@ export function createEncounterController({
     }
   }
 
-  function showEncounter(id) {
+  async function showEncounter(id) {
     const dialogueUrl = getDialogueUrl(id);
     if (dialogueUrl) {
       navigateToDialogue(dialogueUrl);
@@ -106,7 +107,16 @@ export function createEncounterController({
       return;
     }
 
-    onAdvanceTime(encounter.tiempo);
+    // Mark before awaiting so rapid repeated clicks cannot charge time twice.
+    if (!encountersWithAdvancedTime.has(encounter.id)) {
+      encountersWithAdvancedTime.add(encounter.id);
+      try {
+        await onAdvanceTime(encounter.tiempo);
+      } catch (error) {
+        encountersWithAdvancedTime.delete(encounter.id);
+        throw error;
+      }
+    }
     panel.setNarrative(encounter.titulo, encounter.texto);
     panel.clearOptions();
 
@@ -229,6 +239,9 @@ export function createEncounterController({
   }
 
   function completeEncounter(encounter) {
+    // Legacy encounters (for example sec_patrulla) have no JSON encounter
+    // object and therefore cannot award JSON-defined rewards.
+    if (!encounter?.id) return;
     if (completedEncounters.has(encounter.id)) return;
     completedEncounters.add(encounter.id);
 
