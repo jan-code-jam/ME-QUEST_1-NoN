@@ -19,6 +19,8 @@ export function logJournal(state, text) {
 }
 
 export function renderJournal(state) {
+  // Journal state is also updated in Node-based tests and non-DOM contexts.
+  if (typeof document === "undefined") return;
   const container = document.getElementById("lista-diario");
   if (!container) return;
 
