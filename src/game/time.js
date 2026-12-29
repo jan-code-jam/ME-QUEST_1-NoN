@@ -33,11 +33,11 @@ export function advanceTime(state, baseMinutes) {
       effectiveMinutes = minsUntilDawn + remainingDayBase;
     }
 
-    let nightSpent = 0;
-    if (state.enActividadNocturna && before.isNight) {
-      nightSpent = Math.min(effectiveMinutes, minsUntilDawn);
-    }
-    const hourlyDamage = Math.floor(nightSpent / 60);
+    const nightSpent = Math.min(effectiveMinutes, minsUntilDawn);
+    const accumulatedNightMinutes =
+      (state.minutosNocturnosAcumulados ?? 0) + nightSpent;
+    const hourlyDamage = Math.floor(accumulatedNightMinutes / 60);
+    state.minutosNocturnosAcumulados = accumulatedNightMinutes % 60;
     if (hourlyDamage > 0) {
       state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + hourlyDamage);
       logJournal(state, `Recibes ${hourlyDamage} punto(s) de daño por viajar en la oscuridad.`);
@@ -73,6 +73,7 @@ export function restAtNight(state) {
 
   state.minutosTotales = nextMorningBase + carryOver;
   state.minutosDespierto = 0;
+  state.minutosNocturnosAcumulados = 0;
   state.enActividadNocturna = false;
 
   // Consumo de ración/comida según las reglas del manual
