@@ -24,6 +24,12 @@ async function startGame() {
     
     let setMapNightMode = () => {};
 
+    // Keep this closure inside startGame so it can access the map callback
+    // assigned by onReady before the first movement advances campaign time.
+    function syncNightFilter(isNight) {
+      setMapNightMode(isNight);
+    }
+
     const characterSheet = createCharacterSheet(state, data.itemsById, {
       async onUseHerb(index) {
         const result = useHealingHerb(state, index);
@@ -152,10 +158,7 @@ async function startGame() {
         ? `${error.message} Comprueba la conexión y vuelve a cargar la página.`
         : "Comprueba la conexión y vuelve a cargar la página.";
   }
-  
-  function syncNightFilter(isNight) {
-    setMapNightMode(isNight);
-  }
+
 }
 
 startGame();
