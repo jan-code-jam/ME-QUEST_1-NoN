@@ -129,7 +129,7 @@ async function startGame() {
         movePlayerTo = moveTo;
         setMapNightMode = setNightMode;
         encounters.renderLocation(coordinate);
-      },
+      },  
     });
   } catch (error) {
     console.error("No se pudo iniciar el juego.", error);
@@ -139,18 +139,8 @@ async function startGame() {
         ? `${error.message} Comprueba la conexión y vuelve a cargar la página.`
         : "Comprueba la conexión y vuelve a cargar la página.";
   }
-/*
-  const mapContainer = document.getElementById("mapa-container");
-  if (mapContainer) {
-    mapContainer.style.transition = "filter 1.6s ease";
-  }*/
   
   function syncNightFilter(isNight) {
-    /*
-    if (!mapContainer) return;
-    mapContainer.style.filter = isNight
-      ? "brightness(0.55) hue-rotate(190deg) saturate(1.25)"
-      : "none";*/
     setMapNightMode(isNight);
   }
 }
