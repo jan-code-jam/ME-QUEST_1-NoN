@@ -9,7 +9,7 @@ const legacySections = {
     options: [
       {
         text: "Aceptar la carta y volver al mapa",
-        action: () => returnToMap("Has guardado la carta sellada en tu jubón."),
+        actionKey: "trancos",
       },
     ],
   },
@@ -19,21 +19,11 @@ const legacySections = {
     options: [
       {
         text: "⚔️ Combatir (Tabla de Ataque d100)",
-        action: () =>
-          resolveCombat({
-            nombre: "Espía Sureño",
-            pacc: 30,
-            pd: 15,
-            pr: 22,
-            exp: 0,
-          }),
+        actionKey: "patrol-combat",
       },
       {
         text: "🏃 Huir hacia la casilla anterior (+30 min)",
-        action: () => {
-          onAdvanceTime(30);
-          returnToMap("Logras perderlo entre la maleza.");
-        },
+        actionKey: "patrol-flee",
       },
     ],
   },
@@ -43,14 +33,7 @@ const legacySections = {
     options: [
       {
         text: "⚔️ Enfundar tu espada y atacar",
-        action: () =>
-          resolveCombat({
-            nombre: "Espectro de los Túmulos",
-            pacc: 45,
-            pd: 20,
-            pr: 30,
-            exp: 0,
-          }),
+        actionKey: "tomb-combat",
       },
     ],
   },
@@ -294,7 +277,34 @@ export function createEncounterController({
     panel.setNarrative(section.title, section.text);
     panel.clearOptions();
     for (const option of section.options) {
-      panel.addOption(option.text, option.action);
+      const action = () => {
+        switch (option.actionKey) {
+          case "trancos":
+            return returnToMap("Has guardado la carta sellada en tu jubón.");
+          case "patrol-combat":
+            return resolveCombat({
+              nombre: "Espía Sureño",
+              pacc: 30,
+              pd: 15,
+              pr: 22,
+              exp: 0,
+            });
+          case "patrol-flee":
+            onAdvanceTime(30);
+            return returnToMap("Logras perderlo entre la maleza.");
+          case "tomb-combat":
+            return resolveCombat({
+              nombre: "Espectro de los Túmulos",
+              pacc: 45,
+              pd: 20,
+              pr: 30,
+              exp: 0,
+            });
+          default:
+            return returnToMap();
+        }
+      };
+      panel.addOption(option.text, action);
     }
   }
 
