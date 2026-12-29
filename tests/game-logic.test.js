@@ -22,9 +22,14 @@ test("campaign clock handles midnight and day changes", () => {
     getCampaignTime({ minutosTotales: 480 }),
     { day: 1, hours: 8, minutes: 0, isNight: false },
   );
+  // The campaign day starts at 06:00, so midnight is still day 1.
   assert.deepEqual(
     getCampaignTime({ minutosTotales: 1440 }),
-    { day: 2, hours: 0, minutes: 0, isNight: true },
+    { day: 1, hours: 0, minutes: 0, isNight: true },
+  );
+  assert.deepEqual(
+    getCampaignTime({ minutosTotales: 1800 }),
+    { day: 2, hours: 6, minutes: 0, isNight: false },
   );
 });
 
@@ -259,7 +264,7 @@ test("legacy combat victory does not require a JSON encounter object", async () 
   const controller = createEncounterController({
     state,
     panel,
-    data: { mapByCoord: new Map() },
+    data: { mapByCoord: new Map(), encountersById: new Map() },
     onAdvanceTime() {},
   });
 
