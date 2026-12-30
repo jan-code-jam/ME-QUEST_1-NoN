@@ -1,0 +1,80 @@
+
+name: Deploy production and preview
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Obtener la versión de producción
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      # Obtener la versión de pruebas
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          path: site/preview
+
+      # Configurar Node para ejecutar las pruebas
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Ejecutar tests de producción si cambia main
+      - name: Test production
+        if: github.ref == 'refs/heads/main'
+        working-directory: site
+        run: npm test
+
+      # Ejecutar tests de desarrollo si cambia develop
+      - name: Test preview
+        if: github.ref == 'refs/heads/develop'
+        working-directory: site/preview
+        run: npm test
+
+      # Evitar procesamiento innecesario de Jekyll
+      - name: Disable Jekyll
+        run: |
+          touch site/.nojekyll
+          touch site/preview/.nojekyll
+
+      # Configurar GitHub Pages
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # Empaquetar las dos versiones
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      # Publicar ambas versiones
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
