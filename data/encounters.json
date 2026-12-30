@@ -7,8 +7,16 @@
     "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas. (Tira 2d6 + bonificación General).",
     "habilidad": "General",
     "rangos": [
-      { "min": 2, "max": 6, "destino": "152" },
-      { "min": 7, "max": 99, "destino": "170" }
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "152"
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "170"
+      }
     ],
     "opciones": [],
     "efectos": null,
@@ -24,9 +32,45 @@
     "texto": "Observas el puente y las aguas marrones del Brandivino antes de acercarte. (Tira 2d6 + bonificación Percepción).",
     "habilidad": "Percepcion",
     "rangos": [
-      { "min": 2, "max": 9, "destino": "246" },
-      { "min": 10, "max": 11, "destino": "289" },
-      { "min": 12, "max": 99, "destino": "mapa" }
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "246"
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "destino": "289"
+      },
+      {
+        "min": 12,
+        "max": 99,
+        "destino": "mapa"
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null
+  },
+  {
+    "id": "tirada_5D",
+    "tipo": "tirada",
+    "titulo": "Esconderse de los jinetes (5D)",
+    "tiempo": 0,
+    "texto": "Intentas ocultarte antes de que los jinetes lleguen. (Tira 2d6 + bonificación de Pericia).",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "214"
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "363"
+      }
     ],
     "opciones": [],
     "efectos": null,
