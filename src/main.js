@@ -3,7 +3,7 @@ import { createGameState } from "./game/state.js";
 import { advanceTime, restAtNight } from "./game/time.js";
 import { eatRation, useHealingHerb } from "./game/inventory.js";
 import { createEncounterController } from "./game/encounters.js";
-import { logJournal } from "./game/journal.js";
+import { logJournal, logJournalSeparator } from "./game/journal.js";
 import { startMapGame } from "./map/map-scene.js";
 
 import { createCharacterSheet } from "./ui/character-sheet.js";
@@ -60,7 +60,7 @@ async function startGame() {
       },
       async onRandomMove(coordinate, { from, reason }) {
         const location = data.mapByCoord.get(coordinate);
-        movePlayerTo(coordinate);
+        await movePlayerTo(coordinate);
         const timeStep = handleTimeStep(location?.tiempo ?? 30);
         logJournal(state, `${reason}: ${from} → ${coordinate}.`);
         await timeStep;
@@ -80,6 +80,7 @@ async function startGame() {
       characterSheet.render();
     
       if (result.justFellNight) {
+        logJournalSeparator(state, "Anochece");
         const choice = await showModal({
           icon: "🌙",
           title: "Cae la noche sobre la Tierra Media",
@@ -132,6 +133,7 @@ async function startGame() {
         // synchronously before its first possible modal await. Start it first,
         // then update the journal and location immediately instead of waiting
         // for a night-choice modal to close.
+        await movePlayerTo(coordinate);
         const timeStep = handleTimeStep(location?.tiempo ?? 30);
 
         const rumbo = direction ? ` hacia el ${direction}` : "";
