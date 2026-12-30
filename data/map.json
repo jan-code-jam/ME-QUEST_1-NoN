@@ -1995,8 +1995,292 @@
     "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": null,
-    "texto": "Los bosques al oeste parecen frescos y sombreados, pero debes darte prisa, no hay tiempo para descansar.",
-    "instrucciones_originales": "(El texto de la localización continúa en la página siguiente del PDF.)",
+    "texto": "Los bosques al oeste parecen frescos y sombreados, pero debes darte prisa, no hay tiempo para descansar. Hacia el este yacen los abundantes y traicioneros pantanales.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Por fin ves el humo de las chimeneas. Adelante, escondida entre dos crestas bajas y rocosas, se encuentra la ciudad de Scary.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 240 minutos, pasa al 442. (Pasa a esta sección si estás usando las reglas del Sistema Básico). Si no has viajado más de 2 días y 640 minutos, pasa al 405. Si tu tiempo de viaje excede los 2 días y 640 minutos, pasa al 422.",
+    "opciones": []
+  },
+  {
+    "coord": "18B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Según tu mapa, hay un escabroso camino que conduce al sur hacia Surcos Blancos y la Gran Calzada del Este y se encuentra a unos pocos kilómetros hacia el este.",
+    "instrucciones_originales": "Si intentas advertir al área de los Campos del Puente, pasa al 413; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Un camino conduce al suroeste hacia Surcos Blancos y al noreste hacia Scary. ¿Lo seguirás para acelerar tu viaje o seguirás avanzando por los campos y cañadas?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Después de un duro esfuerzo, llegas a la pintoresca ciudad de Surcos Blancos.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 240 minutos, pasa al 428. (Elige esta opción si juegas con el Sistema Básico). Si no has viajado por más de 2 días y 640 minutos, pasa al 418. Si tu tiempo de viaje es superior a 2 días y 640 minutos, pasa al 436.",
+    "opciones": []
+  },
+  {
+    "coord": "18E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los valles, aunque pacíficos y encantadores, parecen interminables.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Ves el borde del País de las Colinas Verdes frente a ti como una verdeante pared. Una pequeña calzada atraviesa la tierra de este a oeste, casi en tono de disculpa.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Una corriente de agua recorre la superficie terrestre, cortando la tierra como si de un cuchillo se tratase, de oeste a este a través de los pastos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El extremo sur del País de las Colinas Verdes, cerca de Bosque Cerrado, se alza ante ti.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 104; si es de 4-11, sigue adelante; si es un 12, pasa al 304.",
+    "opciones": []
+  },
+  {
+    "coord": "19A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Con las colinas de Scary a la vista, la fértil tierra se extiende hacia la Cuaderna del Norte de la Comarca.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los pantanos intercambian lugares con agrestes y abandonadas canteras de piedra, cada una de ellas tratando de ralentizarte en tu viaje. ¡Es muy duro avanzar!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Los ondulados pastos están separados por un tosco camino. Te sorprende no ver a los granjeros Hobbit cuidando de sus campos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Cerca de la Gran Calzada del Este y fuera de la aldea Hobbit de Los Ranales, te detienes para preguntarle a un sonriente jardinero Hobbit dónde podrías encontrar al Shirriff. Te señala hacia la ciudad, instándote a saludar a los lugareños. La apacible corriente conocida como El agua fluye al norte de la calzada y se puede cruzar fácilmente por numerosas pasarelas y vados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas se extienden ante ti como grandes y lisas serpientes.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 104; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "19F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En El País de Las Colinas Verdes, deambulas por los solemnes bosques, pensando que quizás te encuentres con algunos de los Elfos que a veces se dejan ver en esta área.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-10, sigue adelante; si es 11 o 12, pasa al 304.",
+    "opciones": []
+  },
+  {
+    "coord": "19G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Cuando te acercas al extremo más al noreste de El País de las Colinas Verdes, llegas a Casa del Bosque.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 340 minutos, pasa al 433. (Elige esta opción si juegas con las reglas del Sistema Básico). Si no has viajado más de 2 días y 740 minutos, pasa al 444. Si tu tiempo de viaje es superior a 2 días y 740 minutos, pasa al 437.",
+    "opciones": []
+  },
+  {
+    "coord": "19H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Más profundo, en el interior de El País de las Colinas Verdes, deambulas solo, tratando de apresurarte por el oscuro bosque.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 370; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "20A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Más allá de las Colinas de Scary, la tierra varía entre terrenos accidentados, abiertos, pequeños bosques y campos cultivados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "20B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Este terreno accidentado puede albergar todo tipo de bestias.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es de 2-9, pasa al 412; de lo contrario, pasa al 420.",
+    "opciones": []
+  },
+  {
+    "coord": "20C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te apresuras por las escarpadas colinas con la pasión de tu misión ardiendo en tu mente.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "20D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Ante ti está Los Ranales, una de las principales ciudades de la Cuaderna del Este.",
+    "instrucciones_originales": "Pt. Exp.: 3. Si tu viaje no te ha tomado más de 2 días y 340 minutos, pasa al 429. (Elige esta opción si juegas con las reglas del Sistema Básico). Si no has viajado más de 2 días y 740 minutos, pasa al 435. Si tu tiempo de viaje excede los 2 días y 740 minutos, pasa al 414.",
+    "opciones": []
+  },
+  {
+    "coord": "20E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las marismas y los cuidados campos de la Cuaderna del Este parecen agarrarte para ralentizarte.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 412; si es de 6-8, pasa al 420; si es de 9-12, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "20F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Vagas por el bosque en busca de un respiro y tal vez de Elfos.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 104; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
     "opciones": []
   },
   {
