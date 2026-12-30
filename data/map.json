@@ -288,6 +288,145 @@
     ]
   },
   {
+    "coord": "3A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escarpada y abierta tierra se extiende delante de ti. \"¿Alguna vez veré el Brandivino?\", te preguntas. Cien metros delante de ti se asoma un pequeño grupo de bosques. La sombra y la protección contra el fuerte viento serían bienvenidas, pero sabes que debes apresurarte. Justo en ese momento ves el rápido movimiento de una alta sombra detrás de un tronco de árbol a otro. ¿Era amigo o enemigo, o solo fue tu imaginación?",
+    "instrucciones_originales": "Si quieres explorar, pasa al 195. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "195"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Parece que el viento nunca dejará de silbar, o eso parece, al igual que el recorrido de arriba a abajo a través de la ondulada ladera que parece interminable. Por encima de ti, el extraño grito de un gran pájaro negro te asusta.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 242; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "3C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Los septentrionales montículos de la Quebrada de los Túmulos se acaban, y por un tiempo te enfrentas a un camino despejado (aunque ascendente y descendente) hacia el oeste dirección al río. Unos cuantos pájaros surcan el cielo, pero por lo demás solo el viento rompe el silencio. Desde una pequeña colina, puedes distinguir la gran Calzada del Este a unas pocas millas al sur de aquí. Debajo y más allá de ti, un carro avanza lentamente hacia el oeste a lo largo de la calzada.",
+    "instrucciones_originales": "Si observas el carruaje desde más cerca, pasa al 137; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar el carruaje",
+        "destino": "137"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": 45,
+    "texto": "El ancho camino de tierra baldía que es la gran Calzada del Este parece extenderse infinitamente ante ti; solo un carro solitario que se desplaza hacia el oeste se mueve a través de tu campo de visión. Deseas un compañero con quien hablar. Las historias de los bandidos que recorren el camino te llevan a mantenerte atento mientras continúas.",
+    "instrucciones_originales": "Si observas el carro más de cerca, pasa al 270. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar el carro",
+        "destino": "270"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos y montículos estériles se extienden ante ti hasta donde alcanza la vista. Nunca has visto un lugar tan extraño y solitario. La pared rota del muro de setos y los árboles marchitos que se encuentran al sur de la calzada aumentan tu sensación de malos presentimientos. Pero tu arma y tu misión te dan coraje. El prominente túmulo funerario justo delante parece prometedor, quizás oculte un gran tesoro. Pero ¿puedes perder el tiempo?",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los redondeados montículos que albergan los huesos y los objetos especiales de los honrados muertos parecen llamar a la exploración, pero sabes que debes apresurarte. Justo enfrente de ti se alza un gran túmulo funerario.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 107. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El incesante viento silba una inquietante melodía en tus oídos, pero sigues apresurándote, luchando contra la tentación de explorar una de las tumbas tan cercanas. Delante de ti se alza un gran túmulo anillado.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El paisaje austero hacia abajo te preocupa. No hay dónde esconderse, en caso de ser atacado. A unos quince metros por delante de ti asoma un pequeño túmulo.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "408"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
