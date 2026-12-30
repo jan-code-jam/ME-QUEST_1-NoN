@@ -618,7 +618,16 @@
     "tiempo_calzada": 45,
     "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
     "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214.",
-    "opciones": []
+    "opciones": [
+      {
+        "texto": "Esconderse",
+        "destino": "tirada_5D"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
   },
   {
     "coord": "5E",
@@ -1190,7 +1199,16 @@
     "tiempo_calzada": null,
     "texto": "Observas detenidamente la ancha calzada al sur de tu posición, y en ella, un carro que se dirige hacia el oeste.",
     "instrucciones_originales": "Si deseas explorar este camino principal, muévete a la posición 10D pero pasa al 270; de lo contrario, sigue adelante.",
-    "opciones": []
+    "opciones": [
+      {
+        "texto": "Explorar el camino principal",
+        "destino": "270"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
   },
   {
     "coord": "10D",
@@ -1923,10 +1941,6 @@
       {
         "texto": "Advertir a los Campos del Puente",
         "destino": "413"
-      },
-      {
-        "texto": "Continuar",
-        "destino": "mapa"
       }
     ]
   },
