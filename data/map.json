@@ -1,123 +1,2950 @@
 [
   {
     "coord": "1A",
-    "nombre": "Bosque de Chet (Norte)",
-    "tipo": "bosque",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 120,
     "tiempo_calzada": null,
     "texto": "Altos robles y olmos se extienden ininterrumpidamente ante ti. Los gritos inquietantes de extraños pájaros hacen eco en lo alto, por encima de tu cabeza. Bajo tus pies, vides oscuras y retorcidas parecen agarrarte de los tobillos.",
     "opciones": [
-      { "texto": "🔍 Explorar el bosque (Tirada General)", "destino": "tirada_1A" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar",
+        "destino": "tirada_1A"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras, tira dos dados y añade tu bonificación General: si obtienes 2-6, pasa al 152; si es 7-12, pasa al 170; de lo contrario, sigue adelante."
   },
   {
     "coord": "1B",
-    "nombre": "Encrucijada del Bosque de Chet",
-    "tipo": "bosque",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 120,
     "tiempo_calzada": 45,
     "texto": "Te enfrentas a una encrucijada natural. Por un lado asoma un grupo de árboles altos; en el otro, las colinas cubiertas de hierba se extienden hacia el oeste hasta donde alcanza la vista.",
     "opciones": [
-      { "texto": "🔍 Explorar la zona (235)", "destino": "235" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar la zona",
+        "destino": "235"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras la zona, pasa al 235; de lo contrario, sigue adelante."
   },
   {
     "coord": "1C",
-    "nombre": "Archet",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 60,
     "texto": "BIENVENIDOS A ARCHET, lees en un cartel que aparece junto a la calzada. Ves un puñado de pequeñas casas de piedra y pequeños pabellones en las fértiles colinas de la tierra de Bree. Profundos bosques se extienden más allá del borde asentado de la pequeña aldea.",
     "opciones": [
-      { "texto": "🔍 Explorar Archet (278)", "destino": "278" },
-      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar Archet",
+        "destino": "278"
+      },
+      {
+        "texto": "Comprar provisiones",
+        "destino": "446"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras Archet, pasa al 278; Si deseas comprar provisiones, pasa al 446; De lo contrario, sigue adelante."
   },
   {
     "coord": "1D",
-    "nombre": "Bree (El Poni Pisador)",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 60,
     "tiempo_calzada": 45,
     "texto": "Estás parado fuera del Poni Pisador, preguntándote qué tipo de coraje o temeridad te ha llevado a emprender este peligroso viaje. En las suaves sombras de la madrugada, el familiar y desgastado camino de la Gran Calzada del Este aparece repentinamente siniestro. Cada cara extraña parece seguirte mientras tomas tu decisión y te diriges de cabeza a esta más que peligrosa misión.",
     "opciones": [
-      { "texto": "🗨️ Hablar con Cebadilla", "destino": "dialogue_cebadilla" },
-      { "texto": "🗨️ Hablar con Trancos", "destino": "dialogue_trancos" },
-      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Comprar provisiones",
+        "destino": "446"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si deseas comprar provisiones, pasa al 446; de lo contrario, sigue adelante."
   },
   {
     "coord": "1E",
-    "nombre": "Borde Norte de la Quebrada de los Túmulos",
-    "tipo": "colina",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": null,
-    "texto": "Estás parado en el borde norte de la Quebrada de los Túmulos; las crestas aparentemente interminables se extienden ante ti hasta donde alcanza la vista. Todas las historias de terror de tu infancia que tus abuelos te contaron sobre las ruinas encantadas recorren tu mente, y tiemblas de miedo. Observas en la distancia —tal vez a una milla al sur— las ruinas de un pequeño castillo en lo alto de una colina.",
+    "texto": "Estás parado en el borde norte de la Quebrada de los Túmulos; las crestas aparentemente interminables se extienden ante ti hasta donde alcanza la vista. Todas las historias de terror de tu infancia que tus abuelos te contaron sobre las ruinas encantadas recorren tu mente, y tiemblas de miedo. Sólo el viento y el sol parecen acompañarte. Observas en la distancia —tal vez a una milla al sur— las ruinas de un pequeño castillo en lo alto de una colina.",
     "opciones": [
-      { "texto": "🏰 Explorar el castillo (160)", "destino": "160" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar el castillo",
+        "destino": "160"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras el castillo, pasa al 160; de lo contrario, sigue adelante."
   },
   {
     "coord": "1F",
-    "nombre": "Camino del Norte (El Camino Verde)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "La hierba del Camino del Norte serpentea de norte a sur ante ti, ya no es la majestuosa ruta que alguna vez fue —de hecho la gente de Bree lo llama 'El Camino Verde'. De repente, escuchas los sonidos de un carro que se aproxima hacia el sur por la calzada.",
+    "texto": "La hierba del Camino del Norte serpentea de norte a sur ante ti, ya no es la majestuosa ruta que alguna vez fue —de hecho la gente de Bree lo llama ‘El Camino Verde’. Las crestas bajas y desnudas que forman la Quebrada de los Túmulos parecen rodearte, y un fuerte viento silba en tus oídos. De repente, escuchas los sonidos de un carro que se aproxima hacia el sur por la calzada.",
     "opciones": [
-      { "texto": "👀 Observar el carro (215)", "destino": "215" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Observar al carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si observas al carro, pasa al 215; de lo contrario, sigue adelante."
   },
   {
     "coord": "1G",
-    "nombre": "Camino del Norte (Sur)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": null,
     "texto": "La Quebrada de los Túmulos parece rondar la ondulante tierra a ambos lados del Camino del Norte, que ahora está en silencio. Escuchas un grillo cerca, como si te urgiera a darte prisa.",
     "opciones": [
-      { "texto": "⏳ Esperar a que pase un carro o un jinete (244)", "destino": "244" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Esperar a que pase un carro o un jinete",
+        "destino": "244"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si esperas a que pase un carro o un jinete, pasa al 244; de lo contrario, sigue adelante."
   },
   {
     "coord": "1H",
-    "nombre": "Ruinas de la Torre de Vigilancia",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "Te paras cerca de las desmoronadas ruinas de una torre de vigilancia, justo al lado del descuidado y cubierto de vegetación Camino del Norte, hace mucho tiempo el Camino de los Reyes. No parece haber ningún signo de vida más que una serpiente verde común deslizándose detrás de una piedra.",
+    "texto": "Te paras cerca de las desmoronadas ruinas de una torre de vigilancia, justo al lado del descuidado y cubierto de vegetación Camino del Norte, hace mucho tiempo el Camino de los Reyes. No parece haber ningún signo de vida más que una serpiente verde común deslizándose detrás de una piedra a medida que te acercas.",
     "opciones": [
-      { "texto": "🔍 Explorar las ruinas (155)", "destino": "155" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "Explorar las ruinas",
+        "destino": "155"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras las ruinas, pasa al 155; de lo contrario, sigue adelante."
+  },
+  {
+    "coord": "2A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Los altos árboles del bosque de Chet están detrás de ti. Hacia el norte y el sur, el antiguo Camino del Norte corre como un lecho de río seco y rocoso. Sientes un poco de miedo por dejar atrás el familiar camino, pero sabes que tu misión te lleva hacia el oeste y que debes seguir el camino del sol. Las historias que has escuchado sobre los Trolls que vagan por las colinas salvajes al oeste del Camino del Norte te mantienen alerta.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Hacia el sur, una milla más o menos, se extienden los septentrionales montículos de la Quebrada de los Túmulos. Ante ti, las colinas rocosas azotadas por el viento, son de todo, menos acogedoras. Por encima de tu cabeza, un gran cuervo grazna, como si te advirtiera para que retrocedas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Te inclinas para comprobar si hay huellas de Troll en el brezo y en la hierba baja que cubren las onduladas colinas rocosas, pero no detectas nada. Montículos de túmulos se extienden hacia el oeste; el viento golpea tus oídos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
     ]
   },
   {
     "coord": "2D",
-    "nombre": "Gran Calzada del Este (Oeste de Bree)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "La gran Calzada del Este parece menos transitada de lo que pensabas; tal vez todas esas historias que escuchaste de niño sobre bandidos y magos errantes y mercaderes a lo largo de la ruta eran solo cuentos. Con tu pueblo natal de Bree a unos pocos kilómetros de distancia, comienzas a sentir nostalgia y una sensación de impotencia. Luego, tu mano agarra la daga plateada de tu cinturón y nuevamente te sientes valiente y capaz.",
+    "texto": "La gran Calzada del Este parece menos transitada de lo que pensabas; tal vez todas esas historias que escuchaste de niño sobre bandidos y magos errantes y mercaderes a lo largo de la ruta eran solo cuentos. Con tu pueblo natal de Bree a unos pocos kilómetros de distancia, comienzas a sentir nostalgia y una sensación de impotencia. ¡Te han pedido que hagas demasiado! Luego, tu mano agarra la daga plateada de tu cinturón y nuevamente te sientes valiente y capaz.",
     "opciones": [
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Sigue adelante."
+  },
+  {
+    "coord": "2E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Cruzas el silencioso y excesivamente descuidado Camino del Norte y continúas avanzando a través de las áridas tierras de la Quebrada de los Túmulos azotadas por el viento. No hay signos de vida que te consuelen o te alarmen, pero no puedes relajarte, porque aquí, bajo el suelo, ¡se encuentra la morada de los No Muertos! Media milla más adelante se levanta un montículo anillado, un gran túmulo, del que emerge un extraño y quejumbroso grito.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 107. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos como fortalezas salpican el paisaje escarpado y estéril ante ti. Estás tentado a explorar uno, solo para ver cómo es una tumba antigua, pero sabes que debes apresurarte con tus mensajes de aviso.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Pasa al 421",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "2G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Empiezas a preguntarte si cruzar la Quebrada de los Túmulos fue una buena idea después de todo. Desde el interior de algunas de las tumbas provienen misteriosos silbidos y gemidos. Es solo el viento, te dices a ti mismo. Pero ¿qué pasa con todas las historias de fantasmas y tesoros custodiados que escuchaste cuando eras un niño? Llegas a un pequeño valle cubierto de hierba entre dos túmulos de buen tamaño. Una pequeña criatura sale corriendo de uno.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 103. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Caminar alrededor y por los túmulos te preocupa. \"Es de día, ¿qué podría pasarme si explorara un poco? Además, ¿qué pasa con todas esas historias de oro, gemas y espadas mágicas enterradas con la antigua realeza de Cardolan, reyes y príncipes cuyos huesos se encuentran debajo de las redondas cúpulas de tierra tan cerca?\" Sin embargo, tu misión requiere que te apures.",
+    "instrucciones_originales": "Si exploras un túmulo, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escarpada y abierta tierra se extiende delante de ti. \"¿Alguna vez veré el Brandivino?\", te preguntas. Cien metros delante de ti se asoma un pequeño grupo de bosques. La sombra y la protección contra el fuerte viento serían bienvenidas, pero sabes que debes apresurarte. Justo en ese momento ves el rápido movimiento de una alta sombra detrás de un tronco de árbol a otro. ¿Era amigo o enemigo, o solo fue tu imaginación?",
+    "instrucciones_originales": "Si quieres explorar, pasa al 195. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "195"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Parece que el viento nunca dejará de silbar, o eso parece, al igual que el recorrido de arriba a abajo a través de la ondulada ladera que parece interminable. Por encima de ti, el extraño grito de un gran pájaro negro te asusta.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 242; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "3C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Los septentrionales montículos de la Quebrada de los Túmulos se acaban, y por un tiempo te enfrentas a un camino despejado (aunque ascendente y descendente) hacia el oeste dirección al río. Unos cuantos pájaros surcan el cielo, pero por lo demás solo el viento rompe el silencio. Desde una pequeña colina, puedes distinguir la gran Calzada del Este a unas pocas millas al sur de aquí. Debajo y más allá de ti, un carro avanza lentamente hacia el oeste a lo largo de la calzada.",
+    "instrucciones_originales": "Si observas el carruaje desde más cerca, pasa al 137; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar el carruaje",
+        "destino": "137"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": 45,
+    "texto": "El ancho camino de tierra baldía que es la gran Calzada del Este parece extenderse infinitamente ante ti; solo un carro solitario que se desplaza hacia el oeste se mueve a través de tu campo de visión. Deseas un compañero con quien hablar. Las historias de los bandidos que recorren el camino te llevan a mantenerte atento mientras continúas.",
+    "instrucciones_originales": "Si observas el carro más de cerca, pasa al 270. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar el carro",
+        "destino": "270"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos y montículos estériles se extienden ante ti hasta donde alcanza la vista. Nunca has visto un lugar tan extraño y solitario. La pared rota del muro de setos y los árboles marchitos que se encuentran al sur de la calzada aumentan tu sensación de malos presentimientos. Pero tu arma y tu misión te dan coraje. El prominente túmulo funerario justo delante parece prometedor, quizás oculte un gran tesoro. Pero ¿puedes perder el tiempo?",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los redondeados montículos que albergan los huesos y los objetos especiales de los honrados muertos parecen llamar a la exploración, pero sabes que debes apresurarte. Justo enfrente de ti se alza un gran túmulo funerario.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 107. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El incesante viento silba una inquietante melodía en tus oídos, pero sigues apresurándote, luchando contra la tentación de explorar una de las tumbas tan cercanas. Delante de ti se alza un gran túmulo anillado.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "3H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El paisaje austero hacia abajo te preocupa. No hay dónde esconderse, en caso de ser atacado. A unos quince metros por delante de ti asoma un pequeño túmulo.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "408"
+      }
+    ]
+  },
+  {
+    "coord": "4A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La tierra rocosa, escarpada y montañosa ante ti se extiende ininterrumpidamente hacia el horizonte. Luchando contra el viento del oeste, continúas, siempre vigilante por un Troll errante o una manada vagando de lobos hambrientos.",
+    "instrucciones_originales": "Tira dos dados: si está entre 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "4B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde la cima de una colina, puedes ver por kilómetros en todas las direcciones. No detectas movimiento; solo un mirlo grande y solitario se alza sobre la tierra escarpada y azotada por el viento. El pájaro vuela en círculos por encima de ti, como si estuviera vigilando tu posición.",
+    "instrucciones_originales": "Si llamas al ave, pasa al 203; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Llamar al ave",
+        "destino": "203"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escueta y rocosa tierra se extiende ante ti, ondulando hacia el horizonte. Desde lo alto de una colina, espías la ancha calzada que corre hacia el este y el oeste a unas pocas millas al sur de donde estás. Podrías viajar más rápido a lo largo de la carretera, tal vez incluso viajar con alguien, pero también podrías conocer a los bandidos que se aprovechan de personas como tú, un joven inexperto tan lejos de su hogar.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": 45,
+    "texto": "El camino sube y baja con la tierra accidentada, con el viento siempre silbando en tus oídos. Ante ti, la calzada corre como una cinta marrón hecha jirones. Las ruinas de una torre de vigilancia abandonada y las cúpulas funerarias de tierra de los túmulos son las únicas rupturas en el paisaje. Miras al este y al oeste, pero no ves a nadie y nada se acerca. La inmensidad de tu misión pesa sobre ti, pero su importancia aligera tus pasos y te apresuras.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el viento que emana de los túmulos, escuchas un extraño sonido, un grito inquietante. ¿Es un llamamiento o una advertencia? De repente, el sonido se apaga y quedas solo, cruzando las colinas encantadas lo más rápido que puedes. Una tumba abovedada se encuentra a unos quince metros delante de ti.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "4F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Un lamento sobrenatural en el viento del oeste llega a tus erguidas orejas. La piel de gallina se levanta en tus brazos y el vello en la parte posterior de tu cuello se eriza. ¿Pero es el lamento una advertencia o una petición de ayuda? Continúas cuidadosamente, observando cualquier movimiento, buscando infructuosamente en la tierra en busca de huellas.",
+    "instrucciones_originales": "Si buscas la fuente del sonido, pasa al 121. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Buscar la fuente del sonido",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las tumbas abandonadas que te rodean ya no parecen tan aterradoras. Tienes la necesidad de explorar uno de los túmulos más grandes —tal vez un Príncipe del Norte escondió su fortuna allí hace mucho tiempo— y divisas uno justo delante. ¡Puede que encuentres un objeto mágico que te ayude en tu viaje!",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "408"
+      }
+    ]
+  },
+  {
+    "coord": "4H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Después de cruzar otra pequeña cresta que rodea una antigua tumba, decides descansar. Justo cuando cierras los ojos y te recuestas contra los lados lisos del túmulo, una mano helada te agarra de la manga. Saltas para alcanzar tu arma, pero no hay nada a la vista.",
+    "instrucciones_originales": "Si buscas en la tumba lo que te tocó, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Buscar en la tumba",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Has escuchado que esta región, con sus colinas y pequeñas masas de árboles, es el hogar de varios clanes de orcos, por lo que te recuerdas a ti mismo que debes estar atento.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 249; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "249"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Te detienes a descansar a la sombra de un pequeño grupo de frondosos árboles. Escuchas el sonido de ramas rompiéndose y te paras a mirar alrededor.",
+    "instrucciones_originales": "Si sigues el sonido hasta su fuente, pasa al 370. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Seguir el sonido",
+        "destino": "370"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "De pie en la cima de una colina, puedes ver el ancho camino a unas pocas millas al sur. Un carro deambula lentamente hacia el oeste.",
+    "instrucciones_originales": "Si investigas el carro, muévete hasta el 4D, pero primero pasa al 215. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar el carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
+    "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "5E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El muro de seto vivo que te brinda cobertura y que corre al sur de la carretera está roto en algunos lugares. La línea de árboles que una vez la marcó como una gran ruta también está rasgada. La decadencia te rodea. De repente, un espeluznante lamento es arrastrado por el viento del oeste, helándote hasta los huesos. Sin embargo, tu misión y todo lo que sabes sobre los túmulos embrujados te dice que debes continuar.",
+    "instrucciones_originales": "Si quieres explorar un túmulo, pasa al 107, de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Un grito aterrador y escalofriante te detiene en tu avance. Llegas a un gran túmulo con un anillo de tierra en pie que lo rodea. ¿Podría ser esta la tumba funeraria de un Príncipe de la Primera Era? ¿Qué grandes tesoros podría contener? Quizás puedas reclamar algún objeto mágico para ayudarte en tu misión. Te acercas con cautela, escabulléndote hacia la entrada. Tu corazón se acelera en tu pecho cuando el gemido se eleva de nuevo, generando una horrible advertencia contra todos los intrusos.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "5G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El misterioso canto ha cesado. Ahora solo el viento se burla de ti. Montones interminables de túmulos funerarios se ciernen ante ti como islas en un mar oscuro. Cerca hay un enterramiento abovedado. ¡Podría haber un tesoro dentro, o un esqueleto viviente!",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Como un centenar de islas dispersas en un misterioso océano de tierra, los alzados túmulos se extienden delante de ti, cada uno formado por un montículo redondo y liso. Observas que la puerta del túmulo más cercano se mantiene cerrada, como todas las demás.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Un pequeño grupo de bosques se cierne ante ti. Te apresuras y encuentras un pequeño estanque con agua clara. Te inclinas para tomar un sorbo del agua, que es refrescante y reanudas tu caminata.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Las colinas ininterrumpidas dan paso a un grupo de álamos y un estanque natural. Te detienes para saciar tu sed, observando la entrada de una gran cueva escondida detrás de árboles y arbustos.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 225. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "225"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos del norte se terminan aquí, dando un aspecto menos siniestro a los túmulos funerarios terrestres abovedados. Justo delante de ti, hay un pequeño túmulo. ¿Podría alguien — o algo — estar dentro?",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Oyes caballos galopando hacia ti, con sus cascos golpeando como martillos el camino.",
+    "instrucciones_originales": "Tira dos dados y suma tu bonificación de Pericia: si es 8 o más, pasa al 363; de lo contrario, pasa al 373.",
+    "opciones": []
+  },
+  {
+    "coord": "6E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Nunca soñaste que hubieran vivido tantos príncipes y que sus huesos reales pudieran ocupar tantas tumbas. Sólo el viento constante y un grito aterrador del este rompen el siniestro silencio de la Quebrada. Ante ti, un túmulo se levanta en una cuesta ascendente.",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "La naturaleza ascendente y descendente de la Quebrada te cansa. Te detienes para descansar en la cumbre erosionada de un túmulo, su redondeada cúpula es lisa y está al descubierto.",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En lo alto de la cresta que rodea una antigua tumba real, haces una pausa para inspeccionar el paisaje. No ves nada más que un par de pájaros dando vueltas en lo alto. Un túmulo, antaño majestuoso, se encuentra a solo seis metros. ¿Quién sabe qué botín podrías encontrar? Pero tu misión te apremia con toda la urgencia que puedas reunir.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos abovedados se elevan ante ti, como toscos atolones en un mar de tierra. Te das cuenta con un sobresalto de que la pesada puerta de roble hacia una tumba, a solo quince metros de distancia, parece estar entornada. ¡Quizás puedas meterte y apoderarte de un tesoro de la Primera Edad o de un objeto mágico para ayudarte! ¿Pero tal tesoro permanecerá sin vigilancia?",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "7A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "A través de los árboles, se vislumbra la vista más aterradora de las colinas de la región de Bree: una profunda cueva, sombría y habitada, ideal para los Orcos. Te acercas con cautela, aunque sabes por las horripilantes historias infantiles que los Orcos rara vez aparecen a la luz del día.",
+    "instrucciones_originales": "Pasa al 100.",
+    "opciones": []
+  },
+  {
+    "coord": "7B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Vislumbras las ruinas de una antigua casa señorial a través de los árboles. El techo se ha derrumbado, pero los muros de piedra siguen en pie. El viento que sopla a través de las grietas levanta un lastimero y tétrico sonido. De repente escuchas ruidos de movimiento dentro de las ruinas.",
+    "instrucciones_originales": "Si exploras más la desvencijada casa, pasa al 248; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la casa",
+        "destino": "248"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "7C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Llegas a una elevación y miras hacia el sur, en dirección a la calzada, que se encuentra tranquila y todavía a unos pocos kilómetros de distancia. El recuerdo de los antiguos cuentos de tu infancia sobre orcos, trolls y bandidos errantes te lleva a toda prisa a lo largo de las ondulantes colinas rocosas.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "7D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Tu agotador viaje continúa. De repente, ves a un hombre alto y de cabello oscuro emerger a caballo de un grupo de árboles a lo largo de la calzada.",
+    "instrucciones_originales": "Pasa al 441.",
+    "opciones": []
+  },
+  {
+    "coord": "7E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos se levantan a tu alrededor como espeluznantes pasteles de barro de la escabrosa y escueta tierra. Sientes la necesidad de apurarte, no piensas en tu cansado y dolorido cuerpo.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": []
+  },
+  {
+    "coord": "7F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "¿Por delante de cuántos túmulos más debo pasar?, te preguntas, ansioso por dejar atrás las escarpadas y azotadas por el viento tierras de la Quebrada. Miras a tu alrededor; la aterradora sensación de ser observado envía una oleada de miedo a través de tu cuerpo. Sin embargo, no ves nada más que túmulos funerarios, hierba y el cielo despejado.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": []
+  },
+  {
+    "coord": "7G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Pasas junto otro antiguo túmulo funerario, ansioso por proseguir con tu misión. Caminar a favor del vigoroso viento te juega malas pasadas en tu cabeza; a veces juras que escuchas a un amigo que te grita para avisarte de que tengas cuidado, pero no hay nadie aquí.",
+    "instrucciones_originales": "Si exploras el montículo, pasa al 121; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el montículo",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "7H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Parece que has estado deambulando por la Quebrada de los Túmulos durante días, y todavía más montículos antiguos se ciernen ante ti. El impulso de explorar uno se ve superado por la urgencia de tu misión, y sigues caminando penosamente hacia el oeste, hacia el río aún fuera de tu visión, el río al que debes llegar pronto si quieres alertar a la Comarca.",
+    "instrucciones_originales": "Si exploras un túmulo, pasa al 121; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Una extensión de bosque se encuentra ante ti. Escuchas un bramido diferente al de cualquier hombre.",
+    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-7, pasa al 180; si es de 8-12, puedes pasar al 403 o seguir adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "8B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Dejas atrás las colinas cubiertas de hierba por un grupo de altos árboles. Un bramido bestial te congela de miedo.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 180; si obtienes de 6-12, puedes pasar al 403 o seguir adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "8C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde lo alto de una colina, observas la Gran Calzada del Este, a pocas millas al sur. Ahora tú decides si confiar tu destino en el camino o seguir adelante a través de la salvaje tierra más al norte de este.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Una desvencijada y abandonada posada se levanta junto a la calzada, el viento silba una misteriosa melodía a través de ella. Desde el exterior, el antiguo edificio de dos pisos parece seguro y firme.",
+    "instrucciones_originales": "Si exploras la posada, pasa al 169; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la posada",
+        "destino": "169"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos se extienden ante ti como feos nudillos de tierra. El viento te golpea en la cara cuando te acercas a un esférico túmulo, su pesada puerta de roble está cerrada y atrancada.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Ante ti, se levanta un antiguo túmulo de cúpula redonda, con la puerta cerrada. ¿Qué oro y armas podrían estar esparcidos dentro?",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Vislumbras el Bosque Viejo a unas pocas millas al oeste; el fresco y antiguo bosque parece como si te llamara. Caminar a través de los encantados túmulos de la Quebrada ya no te asusta.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": []
+  },
+  {
+    "coord": "8H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Solo un tramo de bajadas se interpone entre tú y la entrada al antiguo bosque llamado Bosque Viejo. Te apresuras por los ondulados montículos, azotados por el viento, ansioso por llegar al río. Sobre una de las cuestas, tropiezas con un gran túmulo.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "9A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Un refrescante estanque de aguas claras se encuentra ante ti, brillando al sol. El bosque a su alrededor ofrece protección. Entras y te inclinas para beber justo cuando se acerca una cría de oso pardo, olisqueando tu mochila. Te agachas para ahuyentarlo justo cuando un oso enfurecido de dos metros de altura aparece detrás de un arbusto de bayas para defender a su osezno.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes un 8 o más, pasa al 207; de lo contrario, pasa al 180.",
+    "opciones": []
+  },
+  {
+    "coord": "9B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las ondulantes colinas te conducen hacia el río y a la finalización de tu misión. De repente escuchas el sonido de caballos galopando hacia ti.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es inferior a 7, pasa al 373; de lo contrario, pasa al 363.",
+    "opciones": []
+  },
+  {
+    "coord": "9C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde lo alto de una colina, puedes ver la Gran Calzada, el camino más transitado hacia el oeste. Un jinete solitario galopa hacia poniente, en dirección al Puente. Lo ves desaparecer, preguntándote quién podría ser y cuáles son sus asuntos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "9D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El camino sigue adelante. Cansado de caminar, rezas para que venga un caballo o un carro en tu dirección. Algo después, detrás de ti, un carro de heno se acerca lentamente, conducido por un hombre que parece ser un granjero. ¿La respuesta a tus oraciones?",
+    "instrucciones_originales": "Si saludas al hombre, pasa al 187; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Saludar al hombre",
+        "destino": "187"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "9E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las continuas colinas te agotan. La cortina verde del Bosque Viejo se alza a unos pocos kilómetros más adelante. Al norte se ve la irregular pared de seto que se extiende al sur de la Gran Calzada del Este. A tu lado hay una quebrada línea de árboles.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": []
+  },
+  {
+    "coord": "9F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras ante los altos y frondosos árboles de un bosque, dejando atrás las estériles tierras de la Quebrada de los Túmulos; un escabroso sendero atraviesa el bosque hacia el suroeste.",
+    "instrucciones_originales": "Tira dos dados: si sacas de 2-5, pasa al 370. Si obtienes de 6-7, pasa al 104. Si es de 8-11, pasa al 432. Si es un 12, pasa al 128.",
+    "opciones": []
+  },
+  {
+    "coord": "9G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque se cierne hacia el oeste; hacia el este, la irregular tierra de la Quebrada con sus subidas y bajadas aún te rodea.",
+    "instrucciones_originales": "Tira dos dados: si sacas de 2-5, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "9H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te detienes en el extremo suroeste de la Quebrada de los Túmulos, el Bosque Viejo está aproximadamente a solo un kilómetro y medio al oeste. Dos tumbas se encuentran cerca.",
+    "instrucciones_originales": "Si deseas explorar uno de los túmulos funerarios, pasa al 103 o pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el primer túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Explorar el segundo túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "10A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "¿Acabarán alguna vez las escarpadas colinas onduladas? ¿Alguna vez verás las vigorosas aguas del Brandivino?",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-5, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El accidentado paisaje no te da acceso al valle del río.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes de 2-7, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Observas detenidamente la ancha calzada al sur de tu posición, y en ella, un carro que se dirige hacia el oeste.",
+    "instrucciones_originales": "Si deseas explorar este camino principal, muévete a la posición 10D pero pasa al 270; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "El camino está muy tranquilo aquí. ¡Quizás esas terribles advertencias sobre los jinetes no-muertos en el Puente sean solo historias! Los bosques del sur se ven oscuros y profundos.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 215; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque te refresca y te tranquiliza. Sufres por acostarte y descansar.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-3, pasa al 348; si es un 4, pasa al 128; si es un 5, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Más profundo, en el interior bosque, los árboles parecen cambiar, envejecer y dejar de crecer. Sientes como si te amenazaran.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-3, pasa al 128; si es de 4-5, pasa al 382; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque es profundo y oscuro. Un sendero que conduce al suroeste corta un pulcro camino a través de los espesos y altos rodales de robles y sauces.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 382; si es de 5-10, pasa al 432; si es 11 o 12, pasa al 189.",
+    "opciones": []
+  },
+  {
+    "coord": "10H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Es aquí donde el bosque oculta su más alegre y hermoso lugar, donde el arroyo y el prado se besan en una deliciosa unión. Un sendero que conduce al oeste y un arroyo tranquilo que discurre a su lado dispersan la profunda penumbra del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 196; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
+    "coord": "11A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ondulada y firme tierra continúa desafiándote y cansándote. Más adelante, un castillo en ruinas se yergue en solitario sobre la cima de una pequeña colina.",
+    "instrucciones_originales": "Si exploras el decadente castillo, pasa al 160; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el castillo",
+        "destino": "160"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "11B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ondulada y rocosa tierra parece no rendirse a las llanuras que hay más al oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 198; si es de 5-6, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escabrosa y rígida tierra se extiende ante ti, poniendo a prueba tu fuerza de voluntad.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "11D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "Sientes que la tierra se vuelve más plana a medida que te acercas al río. La Gran Calzada del Este parece extrañamente tranquila, demasiado tranquila.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-6, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El corazón del bosque es fresco y brumoso. Te duele todo cuando te tumbas para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es 3 o 4, pasa al 382; si es un 5, pasa al 196; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "La sombra del bosque es bienvenida pero a la vez es algo siniestra.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o 3, pasa al 128; si es 4 o 5, pasa al 348; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-9, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El oscuro y profundo bosque te asusta y te confunde.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es 3 o 4, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque es profundo y misterioso. De repente estás muy cansado. Debes acostarte y descansar entre los majestuosos sauces a orillas del que crees que es el río Tornasauce, que se extiende justo al sur del sendero este-oeste a través del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 348; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
+    "coord": "12A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El accidentado y ondulado terreno pasa factura a tus botas — ¡y a tus pies!",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Arriba y abajo por la áspera y ondulada tierra en la que caminas, tu misión te lleva a toda prisa.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El escarpado terreno te cansa; te duele todo y paras para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 225; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "La tierra se aplana y se ablanda. El río debería estar cerca. Pero si prestas atención a las advertencias de Trancos, no debes quedarte demasiado cerca de la calzada.",
+    "instrucciones_originales": "Pasa al 344.",
+    "opciones": []
+  },
+  {
+    "coord": "12E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El frío y brumoso bosque te agota. Te acuestas para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es de 3-5, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "La densa bruma y las enredadas vides dificultan tu avance, pero te apresuras a buscar un camino a través del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es un 3, pasa al 348; si es un 4 o 5, pasa al 399; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Los profundos y brumosos bosques te sosiegan. Anhelas descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es un 3 o un 4, pasa al 382; si es 5 o 6, pasa al 348; si obtienes de 7-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los bosques circundantes son profundos y desorientadores, pero el sendero y el arroyo que conducen hacia el este y el oeste hacen más fácil desplazarse.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 382; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
+    "coord": "13A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "La escabrosa y ondulante tierra se niega a ceder.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "13B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Puedes oler el río hacia el oeste. Si sigues a tu nariz y te diriges hacia el oeste, verás las poderosas aguas marrones del Brandivino retorciéndose al sol. Pero según tu mapa, no hay forma de vadearlo aquí, ni transbordador.",
+    "instrucciones_originales": "Si nadas hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y la tierra rocosa se extienden hasta donde alcanza la vista.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "¡Estás tan cerca del río que puedes olerlo! Ruborizado por la emoción, te arrastras por el brezo y los arbustos, con cuidado de vigilar constantemente el Puente. No hay nadie a la vista.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si obtienes 8 o más, pasa al 282; de lo contrario, pasa al 246.",
+    "opciones": []
+  },
+  {
+    "coord": "13E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Una pared de setos irregulares corre al sur de la calzada, con una quebrada línea de árboles a su lado. A medida que la pared vegetal se funde con el alto seto, los brumosos y frescos bosques dan paso a los campos de la región de Los Gamos.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 399; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "399"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te detienes a orillas del Brandivino, ocultándote entre arbustos y sauces.",
+    "instrucciones_originales": "Si nadas al otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Los oscuros y brumosos bosques te calman; te duele todo el cuerpo y quieres descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es de 3-5, pasa al 196; si es un 6 o 7, pasa al 399; si es de 8-12, tira dos dados y añade tu bonificación General: si es de 2-6, te has perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "13H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 75,
+    "texto": "El poderoso y turbio río de color marrón te lleva hacia el oeste. La corriente y un sendero parecen conducir directamente a las orillas del Brandivino. No hay vados ni ferry o transbordador a la vista.",
+    "instrucciones_originales": "Si quieres cruzar nadando hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Te detienes cerca de la orilla del Brandivino, ocultándote entre los arbustos. A través de los árboles puedes ver a dos hombres de aspecto rudo parados cerca de un ferry hecho de troncos.",
+    "instrucciones_originales": "Si permaneces oculto y observas a los hombres, pasa al 167. Si cruzas el río a nado, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar a los hombres",
+        "destino": "167"
+      },
+      {
+        "texto": "Cruzar el río a nado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "El río sigue su avance con ímpetu. Hacia al oeste, puedes ver el extremo sur de las colinas de Scary.",
+    "instrucciones_originales": "Si quieres explorar la zona en la que estás, pasa al 325; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la zona",
+        "destino": "325"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El Brandivino gira y se retuerce al sol como una serpiente. Observas detenidamente una pequeña isla en el centro de las amplias aguas marrones.",
+    "instrucciones_originales": "Si quieres nadar hasta el otro lado del río, pasa al 205; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "205"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
     ]
   },
   {
     "coord": "14D",
-    "nombre": "Puente de los Arcos de Piedra",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 75,
     "tiempo_calzada": 45,
-    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino.",
+    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246.",
+    "opciones": []
+  },
+  {
+    "coord": "14E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Sin vado ni transbordador a la vista, haces una pausa para considerar qué hacer.",
+    "instrucciones_originales": "Si decides cruzar nadando hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
     "opciones": [
-      { "texto": "🎲 Tirada de Percepción (Cruzar el puente)", "destino": "tirada_14D" }
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "La verde tierra es esponjosa aquí, cerca del río. Ves un arroyo que fluye desde el sur.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 214; si es 5 o 6, pasa al 370; de otro modo, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "14G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "El bosque da paso a una pequeña aldea Hobbit, Burgonuevo. Allí, un amable mediano te indica el camino hacia el ferry. Escucha tus advertencias sobre los Jinetes Negros y agrega que ya había oído tales historias antes. Cruzas por Balsadera de Gamoburgo, donde los Hobbits se ocultan detrás de puertas cerradas mientras pasas, observándote de cerca. Bordeando Cricava, cruzas la Cerca, la gran empalizada que protege Los Gamos, y que corre a lo largo de la orilla del Brandivino desde el Puente hasta la aldea de Fin de la Cerca, donde el río Tornasauce sale de la floresta y se une al río de la Comarca, a través de una de sus Puertas (las cuales, los habitantes de la zona cierran al anochecer) en dirección a Casa Brandi, donde un orgulloso Hobbit llamado “Algo ininteligible-Buck” te cuenta una larga historia de su gran herencia. La tierra se allana a medida que te acercas al río. Delante ves un transbordador de fondo plano, aparentemente desatendido.",
+    "instrucciones_originales": "Si robas el ferry, pasa al 209; si observas la situación y permaneces oculto, pasa al 183; si cruzas nadando hasta la otra orilla, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Robar el ferry",
+        "destino": "209"
+      },
+      {
+        "texto": "Observar y permanecer oculto",
+        "destino": "183"
+      },
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Las marismas se extienden ante ti, albergando la vida salvaje y, si los rumores son ciertos, pozas de arenas movedizas y muchas criaturas extrañas.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 334; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Las colinas de Scary se postran al norte; y a unos pocos kilómetros al oeste se encuentra la pequeña ciudad de Cantera.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "15B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las fértiles y onduladas colinas parecen darte la bienvenida, pero sabes que no estás a salvo aquí — ¡nadie lo está! Vislumbras las ruinas de un castillo a solo un kilómetro de distancia.",
+    "instrucciones_originales": "Si exploras las ruinas, pasa al 160; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar las ruinas",
+        "destino": "160"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "15C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás cansado de subir y bajar las colinas, pero has elegido esta ruta como la más segura. ¿Pero realmente lo es?",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este se extiende ante ti; hacia el sureste se encuentra un pequeño camino. El Agua fluye por el norte de la calzada principal. (La corriente se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-5, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Desde la cima de una colina, miras en todas las direcciones y ves un pequeño camino que se dirige hacia el noroeste y el suroeste. Solo pequeños grupos de bosques y charcas rompen el aislamiento al oeste del Brandivino.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "15F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Numerosos estanques y setos colorean el paisaje. Rodeada de campos fértiles y pantanosos, ubicada cerca del arroyo que lleva su mismo nombre, se encuentra Cepeda, ciudad principal del norte de Marjala.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 40 minutos, pasa al 439. (Si estás jugando con el Sistema Básico elige esta opción.) Si no has viajado más de 2 días y 340 minutos, pasa al 410. Si tu tiempo de viaje excede los 2 días y 340 minutos, pasa al 431.",
+    "opciones": []
+  },
+  {
+    "coord": "15G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "¡Ah, el pantanoso Marjala! Verde como un jardín, pero empapado como una esponja, es un peculiar pero bienvenido espectáculo visual.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 140 minutos, pasa al 425. (Si juegas con las reglas del Sistema Básico recuerda que debes elegir esta opción.) Si no has viajado más de 2 días y 440 minutos, pasa al 415. Si tu tiempo de viaje excede de los 2 días y 440 minutos, pasa al 443.",
+    "opciones": []
+  },
+  {
+    "coord": "15H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Las marismas succionan tus pies con cada paso. Debes salir de este sucio lodazal o nunca advertirás a la Comarca a tiempo.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 334; si es un 7, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Viajar por las colinas de Scary te cansa en demasía. Le preguntas a algunos hombres acerca de comprar un pony o un caballo en las afueras de Cantera, pero nadie te vende uno ni ninguna otra cosa. Debes encontrar una ruta más rápida.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-6, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Cansado de subir y bajar durante tu jornada, anhelas descansar de nuevo. Te encuentras con un pequeño grupo de árboles y haces una pausa para recuperar el aliento.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 382; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Haces una pausa para ver la fértil escena que tienes delante. Los prados del área de los Campos del Puente calientan tu corazón, reforzando tu vigor y renovando tus esperanzas. Al ver a un granjero Hobbit trabajando en sus campos, agitas la mano para llamar su atención.",
+    "instrucciones_originales": "Si intentas advertir al área de los Campos del Puente, pasa al 413; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El camino se extiende muy tranquilo ahora. Hacia el norte, el suave flujo del agua te tranquiliza, ya que es fácilmente transitable por numerosas pasarelas y vados. Luego escuchas el estruendo de los cascos de unos caballos que se acercan rápidamente y te arrojas al suelo para ocultarte.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 246; de lo contrario, pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "16E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las colinas se extienden constantemente hacia el oeste; te detienes para descansar. Ves un camino que corre de sureste a suroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Colinas y pequeños rodales de bosques se interponen en tu visión, no permitiéndote ver a larga distancia. Te encuentras con un camino que conduce al noreste y noroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el área embarrada de Marjala, pides a varios Hobbits que te ayuden en tu misión, pero no parecen ser muy amigables. Uno incluso te llama \"bribón-sinvergüenza\".",
+    "instrucciones_originales": "Si intentas advertir al área de Marjala, pasa al 438. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a Marjala",
+        "destino": "438"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Caminando a través de la ciénaga, maldices tu suerte y tu decisión de tomar una ruta por el sur. Las voraces moscas y neekerbreekers muerden ávidamente tu piel. Esta parte de Marjala no es una simple excursión campestre.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes 8 o más, sigue adelante; de lo contrario, pasa al 334. Nota: Los Neekerbreekers eran unos grandes, molestos y ruidosos insectos, semejantes a grillos, del pantano de Moscacua (un gran pantano situado en la región de Eriador, al oeste de Bree; entre el bosque de Chet y las Colinas del Viento.) Fueron nombrados así por Samsagaz Gamyi, debido a su característico e incesante sonido nocturno, cuando los días 2 y 3 de octubre del 3018 T. E., Frodo, Sam, Merry y Pippin tuvieron que cruzar los pantanos de Moscagua guiados por Trancos a los tres días de salir de Bree en marcha hacia Rivendel, para evadir a los Nazgûl que les buscaban. Pasaron en estos pantanos dos incómodos días con sus respectivas noches. (Fuente: https://lotr.fandom.com/wiki/Neekerbreekers )",
+    "opciones": []
+  },
+  {
+    "coord": "17A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las Colinas de Scary son muy antiguas y están erosionadas por el paso del tiempo, pero albergan muchos males, si se puede creer en lo que cuentan las leyendas. Al oeste te encuentras con un camino que conduce al norte y al sur.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las fértiles colinas continúan. Un camino las corta al noroeste y al suroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El incesante viaje de subidas y bajadas a través de los prados del área de los Campos del Puente te ralentiza. ¿Será esta la ruta más acertada?, te preguntas.",
+    "instrucciones_originales": "Si intentas advertir a la región de los Campos del Puente, pasa al 413; de lo contrario, tira dos dados: si es de 2-6, pasa al 382; si es de 7-12, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La apacible corriente conocida como El Agua fluye al norte de la calzada. Se puede cruzar fácilmente por numerosas pasarelas y vados. Cerca de Surcos Blancos, el camino empieza a tener algo de tráfico: granjeros, comerciantes y jinetes de aspecto sombrío. Sin embargo, nadie se digna a llevarte en su carro o a lomos de su montura. ¿Será por tu lamentable aspecto? Al rato se acerca un carro conducido por un tipo de aspecto tosco que se demora para observarte.",
+    "instrucciones_originales": "Si le dices algo al hombre, pasa al 187; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Hablar con el hombre",
+        "destino": "187"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las granjas y prados establecidos en esta zona parecen no tener fin. Caminas, mirando siempre con el rabillo del ojo hacia atrás por si surgen problemas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las colinas, las traicioneras y viles ciénagas y los bosques ralentizan tu avance. Un pequeño camino ante ti atraviesa el terreno al noreste y al oeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El Arroyo Cepeda fluye al lado, ideal para pescar, nadar o simplemente relajarse, pero dispones de poco tiempo.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-4, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "17H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los bosques al oeste parecen frescos y sombreados, pero debes darte prisa, no hay tiempo para descansar. Hacia el este yacen los abundantes y traicioneros pantanales.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Por fin ves el humo de las chimeneas. Adelante, escondida entre dos crestas bajas y rocosas, se encuentra la ciudad de Scary.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 240 minutos, pasa al 442. (Pasa a esta sección si estás usando las reglas del Sistema Básico). Si no has viajado más de 2 días y 640 minutos, pasa al 405. Si tu tiempo de viaje excede los 2 días y 640 minutos, pasa al 422.",
+    "opciones": []
+  },
+  {
+    "coord": "18B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Según tu mapa, hay un escabroso camino que conduce al sur hacia Surcos Blancos y la Gran Calzada del Este y se encuentra a unos pocos kilómetros hacia el este.",
+    "instrucciones_originales": "Si intentas advertir al área de los Campos del Puente, pasa al 413; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Un camino conduce al suroeste hacia Surcos Blancos y al noreste hacia Scary. ¿Lo seguirás para acelerar tu viaje o seguirás avanzando por los campos y cañadas?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Después de un duro esfuerzo, llegas a la pintoresca ciudad de Surcos Blancos.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 240 minutos, pasa al 428. (Elige esta opción si juegas con el Sistema Básico). Si no has viajado por más de 2 días y 640 minutos, pasa al 418. Si tu tiempo de viaje es superior a 2 días y 640 minutos, pasa al 436.",
+    "opciones": []
+  },
+  {
+    "coord": "18E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los valles, aunque pacíficos y encantadores, parecen interminables.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Ves el borde del País de las Colinas Verdes frente a ti como una verdeante pared. Una pequeña calzada atraviesa la tierra de este a oeste, casi en tono de disculpa.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Una corriente de agua recorre la superficie terrestre, cortando la tierra como si de un cuchillo se tratase, de oeste a este a través de los pastos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "18H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El extremo sur del País de las Colinas Verdes, cerca de Bosque Cerrado, se alza ante ti.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 104; si es de 4-11, sigue adelante; si es un 12, pasa al 304.",
+    "opciones": []
+  },
+  {
+    "coord": "19A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Con las colinas de Scary a la vista, la fértil tierra se extiende hacia la Cuaderna del Norte de la Comarca.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los pantanos intercambian lugares con agrestes y abandonadas canteras de piedra, cada una de ellas tratando de ralentizarte en tu viaje. ¡Es muy duro avanzar!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Los ondulados pastos están separados por un tosco camino. Te sorprende no ver a los granjeros Hobbit cuidando de sus campos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Cerca de la Gran Calzada del Este y fuera de la aldea Hobbit de Los Ranales, te detienes para preguntarle a un sonriente jardinero Hobbit dónde podrías encontrar al Shirriff. Te señala hacia la ciudad, instándote a saludar a los lugareños. La apacible corriente conocida como El agua fluye al norte de la calzada y se puede cruzar fácilmente por numerosas pasarelas y vados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "19E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas se extienden ante ti como grandes y lisas serpientes.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 104; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "19F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En El País de Las Colinas Verdes, deambulas por los solemnes bosques, pensando que quizás te encuentres con algunos de los Elfos que a veces se dejan ver en esta área.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-10, sigue adelante; si es 11 o 12, pasa al 304.",
+    "opciones": []
+  },
+  {
+    "coord": "19G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Cuando te acercas al extremo más al noreste de El País de las Colinas Verdes, llegas a Casa del Bosque.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 340 minutos, pasa al 433. (Elige esta opción si juegas con las reglas del Sistema Básico). Si no has viajado más de 2 días y 740 minutos, pasa al 444. Si tu tiempo de viaje es superior a 2 días y 740 minutos, pasa al 437.",
+    "opciones": []
+  },
+  {
+    "coord": "19H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Más profundo, en el interior de El País de las Colinas Verdes, deambulas solo, tratando de apresurarte por el oscuro bosque.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 370; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "20A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Más allá de las Colinas de Scary, la tierra varía entre terrenos accidentados, abiertos, pequeños bosques y campos cultivados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "20B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Este terreno accidentado puede albergar todo tipo de bestias.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es de 2-9, pasa al 412; de lo contrario, pasa al 420.",
+    "opciones": []
+  },
+  {
+    "coord": "20C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te apresuras por las escarpadas colinas con la pasión de tu misión ardiendo en tu mente.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "20D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Ante ti está Los Ranales, una de las principales ciudades de la Cuaderna del Este.",
+    "instrucciones_originales": "Pt. Exp.: 3. Si tu viaje no te ha tomado más de 2 días y 340 minutos, pasa al 429. (Elige esta opción si juegas con las reglas del Sistema Básico). Si no has viajado más de 2 días y 740 minutos, pasa al 435. Si tu tiempo de viaje excede los 2 días y 740 minutos, pasa al 414.",
+    "opciones": []
+  },
+  {
+    "coord": "20E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las marismas y los cuidados campos de la Cuaderna del Este parecen agarrarte para ralentizarte.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 412; si es de 6-8, pasa al 420; si es de 9-12, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "20F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Vagas por el bosque en busca de un respiro y tal vez de Elfos.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 104; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "20G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Un camino que conduce al noreste y al oeste atraviesa el corazón del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 370; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "20H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque se extiende sobre ti; rodeas los rodales y zonas más espesas de matorral.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 382; si es de 6-12, tira dos dados y agrega tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "21A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te apresuras a pasar por estas colinas y campos abandonados, ansioso por contarles a los Hobbits tu vital información.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Los campos y las colinas obstaculizan tu visión y te debilitan.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Vigilas atentamente la Gran Calzada del Este desde una colina. Unirse a este camino principal podría acelerar tu misión, pero ¿vale la pena el riesgo?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Al oeste de la población de Los Ranales, la carretera está sorprendentemente libre de tránsito. El Agua fluye al norte del camino. La placentera corriente se puede cruzar fácilmente por numerosas pasarelas y vados. De repente divisas un carro.",
+    "instrucciones_originales": "Si te acercas al carro, pasa al 215; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Acercarse al carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al norte de El País de las Colinas Verdes, te mantienes alerta en busca de señales de posibles bandidos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el extremo norte del País de las Colinas Verdes, buscas la ruta más rápida a tu destino.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, de nuevo tira dos dados y agrega tu bonificación General: si es de 2-5, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "21G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El bosque es profundo y oscuro. Puedes ver un camino que corre de este a oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 370; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "21H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "En el borde del bosque cerca de la Cuaderna del Sur, ves a los granjeros Hobbit descansando a la sombra y saludándote con la mano.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si obtienes de 4-12, de nuevo tira dos dados y añade tu bonificación General: si es de 2-6, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ruta del norte te cansa en exceso: demasiadas colinas y tan poco que ver.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los bosques ponen a prueba tu fuerza de voluntad; te apresuras hacia Hobbiton para completar tu misión.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La calzada se extiende al este y al oeste solo a unos cinco kilómetros al sur ante ti. ¿Pero merece la pena arriesgarse a tomar ese camino principal?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este y El Agua, una hermosa corriente azul, atraviesan la Comarca como una cinta. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados). ¡Qué hermosa región de la Tierra Media para descansar! ¡Qué pena que no tengas tiempo!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Justo al norte de El País de las Colinas Verdes, haces una pausa para descansar. La Comarca aquí parece ser un lugar muy sereno, todo es campos y caminos y puertas redondas de smials — las casas subterráneas de los Hobbits.",
+    "instrucciones_originales": "Pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "22F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "En los densos bosques, haces una pausa para descansar.",
+    "instrucciones_originales": "Tira dos dados: si sacas un 2 o un 3, pasa al 304; si es 4 o 5, pasa al 370; si es un 6, pasa al 104; si obtienes de 7-12, nuevamente tira dos dados y añade tu bonificación General: si es de 2-5, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El bosque es profundo y sombrío aquí. Después de cruzar un pequeño riachuelo, haces una pausa para recuperar el aliento cerca de un camino que conduce hacia el este y el oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 382; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "22H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Has llegado al extremo sur del País de las Colinas Verdes.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si obtienes de 5-12, vuelve a tirar dos dados y agrega tu bonificación General: si es 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Para tratarse de la apacible Comarca, las colinas y los campos aquí son salvajes; haces una pausa para descansar a la sombra de un roble.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 382; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las rocosas colinas y los campos cultivados se extienden ante ti, desafiando tu resistencia.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "23C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El camino se extiende al este y al oeste en la distancia. Se encuentra a pocos kilómetros al sur de tu posición y unirte a él podría acelerar tu misión, pero... ¿merece la pena correr ese riesgo?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "23D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 40,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este está libre de viajeros, ¿será demasiado tarde para advertir a Hobbiton? El Agua fluye al norte del camino; su apacible corriente de aguas claras se puede cruzar fácilmente por numerosas pasarelas y vados.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al sur de la Gran Calzada del Este, la tierra es accidentada y agreste.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 412; si obtienes 4 o 5, pasa al 420; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el corazón de El País de las Colinas Verdes, tal vez te encuentres con Elfos y puedas solicitarles su ayuda.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si obtienes de 4-12, tira dos dados de nuevo y añade tu bonificación General: si es de 2-6, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Un camino que corre al este y al oeste corta cuidadosamente a través del bosque como una herida.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 370; si es un 6, pasa al 332; si es de 7-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "23H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "En este extremo tan al sur de la Gran Calzada, estás libre de posibles interferencias.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si obtienes de 5-12, tira dos dados otra vez y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "En esta apacible y fértil zona de la Comarca, los Hobbits tienen un dicho: no puede pasar nada. ¡Y así es!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Las onduladas colinas desafían tu determinación de llegar a Hobbiton y cuestionan tu elección de tomar una ruta por el norte.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Puedes ver la Gran Calzada del Este desde lo alto de una colina. Observas a dos jinetes de negros atuendos galopando al este.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El Agua fluye al norte de la calzada. (El estrecho arroyo es fácil de cruzar por numerosas pasarelas y vados). Viajando por la Gran Calzada del Este, a veces se puede ganar tiempo y viajar más rápido de lo imaginado. Los comerciantes y granjeros de Hobbit te saludan con cautela, pero se niegan a llevarte o darte cualquier información sobre el Shirriff.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al sur del camino, vigilas en busca de los agentes del enemigo y esperas poder conocer a algún granjero o comerciante hobbit.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras en el extremo norte de El País de las Colinas Verdes, no puedes dejar de pensar en Hobbiton y esperas poder llegar a tiempo para advertir a los Hobbits.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, de nuevo tira dos dados y añade tu bonificación General: si es de 2-5, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 60,
+    "texto": "Un tosco camino corta al este y al oeste a través del oscuro y verde bosque.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si es un 4, pasa al 104; si es de 5-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "24H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 60,
+    "texto": "En lo profundo del verde y oscuro bosque, tu viaje se hace lento pero seguro.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si sacas de 4-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "25A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Tan lejos, al norte, ves poca necesidad de estar vigilante en busca de los agentes del enemigo. Corres sobre los prados y las colinas a toda velocidad. ¡Debes completar tu misión!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La suave y fragante tierra contiene mucha agua y sombras, pero debes darte prisa, no puedes detenerte a descansar. Un granjero Hobbit que atiende una plantación de hojas de tabaco te observa atentamente y después corre dentro de su smial, cerrando la puerta.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás a poco más de una legua de Hobbiton. Si te diriges hacia esa dirección, deberás cruzar El Agua por sus numerosos vados y pasarelas antes de llegar a la próspera comunidad Hobbit.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Estás cerca del final de tu misión, no habrá más de una legua de distancia hasta el pacífico pueblo Hobbit de Hobbiton. Te apresuras, ignorando las descaradas miradas de los cautelosos Hobbits que te cruzas en el camino. Un marcador natural, la Piedra de las Tres Cuadernas, proclama que todo esto es el corazón de la Comarca. El pequeño pueblo de Delagua, que descansa junto a la apacible corriente de El Agua, se encuentra justo al oeste. (El estrecho arroyo de aguas azules se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al llegar a la Cuaderna del Oeste, te sientes seguro y heroico, aunque también muy cansado. Te queda un último empujón hasta Hobbiton para poder cumplir tu misión, si tienes suerte, y sigues así de rápido. Desde tu posición puedes ver perfectamente la Piedra de las Tres Cuadernas, que se encuentra al noroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque con sus árboles y su crecida y enredada maleza te cansan; pero continúas adelante, ¡tienes que darte prisa para advertir a Hobbiton! Hacia el norte, terminan los bosques, y los pacíficos prados y campos de la Comarca hacen acto de presencia.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si sacas de 3-12, tira dos dados y agrega tu bonificación General: si es de 2-6, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "25G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 50,
+    "texto": "En los profundos bosques verdes, las aves y las ardillas parecen burlarse de tu velocidad a la hora de avanzar. Un camino angosto que corre al este y al oeste atraviesa pulcramente los rodales de altos árboles.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es de 5-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "25H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "A tan solo unos cinco kilómetros o menos de Alforzada, te apresuras a través de los altos y densos árboles para advertir a los Hobbits a tiempo.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304. (El texto continúa en la página siguiente del documento.)",
+    "opciones": []
+  },
+  {
+    "coord": "26A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al norte de la Gran Calzada del Este y en la Cuaderna del Oeste, haces una pausa para mirar tu mapa y decidir cuál puede ser la mejor ruta hasta Hobbiton.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras tan solo a unos cinco kilómetros de Hobbiton, estás muy agotado pero te niegas a descansar. ¡Debes advertir a los Hobbits a tiempo!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás tan cerca de Hobbiton y Delagua que casi puedes oler el humo de los fumadores de pipa de la aldea, esperas llegar a tiempo para advertir a los Hobbits.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Estás cerca de Hobbiton, donde un arroyo desemboca en la corriente de El Agua y la Gran Calzada del Este se divide. (La tranquila corriente de color azul se puede cruzar por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Si ingresaste a este espacio desde el este, el noreste o el sureste, pasa al 162; de lo contrario, pasa al 151.",
+    "opciones": []
+  },
+  {
+    "coord": "26E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás en la Cuaderna del Oeste, a no más de una legua de Hobbiton, el clímax de tu misión. La Gran Calzada del Este y las aldeas Hobbit de Delagua y Hobbiton se encuentran al norte, al noreste se puede divisar la Piedra de las Tres Cuadernas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "Cerca de la esquina noreste del boscoso País de las Colinas Verdes haces una pausa para descansar. El tosco camino desde el norte de Alforzada hacia Hobbiton se encuentra justo al oeste.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, tira dos dados de nuevo y añade tu bonificación General: si es de 2-5, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "26G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 50,
+    "texto": "Te encuentras al noreste de Alforzada, y te apresuras por los profundos bosques del País de las Colinas Verdes, apremiado por la importancia de tu misión. Un angosto camino que conduce al suroeste corta entre los árboles.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si es de 4-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "26H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Estás justamente al este de Alforzada, los altos árboles del País de las Colinas Verdes se alzan como una pared, evitando tus intentos de apresurarte hacia Hobbiton.",
+    "instrucciones_originales": "Tira dos dados: si es 2-4, pasa al 304; si es un 5, pasa al 382; si es de 6-12, tira dos dados y agrega tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "27A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Tan lejos, muy al norte de Hobbiton, no esperas encontrar ningún problema. Los tranquilos campos y prados calman tus nervios, aunque los Hobbits de la región parecen desaparecer al acercarte.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras al noroeste de Hobbiton, te das prisa para advertir a la aldea Hobbit a tiempo. Aquí, la corriente de El Agua atraviesa los campos y es bastante estrecha, lo que permite cruzarla fácilmente gracias a numerosas pasarelas y vados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "A solo una legua de Hobbiton, arrojas toda precaución al viento y corres hacia la aldea, llamando a voces cada granjero Hobbit que ves en busca de ayuda y de un caballo. Los Hobbits que encuentras parecen pensar que estás loco y cierran sus puertas al pasar ante ellos. La corriente poco profunda que fluye suavemente llamada El Agua conduce al sureste. Numerosas pasarelas y vados lo convierten en un obstáculo bastante moderado.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
     ]
   },
   {
@@ -128,18 +2955,55 @@
     "tiempo_calzada": 45,
     "texto": "La poco profunda corriente conocida como El Agua fluye aquí, ofreciendo relax y líquido refrescante, pero debes darte prisa. La Colina, Bolsón Cerrado y Sobremonte se elevan hacia el norte, a través del estrecho arroyo. Docenas de pequeños puentes hacen que cruzar la corriente sea una tarea simple. El camino lleva al este a Hobbiton.",
     "opciones": [
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "🧭 Sigue adelante",
+        "destino": "mapa"
+      }
     ]
   },
   {
+    "coord": "27E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El camino se curva hacia Cavada Grande, hacia el oeste, la otra bifurcación conecta Alforzada con Hobbiton. Varios granjeros Hobbit te echan de sus tierras. ¿Qué ha sucedido? ¿Acaso te consideran un enemigo aquí?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Caminas por los profundos bosques del País de las Colinas Verdes a toda prisa. Al este, un camino atraviesa el bosque hacia el noreste y hacia el sureste.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "27G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Justo al norte de Alforzada, el bosque se alza alto y premonitorio. Un camino conduce al noroeste hacia Hobbiton y al suroeste hacia Alforzada.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, pasa al 447.",
+    "opciones": []
+  },
+  {
     "coord": "27H",
-    "nombre": "Alforzaburgo (Tuckborough)",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
     "texto": "Al doblar un tranquilo recodo en el bosque, ves el pueblo de Alforzada.",
-    "opciones": [
-      { "texto": "🏘️ Entrar en Alforzada (Comprobar tiempo)", "destino": "tiempo_27H" }
-    ]
+    "instrucciones_originales": "Si tu tiempo de viaje registrado no ha durado más de 2 días y 460 minutos, pasa al 233. (Elige esta opción si juegas con las reglas del Sistema Básico). Si tu viaje no ha durado más de 3 días y 280 minutos, pasa al 175. Si tu viaje te ha tomado más de 3 días y 280 minutos, pasa al 299.",
+    "opciones": []
   }
 ]

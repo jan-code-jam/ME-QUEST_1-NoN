@@ -74,7 +74,8 @@ export function validateGameData(data) {
 
   for (const location of data.map) {
     assert(/^\d+[A-H]$/.test(location.coord), `Coordenada no válida: "${location.coord}".`);
-    assert(typeof location.nombre === "string", `La casilla ${location.coord} necesita nombre.`);
+    assert(location.nombre === null || typeof location.nombre === "string", `El nombre de ${location.coord} debe ser texto o null mientras esté pendiente.`);
+    assert(location.tipo === null || typeof location.tipo === "string", `El tipo de ${location.coord} debe ser texto o null mientras esté pendiente.`);
     assert(typeof location.texto === "string", `La casilla ${location.coord} necesita texto.`);
     assertFinite(location.tiempo, `map[${location.coord}].tiempo`);
     if (location.tiempo_calzada !== null) {
