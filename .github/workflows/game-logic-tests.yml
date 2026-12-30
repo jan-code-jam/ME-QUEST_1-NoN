@@ -29,6 +29,7 @@ jobs:
         with:
           node-version: 20
 
+      # Keep the test file explicit so the JUnit reporter always receives its test cases.
       - name: Run game logic tests (JUnit report)
         shell: bash
         run: |
