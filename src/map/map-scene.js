@@ -223,7 +223,7 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
         hoverTooltip.setVisible(false);
       });*/
       
-      polygon.on("pointerup", () => {
+      polygon.on("pointerup", async () => {
         if (dragging || isMoving || state.enCombate || isModalOpen()) return;
         const currentHex = grid.getHex({ col: state.col, row: state.row });
 
@@ -231,8 +231,8 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
           const direction = getVisualDirection(currentHex, hex);
           state.col = hex.col;
           state.row = hex.row;
-          onMove(coordinate, location, direction);
-          animateMarkerTo(hex);
+          await animateMarkerTo(hex);
+          await onMove(coordinate, location, direction);
           // 
           //state.visitados.add(hex);
           if (!state.visitados.includes(coordinate)) {
@@ -332,14 +332,17 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
       }
 
       isMoving = true;
-      scene.tweens.add({
-        targets: playerMarker,
-        x: targetX,
-        y: targetY,
-        duration: 250,
-        onComplete: () => {
-          isMoving = false;
-        },
+      return new Promise((resolve) => {
+        scene.tweens.add({
+          targets: playerMarker,
+          x: targetX,
+          y: targetY,
+          duration: 250,
+          onComplete: () => {
+            isMoving = false;
+            resolve();
+          },
+        });
       });
     }
     
@@ -350,12 +353,13 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
       state.col = hex.col;
       state.row = hex.row;
-      animateMarkerTo(hex);
+      const animation = animateMarkerTo(hex);
       
       if (!state.visitados.includes(coordinate)) {
         state.visitados.push(coordinate);
       }
       updateMapVisibility();
+      return animation;
     }
 
     function updateMapVisibility() {
