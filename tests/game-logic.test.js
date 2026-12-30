@@ -8,7 +8,7 @@ import { eatRation, useHealingHerb } from "../src/game/inventory.js";
 import { createGameState } from "../src/game/state.js";
 import { advanceTime, getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
-import { logJournal } from "../src/game/journal.js";
+import { logJournal, logJournalSeparator } from "../src/game/journal.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
 import { getDialogueUrl } from "../src/game/encounters.js";
 
@@ -37,6 +37,16 @@ test("campaign clock handles midnight and day changes", () => {
 test("map coordinates use the game's column and row labels", () => {
   assert.equal(coordTexto(26, 3), "1D");
   assert.equal(coordTexto(0, 7), "27H");
+});
+
+test("journal records nightfall as a visual separator", () => {
+  const state = { minutosTotales: 20 * 60, diario: [] };
+  logJournalSeparator(state, "Anochece");
+
+  assert.equal(state.diario.length, 1);
+  assert.equal(state.diario[0].type, "separator");
+  assert.equal(state.diario[0].text, "Anochece");
+  assert.equal(state.diario[0].timeStr, "20:00");
 });
 
 test("healing herbs restore damage and are consumed", () => {
