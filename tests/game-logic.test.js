@@ -8,6 +8,7 @@ import { eatRation, useHealingHerb } from "../src/game/inventory.js";
 import { createGameState } from "../src/game/state.js";
 import { advanceTime, getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
+import { logJournal } from "../src/game/journal.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
 import { getDialogueUrl } from "../src/game/encounters.js";
 
@@ -404,7 +405,10 @@ test("5H resolves chained automatic rolls and random movement only on entry", as
     data: { ...rawData, ...indexes },
     random,
     onRandomMove: async (destination, details) => {
-      randomMoves.push({ destination, details });
+      const target = indexes.mapByCoord.get(destination);
+      advanceTime(state, target.tiempo);
+      logJournal(state, `${details.reason}: ${details.from} → ${destination}.`);
+      randomMoves.push({ destination, details, minutes: target.tiempo });
     },
     onAdvanceTime() {},
   });
@@ -415,6 +419,8 @@ test("5H resolves chained automatic rolls and random movement only on entry", as
   assert.equal(randomMoves[0].details.reason, "Te pierdes y avanzas en una dirección aleatoria");
   assert(indexes.mapByCoord.has(randomMoves[0].destination));
   assert.equal(panel.title, "5H");
+  assert.equal(state.minutosTotales, 480 + randomMoves[0].minutes);
+  assert.equal(state.diario.at(-1).text, `Te pierdes y avanzas en una dirección aleatoria: 5H → ${randomMoves[0].destination}.`);
 
   // Re-rendering the same location must not execute the entry event again.
   controller.renderLocation("5H");
