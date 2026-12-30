@@ -34,3 +34,37 @@ export function getHexDirection(fromCoord, toCoord) {
   if (dy < 0) return dx >= 0 ? "NE" : "NO";
   return dx >= 0 ? "SE" : "SO";
 }
+
+
+// Returns all adjacent coordinates that exist inside the 27x8 map.
+// Odd rows are shifted half a hex to the right (Honeycomb offset: 1).
+export function getAdjacentCoordinates(coordinate) {
+  const { col, row } = parseCoord(coordinate);
+  const rowIsOdd = row % 2 !== 0;
+  const candidates = [
+    { col: col + 1, row },
+    { col: col - 1, row },
+    { col: col + (rowIsOdd ? 1 : 0), row: row - 1 },
+    { col: col + (rowIsOdd ? 0 : -1), row: row - 1 },
+    { col: col + (rowIsOdd ? 1 : 0), row: row + 1 },
+    { col: col + (rowIsOdd ? 0 : -1), row: row + 1 },
+  ];
+
+  return candidates
+    .filter(({ col: nextCol, row: nextRow }) =>
+      nextCol >= 0 && nextCol <= 26 && nextRow >= 0 && nextRow <= 7,
+    )
+    .map(({ col: nextCol, row: nextRow }) => coordTexto(nextCol, nextRow));
+}
+
+export function chooseRandomAdjacentCoordinate(coordinate, random = Math.random) {
+  const adjacent = getAdjacentCoordinates(coordinate);
+  if (adjacent.length === 0) {
+    throw new RangeError(`La casilla ${coordinate} no tiene movimientos válidos.`);
+  }
+  const value = random();
+  if (!Number.isFinite(value) || value < 0 || value >= 1) {
+    throw new RangeError("La fuente aleatoria debe devolver un número entre 0 (incluido) y 1 (excluido).");
+  }
+  return adjacent[Math.floor(value * adjacent.length)];
+}
