@@ -554,6 +554,145 @@
     ]
   },
   {
+    "coord": "5A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Has escuchado que esta región, con sus colinas y pequeñas masas de árboles, es el hogar de varios clanes de orcos, por lo que te recuerdas a ti mismo que debes estar atento.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 249; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "249"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Te detienes a descansar a la sombra de un pequeño grupo de frondosos árboles. Escuchas el sonido de ramas rompiéndose y te paras a mirar alrededor.",
+    "instrucciones_originales": "Si sigues el sonido hasta su fuente, pasa al 370. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Seguir el sonido",
+        "destino": "370"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "De pie en la cima de una colina, puedes ver el ancho camino a unas pocas millas al sur. Un carro deambula lentamente hacia el oeste.",
+    "instrucciones_originales": "Si investigas el carro, muévete hasta el 4D, pero primero pasa al 215. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar el carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
+    "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "5E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El muro de seto vivo que te brinda cobertura y que corre al sur de la carretera está roto en algunos lugares. La línea de árboles que una vez la marcó como una gran ruta también está rasgada. La decadencia te rodea. De repente, un espeluznante lamento es arrastrado por el viento del oeste, helándote hasta los huesos. Sin embargo, tu misión y todo lo que sabes sobre los túmulos embrujados te dice que debes continuar.",
+    "instrucciones_originales": "Si quieres explorar un túmulo, pasa al 107, de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Un grito aterrador y escalofriante te detiene en tu avance. Llegas a un gran túmulo con un anillo de tierra en pie que lo rodea. ¿Podría ser esta la tumba funeraria de un Príncipe de la Primera Era? ¿Qué grandes tesoros podría contener? Quizás puedas reclamar algún objeto mágico para ayudarte en tu misión. Te acercas con cautela, escabulléndote hacia la entrada. Tu corazón se acelera en tu pecho cuando el gemido se eleva de nuevo, generando una horrible advertencia contra todos los intrusos.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "5G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El misterioso canto ha cesado. Ahora solo el viento se burla de ti. Montones interminables de túmulos funerarios se ciernen ante ti como islas en un mar oscuro. Cerca hay un enterramiento abovedado. ¡Podría haber un tesoro dentro, o un esqueleto viviente!",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "5H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Como un centenar de islas dispersas en un misterioso océano de tierra, los alzados túmulos se extienden delante de ti, cada uno formado por un montículo redondo y liso. Observas que la puerta del túmulo más cercano se mantiene cerrada, como todas las demás.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
