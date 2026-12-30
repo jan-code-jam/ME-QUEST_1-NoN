@@ -1,112 +1,290 @@
 [
   {
     "coord": "1A",
-    "nombre": "Bosque de Chet (Norte)",
-    "tipo": "bosque",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 120,
     "tiempo_calzada": null,
     "texto": "Altos robles y olmos se extienden ininterrumpidamente ante ti. Los gritos inquietantes de extraños pájaros hacen eco en lo alto, por encima de tu cabeza. Bajo tus pies, vides oscuras y retorcidas parecen agarrarte de los tobillos.",
     "opciones": [
-      { "texto": "🔍 Explorar el bosque (Tirada General)", "destino": "tirada_1A" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Si exploras",
+        "destino": "tirada_1A"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras, tira dos dados y añade tu bonificación General: si obtienes 2-6, pasa al 152; si es 7-12, pasa al 170; de lo contrario, sigue adelante."
   },
   {
     "coord": "1B",
-    "nombre": "Encrucijada del Bosque de Chet",
-    "tipo": "bosque",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 120,
     "tiempo_calzada": 45,
     "texto": "Te enfrentas a una encrucijada natural. Por un lado asoma un grupo de árboles altos; en el otro, las colinas cubiertas de hierba se extienden hacia el oeste hasta donde alcanza la vista.",
     "opciones": [
-      { "texto": "🔍 Explorar la zona (235)", "destino": "235" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar la zona",
+        "destino": "235"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras la zona, pasa al 235; de lo contrario, sigue adelante."
   },
   {
     "coord": "1C",
-    "nombre": "Archet",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 60,
     "texto": "BIENVENIDOS A ARCHET, lees en un cartel que aparece junto a la calzada. Ves un puñado de pequeñas casas de piedra y pequeños pabellones en las fértiles colinas de la tierra de Bree. Profundos bosques se extienden más allá del borde asentado de la pequeña aldea.",
     "opciones": [
-      { "texto": "🔍 Explorar Archet (278)", "destino": "278" },
-      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar Archet",
+        "destino": "278"
+      },
+      {
+        "texto": "Comprar provisiones",
+        "destino": "446"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras Archet, pasa al 278; Si deseas comprar provisiones, pasa al 446; De lo contrario, sigue adelante."
   },
   {
     "coord": "1D",
-    "nombre": "Bree (El Poni Pisador)",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 60,
     "tiempo_calzada": 45,
     "texto": "Estás parado fuera del Poni Pisador, preguntándote qué tipo de coraje o temeridad te ha llevado a emprender este peligroso viaje. En las suaves sombras de la madrugada, el familiar y desgastado camino de la Gran Calzada del Este aparece repentinamente siniestro. Cada cara extraña parece seguirte mientras tomas tu decisión y te diriges de cabeza a esta más que peligrosa misión.",
     "opciones": [
-      { "texto": "🗨️ Hablar con Cebadilla", "destino": "dialogue_cebadilla" },
-      { "texto": "🗨️ Hablar con Trancos", "destino": "dialogue_trancos" },
-      { "texto": "🛒 Comprar provisiones (446)", "destino": "446" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Comprar provisiones",
+        "destino": "446"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si deseas comprar provisiones, pasa al 446; de lo contrario, sigue adelante."
   },
   {
     "coord": "1E",
-    "nombre": "Borde Norte de la Quebrada de los Túmulos",
-    "tipo": "colina",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": null,
-    "texto": "Estás parado en el borde norte de la Quebrada de los Túmulos; las crestas aparentemente interminables se extienden ante ti hasta donde alcanza la vista. Todas las historias de terror de tu infancia que tus abuelos te contaron sobre las ruinas encantadas recorren tu mente, y tiemblas de miedo. Observas en la distancia —tal vez a una milla al sur— las ruinas de un pequeño castillo en lo alto de una colina.",
+    "texto": "Estás parado en el borde norte de la Quebrada de los Túmulos; las crestas aparentemente interminables se extienden ante ti hasta donde alcanza la vista. Todas las historias de terror de tu infancia que tus abuelos te contaron sobre las ruinas encantadas recorren tu mente, y tiemblas de miedo. Sólo el viento y el sol parecen acompañarte. Observas en la distancia —tal vez a una milla al sur— las ruinas de un pequeño castillo en lo alto de una colina.",
     "opciones": [
-      { "texto": "🏰 Explorar el castillo (160)", "destino": "160" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Explorar el castillo",
+        "destino": "160"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras el castillo, pasa al 160; de lo contrario, sigue adelante."
   },
   {
     "coord": "1F",
-    "nombre": "Camino del Norte (El Camino Verde)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "La hierba del Camino del Norte serpentea de norte a sur ante ti, ya no es la majestuosa ruta que alguna vez fue —de hecho la gente de Bree lo llama 'El Camino Verde'. De repente, escuchas los sonidos de un carro que se aproxima hacia el sur por la calzada.",
+    "texto": "La hierba del Camino del Norte serpentea de norte a sur ante ti, ya no es la majestuosa ruta que alguna vez fue —de hecho la gente de Bree lo llama ‘El Camino Verde’. Las crestas bajas y desnudas que forman la Quebrada de los Túmulos parecen rodearte, y un fuerte viento silba en tus oídos. De repente, escuchas los sonidos de un carro que se aproxima hacia el sur por la calzada.",
     "opciones": [
-      { "texto": "👀 Observar el carro (215)", "destino": "215" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Observar al carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si observas al carro, pasa al 215; de lo contrario, sigue adelante."
   },
   {
     "coord": "1G",
-    "nombre": "Camino del Norte (Sur)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": null,
     "texto": "La Quebrada de los Túmulos parece rondar la ondulante tierra a ambos lados del Camino del Norte, que ahora está en silencio. Escuchas un grillo cerca, como si te urgiera a darte prisa.",
     "opciones": [
-      { "texto": "⏳ Esperar a que pase un carro o un jinete (244)", "destino": "244" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
-    ]
+      {
+        "texto": "Esperar a que pase un carro o un jinete",
+        "destino": "244"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si esperas a que pase un carro o un jinete, pasa al 244; de lo contrario, sigue adelante."
   },
   {
     "coord": "1H",
-    "nombre": "Ruinas de la Torre de Vigilancia",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "Te paras cerca de las desmoronadas ruinas de una torre de vigilancia, justo al lado del descuidado y cubierto de vegetación Camino del Norte, hace mucho tiempo el Camino de los Reyes. No parece haber ningún signo de vida más que una serpiente verde común deslizándose detrás de una piedra.",
+    "texto": "Te paras cerca de las desmoronadas ruinas de una torre de vigilancia, justo al lado del descuidado y cubierto de vegetación Camino del Norte, hace mucho tiempo el Camino de los Reyes. No parece haber ningún signo de vida más que una serpiente verde común deslizándose detrás de una piedra a medida que te acercas.",
     "opciones": [
-      { "texto": "🔍 Explorar las ruinas (155)", "destino": "155" },
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "Explorar las ruinas",
+        "destino": "155"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras las ruinas, pasa al 155; de lo contrario, sigue adelante."
+  },
+  {
+    "coord": "2A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Los altos árboles del bosque de Chet están detrás de ti. Hacia el norte y el sur, el antiguo Camino del Norte corre como un lecho de río seco y rocoso. Sientes un poco de miedo por dejar atrás el familiar camino, pero sabes que tu misión te lleva hacia el oeste y que debes seguir el camino del sol. Las historias que has escuchado sobre los Trolls que vagan por las colinas salvajes al oeste del Camino del Norte te mantienen alerta.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Hacia el sur, una milla más o menos, se extienden los septentrionales montículos de la Quebrada de los Túmulos. Ante ti, las colinas rocosas azotadas por el viento, son de todo, menos acogedoras. Por encima de tu cabeza, un gran cuervo grazna, como si te advirtiera para que retrocedas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Te inclinas para comprobar si hay huellas de Troll en el brezo y en la hierba baja que cubren las onduladas colinas rocosas, pero no detectas nada. Montículos de túmulos se extienden hacia el oeste; el viento golpea tus oídos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
     ]
   },
   {
     "coord": "2D",
-    "nombre": "Gran Calzada del Este (Oeste de Bree)",
-    "tipo": "camino",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
-    "texto": "La gran Calzada del Este parece menos transitada de lo que pensabas; tal vez todas esas historias que escuchaste de niño sobre bandidos y magos errantes y mercaderes a lo largo de la ruta eran solo cuentos. Con tu pueblo natal de Bree a unos pocos kilómetros de distancia, comienzas a sentir nostalgia y una sensación de impotencia. Luego, tu mano agarra la daga plateada de tu cinturón y nuevamente te sientes valiente y capaz.",
+    "texto": "La gran Calzada del Este parece menos transitada de lo que pensabas; tal vez todas esas historias que escuchaste de niño sobre bandidos y magos errantes y mercaderes a lo largo de la ruta eran solo cuentos. Con tu pueblo natal de Bree a unos pocos kilómetros de distancia, comienzas a sentir nostalgia y una sensación de impotencia. ¡Te han pedido que hagas demasiado! Luego, tu mano agarra la daga plateada de tu cinturón y nuevamente te sientes valiente y capaz.",
     "opciones": [
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Sigue adelante."
+  },
+  {
+    "coord": "2E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Cruzas el silencioso y excesivamente descuidado Camino del Norte y continúas avanzando a través de las áridas tierras de la Quebrada de los Túmulos azotadas por el viento. No hay signos de vida que te consuelen o te alarmen, pero no puedes relajarte, porque aquí, bajo el suelo, ¡se encuentra la morada de los No Muertos! Media milla más adelante se levanta un montículo anillado, un gran túmulo, del que emerge un extraño y quejumbroso grito.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 107. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos como fortalezas salpican el paisaje escarpado y estéril ante ti. Estás tentado a explorar uno, solo para ver cómo es una tumba antigua, pero sabes que debes apresurarte con tus mensajes de aviso.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Pasa al 421",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "2G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Empiezas a preguntarte si cruzar la Quebrada de los Túmulos fue una buena idea después de todo. Desde el interior de algunas de las tumbas provienen misteriosos silbidos y gemidos. Es solo el viento, te dices a ti mismo. Pero ¿qué pasa con todas las historias de fantasmas y tesoros custodiados que escuchaste cuando eras un niño? Llegas a un pequeño valle cubierto de hierba entre dos túmulos de buen tamaño. Una pequeña criatura sale corriendo de uno.",
+    "instrucciones_originales": "Si exploras el túmulo, pasa al 103. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "2H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Caminar alrededor y por los túmulos te preocupa. \"Es de día, ¿qué podría pasarme si explorara un poco? Además, ¿qué pasa con todas esas historias de oro, gemas y espadas mágicas enterradas con la antigua realeza de Cardolan, reyes y príncipes cuyos huesos se encuentran debajo de las redondas cúpulas de tierra tan cerca?\" Sin embargo, tu misión requiere que te apures.",
+    "instrucciones_originales": "Si exploras un túmulo, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "190"
+      },
+      {
+        "texto": "Sigue adelante",
+        "destino": "mapa"
+      }
     ]
   },
   {
@@ -117,7 +295,10 @@
     "tiempo_calzada": 45,
     "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino.",
     "opciones": [
-      { "texto": "🎲 Tirada de Percepción (Cruzar el puente)", "destino": "tirada_14D" }
+      {
+        "texto": "🎲 Tirada de Percepción (Cruzar el puente)",
+        "destino": "tirada_14D"
+      }
     ]
   },
   {
@@ -128,7 +309,10 @@
     "tiempo_calzada": 45,
     "texto": "La poco profunda corriente conocida como El Agua fluye aquí, ofreciendo relax y líquido refrescante, pero debes darte prisa. La Colina, Bolsón Cerrado y Sobremonte se elevan hacia el norte, a través del estrecho arroyo. Docenas de pequeños puentes hacen que cruzar la corriente sea una tarea simple. El camino lleva al este a Hobbiton.",
     "opciones": [
-      { "texto": "🧭 Sigue adelante", "destino": "mapa" }
+      {
+        "texto": "🧭 Sigue adelante",
+        "destino": "mapa"
+      }
     ]
   },
   {
@@ -139,7 +323,10 @@
     "tiempo_calzada": 45,
     "texto": "Al doblar un tranquilo recodo en el bosque, ves el pueblo de Alforzada.",
     "opciones": [
-      { "texto": "🏘️ Entrar en Alforzada (Comprobar tiempo)", "destino": "tiempo_27H" }
+      {
+        "texto": "🏘️ Entrar en Alforzada (Comprobar tiempo)",
+        "destino": "tiempo_27H"
+      }
     ]
   }
 ]
