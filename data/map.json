@@ -2558,6 +2558,251 @@
     "opciones": []
   },
   {
+    "coord": "23E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al sur de la Gran Calzada del Este, la tierra es accidentada y agreste.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 412; si obtienes 4 o 5, pasa al 420; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el corazón de El País de las Colinas Verdes, tal vez te encuentres con Elfos y puedas solicitarles su ayuda.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si obtienes de 4-12, tira dos dados de nuevo y añade tu bonificación General: si es de 2-6, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Un camino que corre al este y al oeste corta cuidadosamente a través del bosque como una herida.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 370; si es un 6, pasa al 332; si es de 7-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "23H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "En este extremo tan al sur de la Gran Calzada, estás libre de posibles interferencias.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si obtienes de 5-12, tira dos dados otra vez y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "En esta apacible y fértil zona de la Comarca, los Hobbits tienen un dicho: no puede pasar nada. ¡Y así es!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Las onduladas colinas desafían tu determinación de llegar a Hobbiton y cuestionan tu elección de tomar una ruta por el norte.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Puedes ver la Gran Calzada del Este desde lo alto de una colina. Observas a dos jinetes de negros atuendos galopando al este.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El Agua fluye al norte de la calzada. (El estrecho arroyo es fácil de cruzar por numerosas pasarelas y vados). Viajando por la Gran Calzada del Este, a veces se puede ganar tiempo y viajar más rápido de lo imaginado. Los comerciantes y granjeros de Hobbit te saludan con cautela, pero se niegan a llevarte o darte cualquier información sobre el Shirriff.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al sur del camino, vigilas en busca de los agentes del enemigo y esperas poder conocer a algún granjero o comerciante hobbit.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "24F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras en el extremo norte de El País de las Colinas Verdes, no puedes dejar de pensar en Hobbiton y esperas poder llegar a tiempo para advertir a los Hobbits.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, de nuevo tira dos dados y añade tu bonificación General: si es de 2-5, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "24G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 60,
+    "texto": "Un tosco camino corta al este y al oeste a través del oscuro y verde bosque.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si es un 4, pasa al 104; si es de 5-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "24H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 60,
+    "texto": "En lo profundo del verde y oscuro bosque, tu viaje se hace lento pero seguro.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si sacas de 4-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "25A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Tan lejos, al norte, ves poca necesidad de estar vigilante en busca de los agentes del enemigo. Corres sobre los prados y las colinas a toda velocidad. ¡Debes completar tu misión!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La suave y fragante tierra contiene mucha agua y sombras, pero debes darte prisa, no puedes detenerte a descansar. Un granjero Hobbit que atiende una plantación de hojas de tabaco te observa atentamente y después corre dentro de su smial, cerrando la puerta.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás a poco más de una legua de Hobbiton. Si te diriges hacia esa dirección, deberás cruzar El Agua por sus numerosos vados y pasarelas antes de llegar a la próspera comunidad Hobbit.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Estás cerca del final de tu misión, no habrá más de una legua de distancia hasta el pacífico pueblo Hobbit de Hobbiton. Te apresuras, ignorando las descaradas miradas de los cautelosos Hobbits que te cruzas en el camino. Un marcador natural, la Piedra de las Tres Cuadernas, proclama que todo esto es el corazón de la Comarca. El pequeño pueblo de Delagua, que descansa junto a la apacible corriente de El Agua, se encuentra justo al oeste. (El estrecho arroyo de aguas azules se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al llegar a la Cuaderna del Oeste, te sientes seguro y heroico, aunque también muy cansado. Te queda un último empujón hasta Hobbiton para poder cumplir tu misión, si tienes suerte, y sigues así de rápido. Desde tu posición puedes ver perfectamente la Piedra de las Tres Cuadernas, que se encuentra al noroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "25F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque con sus árboles y su crecida y enredada maleza te cansan; pero continúas adelante, ¡tienes que darte prisa para advertir a Hobbiton! Hacia el norte, terminan los bosques, y los pacíficos prados y campos de la Comarca hacen acto de presencia.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si sacas de 3-12, tira dos dados y agrega tu bonificación General: si es de 2-6, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "25G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 50,
+    "texto": "En los profundos bosques verdes, las aves y las ardillas parecen burlarse de tu velocidad a la hora de avanzar. Un camino angosto que corre al este y al oeste atraviesa pulcramente los rodales de altos árboles.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es de 5-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "25H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "A tan solo unos cinco kilómetros o menos de Alforzada, te apresuras a través de los altos y densos árboles para advertir a los Hobbits a tiempo.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304. (El texto continúa en la página siguiente del documento.)",
+    "opciones": []
+  },
+  {
     "coord": "27D",
     "nombre": "Hobbiton",
     "tipo": "pueblo",
