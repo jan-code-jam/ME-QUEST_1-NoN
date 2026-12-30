@@ -103,6 +103,9 @@ export function createEncounterController({
 
     if (firstRange?.destino) {
       await showEncounter(firstRange.destino);
+      panel.appendNarrative(
+        `Resultado de la primera tirada al entrar en ${location.coord}: ${first.dice.join(" + ")} = ${first.total}.`,
+      );
       return;
     }
 
