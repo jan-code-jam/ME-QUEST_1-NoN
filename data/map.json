@@ -1056,6 +1056,193 @@
     ]
   },
   {
+    "coord": "9A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Un refrescante estanque de aguas claras se encuentra ante ti, brillando al sol. El bosque a su alrededor ofrece protección. Entras y te inclinas para beber justo cuando se acerca una cría de oso pardo, olisqueando tu mochila. Te agachas para ahuyentarlo justo cuando un oso enfurecido de dos metros de altura aparece detrás de un arbusto de bayas para defender a su osezno.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes un 8 o más, pasa al 207; de lo contrario, pasa al 180.",
+    "opciones": []
+  },
+  {
+    "coord": "9B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las ondulantes colinas te conducen hacia el río y a la finalización de tu misión. De repente escuchas el sonido de caballos galopando hacia ti.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es inferior a 7, pasa al 373; de lo contrario, pasa al 363.",
+    "opciones": []
+  },
+  {
+    "coord": "9C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde lo alto de una colina, puedes ver la Gran Calzada, el camino más transitado hacia el oeste. Un jinete solitario galopa hacia poniente, en dirección al Puente. Lo ves desaparecer, preguntándote quién podría ser y cuáles son sus asuntos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "9D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El camino sigue adelante. Cansado de caminar, rezas para que venga un caballo o un carro en tu dirección. Algo después, detrás de ti, un carro de heno se acerca lentamente, conducido por un hombre que parece ser un granjero. ¿La respuesta a tus oraciones?",
+    "instrucciones_originales": "Si saludas al hombre, pasa al 187; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Saludar al hombre",
+        "destino": "187"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "9E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las continuas colinas te agotan. La cortina verde del Bosque Viejo se alza a unos pocos kilómetros más adelante. Al norte se ve la irregular pared de seto que se extiende al sur de la Gran Calzada del Este. A tu lado hay una quebrada línea de árboles.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": []
+  },
+  {
+    "coord": "9F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras ante los altos y frondosos árboles de un bosque, dejando atrás las estériles tierras de la Quebrada de los Túmulos; un escabroso sendero atraviesa el bosque hacia el suroeste.",
+    "instrucciones_originales": "Tira dos dados: si sacas de 2-5, pasa al 370. Si obtienes de 6-7, pasa al 104. Si es de 8-11, pasa al 432. Si es un 12, pasa al 128.",
+    "opciones": []
+  },
+  {
+    "coord": "9G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque se cierne hacia el oeste; hacia el este, la irregular tierra de la Quebrada con sus subidas y bajadas aún te rodea.",
+    "instrucciones_originales": "Tira dos dados: si sacas de 2-5, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "9H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Te detienes en el extremo suroeste de la Quebrada de los Túmulos, el Bosque Viejo está aproximadamente a solo un kilómetro y medio al oeste. Dos tumbas se encuentran cerca.",
+    "instrucciones_originales": "Si deseas explorar uno de los túmulos funerarios, pasa al 103 o pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el primer túmulo",
+        "destino": "103"
+      },
+      {
+        "texto": "Explorar el segundo túmulo",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "10A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "¿Acabarán alguna vez las escarpadas colinas onduladas? ¿Alguna vez verás las vigorosas aguas del Brandivino?",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-5, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El accidentado paisaje no te da acceso al valle del río.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes de 2-7, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Observas detenidamente la ancha calzada al sur de tu posición, y en ella, un carro que se dirige hacia el oeste.",
+    "instrucciones_originales": "Si deseas explorar este camino principal, muévete a la posición 10D pero pasa al 270; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "El camino está muy tranquilo aquí. ¡Quizás esas terribles advertencias sobre los jinetes no-muertos en el Puente sean solo historias! Los bosques del sur se ven oscuros y profundos.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 215; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque te refresca y te tranquiliza. Sufres por acostarte y descansar.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-3, pasa al 348; si es un 4, pasa al 128; si es un 5, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Más profundo, en el interior bosque, los árboles parecen cambiar, envejecer y dejar de crecer. Sientes como si te amenazaran.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-3, pasa al 128; si es de 4-5, pasa al 382; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "10G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque es profundo y oscuro. Un sendero que conduce al suroeste corta un pulcro camino a través de los espesos y altos rodales de robles y sauces.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 382; si es de 5-10, pasa al 432; si es 11 o 12, pasa al 189.",
+    "opciones": []
+  },
+  {
+    "coord": "10H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Es aquí donde el bosque oculta su más alegre y hermoso lugar, donde el arroyo y el prado se besan en una deliciosa unión. Un sendero que conduce al oeste y un arroyo tranquilo que discurre a su lado dispersan la profunda penumbra del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 196; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
