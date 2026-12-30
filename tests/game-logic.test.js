@@ -316,3 +316,39 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
   assert.equal(state.danoSufrido, 1);
   assert.equal(state.minutosNocturnosAcumulados, 0);
 });
+
+
+test("skill-check encounters use canonical skill IDs and cover boosted 2d6 totals", async () => {
+  const data = await loadRepositoryGameData();
+  const checks = data.encounters.filter((encounter) => encounter.tipo === "tirada");
+
+  assert(checks.length > 0);
+  for (const encounter of checks) {
+    assert.equal(typeof createGameState().habilidades[encounter.habilidad], "object",
+      `La habilidad ${encounter.habilidad} de ${encounter.id} debe existir en el estado.`);
+    assert(encounter.rangos.at(-1).max >= 99,
+      `La tirada ${encounter.id} debe contemplar resultados superiores a 12.`);
+  }
+});
+
+test("data validation rejects unknown skill IDs and incomplete skill-check ranges", async () => {
+  const data = await loadRepositoryGameData();
+  const check = data.encounters.find((encounter) => encounter.tipo === "tirada" && encounter.rangos.length > 1);
+
+  const originalSkill = check.habilidad;
+  check.habilidad = "Percepción";
+  assert.throws(() => validateGameData(data), /usa una habilidad desconocida/);
+  check.habilidad = originalSkill;
+
+  const originalMax = check.rangos.at(-1).max;
+  check.rangos.at(-1).max = 12;
+  assert.throws(() => validateGameData(data), /debe cubrir resultados de 2d6 más bonificación/);
+  check.rangos.at(-1).max = originalMax;
+
+  const originalMin = check.rangos[1]?.min;
+  if (check.rangos.length > 1) {
+    check.rangos[1].min += 1;
+    assert.throws(() => validateGameData(data), /sin huecos ni solapamientos/);
+    check.rangos[1].min = originalMin;
+  }
+});

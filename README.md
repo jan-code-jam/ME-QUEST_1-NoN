@@ -34,7 +34,10 @@ credits/         Página y estilos de créditos
 
 ## Política de ramas y contribuciones
 
-La rama `main` contiene la versión estable del proyecto. Los cambios se desarrollan en ramas de trabajo y se integran mediante Pull Request (PR).
+El flujo de trabajo usa dos ramas permanentes:
+
+- `main`: versión estable publicada.
+- `develop`: rama de integración. Todas las PR de cambios normales se dirigen primero a `develop`.
 
 ### Tipos y nombres de ramas
 
@@ -47,25 +50,25 @@ Usa un prefijo según el propósito del cambio:
 | `test/` | Pruebas o cobertura de regresión | `test/night-threshold` |
 | `refactor/` | Reestructuración sin cambiar el comportamiento esperado | `refactor/combat-system` |
 | `docs/` | Documentación | `docs/branching-policy` |
-| `hotfix/` | Corrección urgente en la versión publicada | `hotfix/game-startup` |
+| `hotfix/` | Corrección urgente en producción | `hotfix/game-startup` |
 
-Los nombres deben ser descriptivos, breves, en minúsculas y con palabras separadas por guiones. Evita espacios, tildes, nombres genéricos como `fixes` y ramas permanentes de trabajo.
+Los nombres deben ser descriptivos, breves, en minúsculas y con palabras separadas por guiones. Evita espacios, tildes y nombres genéricos.
 
 ### Flujo de trabajo
 
-1. Actualiza tu copia local de `main` antes de crear una rama.
-2. Crea cada rama desde el `main` actualizado. Usa el prefijo y un nombre que describa el cambio.
-3. Mantén la rama centrada en una tarea concreta; evita mezclar funcionalidades, arreglos y refactors no relacionados.
-4. Realiza los cambios y añade o actualiza pruebas cuando corresponda.
-5. Abre una PR hacia `main` y describe el problema, la solución y cómo se ha probado.
+1. Actualiza `develop` antes de crear una rama de trabajo.
+2. Crea cada rama desde `develop`, usando el prefijo y un nombre que describa el cambio.
+3. Mantén cada rama centrada en una tarea concreta.
+4. Añade o actualiza pruebas cuando corresponda.
+5. Abre una PR de la rama de trabajo hacia `develop`; describe el problema, la solución y cómo se ha probado.
 6. Comprueba que los tests automatizados pasan y revisa los cambios antes de integrar.
-7. Integra mediante **Squash and merge** para mantener un historial de `main` claro.
-8. Elimina la rama de trabajo después de integrar la PR.
+7. Integra mediante **Squash and merge**.
+8. Cuando `develop` esté listo para publicar, abre una PR de `develop` hacia `main`.
+9. Elimina las ramas de trabajo después de integrar sus PR.
 
-### Protección de `main`
+### Protección de ramas
 
-No se deben realizar commits directamente en `main`, ni hacer force push ni borrar esta rama. La integración debe realizarse mediante PR y con las comprobaciones automatizadas requeridas por las reglas de protección del repositorio.
-
+No se deben realizar commits directamente en `main` ni en `develop`, hacer force push ni borrar estas ramas. Los cambios deben integrarse mediante PR y con las comprobaciones automatizadas requeridas por las reglas de protección del repositorio.
 ## Pruebas
 
 ```sh

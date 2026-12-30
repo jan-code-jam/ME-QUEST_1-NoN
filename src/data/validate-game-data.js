@@ -1,3 +1,7 @@
+const ENCOUNTER_SKILLS = new Set([
+  "PACC", "PAP", "PD", "Huida", "General", "Pericia", "Percepcion", "Magia",
+]);
+
 const ENCOUNTER_TYPES = new Set([
   "tirada",
   "tiempo_limite",
@@ -137,15 +141,22 @@ export function validateGameData(data) {
 
     if (encounter.tipo === "tirada") {
       assert(typeof encounter.habilidad === "string", `La tirada ${encounter.id} necesita habilidad.`);
+      assert(ENCOUNTER_SKILLS.has(encounter.habilidad),
+        `La tirada ${encounter.id} usa una habilidad desconocida "${encounter.habilidad}".`);
       assert(Array.isArray(encounter.rangos) && encounter.rangos.length > 0,
         `La tirada ${encounter.id} necesita rangos.`);
+      let nextMin = encounter.rangos[0].min;
       for (const [index, range] of encounter.rangos.entries()) {
         const path = `encounters[${encounter.id}].rangos[${index}]`;
         assertFinite(range.min, `${path}.min`);
         assertFinite(range.max, `${path}.max`);
-        assert(range.max >= range.min, `${path} tiene un intervalo invertido.`);
+        assert(range.min === nextMin && range.max >= range.min,
+          `Los rangos de ${encounter.id} deben estar en orden, sin huecos ni solapamientos.`);
         validateDestination(range.destino, `${path}.destino`);
+        nextMin = range.max + 1;
       }
+      assert(encounter.rangos.at(-1).max >= 99,
+        `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`);
     }
 
     if (encounter.tipo === "tiempo_limite") {
