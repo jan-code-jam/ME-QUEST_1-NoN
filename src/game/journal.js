@@ -1,6 +1,6 @@
 import { getCampaignTime } from "./time.js";
 
-export function logJournal(state, text) {
+function appendJournalEntry(state, text, type = "entry") {
   if (!Array.isArray(state.diario)) {
     state.diario = [];
   }
@@ -13,9 +13,18 @@ export function logJournal(state, text) {
     day: time.day,
     timeStr: `${hh}:${mm}`,
     text,
+    type,
   });
 
   renderJournal(state);
+}
+
+export function logJournal(state, text) {
+  appendJournalEntry(state, text);
+}
+
+export function logJournalSeparator(state, text) {
+  appendJournalEntry(state, text, "separator");
 }
 
 export function renderJournal(state) {
@@ -37,8 +46,13 @@ export function renderJournal(state) {
       html += `<div class="diario-separador">-------- Día ${entry.day} --------</div>`;
       lastDay = entry.day;
     }
-    html += `<div class="diario-entrada"><span class="diario-hora">[${entry.timeStr}]</span> ${entry.text}</div>`;
+    if (entry.type === "separator") {
+      html += `<div class="diario-separador">-------- ${entry.text} --------</div>`;
+    } else {
+      html += `<div class="diario-entrada"><span class="diario-hora">[${entry.timeStr}]</span> ${entry.text}</div>`;
+    }
   });
 
   container.innerHTML = html;
+  container.scrollTop = container.scrollHeight;
 }
