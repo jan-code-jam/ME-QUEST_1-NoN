@@ -1,6 +1,6 @@
 import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
-import { coordTexto, parseCoord } from "../map/coordinates.js";
+import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
 
 const legacySections = {
   sec_trancos: {
@@ -46,9 +46,23 @@ export function createEncounterController({
   onAdvanceTime,
   onStateChange = () => {},
   onMoveTo = () => {},
+  onRandomMove = async () => {},
+  random = Math.random,
 }) {
   const completedEncounters = new Set();
   const encounterTimeSteps = new Map();
+  let entrySequence = 0;
+  const automaticEntriesInProgress = new Set();
+
+  async function enterLocation(coord) {
+    const entryId = ++entrySequence;
+    renderLocation(coord);
+    const location = data.mapByCoord.get(coord);
+    if (!location?.evento_entrada) return;
+    if (automaticEntriesInProgress.has(entryId)) return;
+    automaticEntriesInProgress.add(entryId);
+    await resolveAutomaticEntry(location, entryId);
+  }
 
   function renderLocation(coord) {
     const location = data.mapByCoord.get(coord) || {
@@ -74,6 +88,50 @@ export function createEncounterController({
       panel.addOption("🔍 Explorar evento en esta casilla", () =>
         showLegacySection(location.encuentro),
       );
+    }
+  }
+
+  async function resolveAutomaticEntry(location, entryId) {
+    const event = location.evento_entrada;
+    if (event.tipo !== "tirada_encadenada") return;
+
+    const first = roll2d6(random);
+    const firstRange = event.tirada_inicial.rangos.find(
+      (range) => first.total >= range.min && first.total <= range.max,
+    );
+    panel.setNarrative(
+      location.nombre || location.coord,
+      `${location.texto}\\n\\nTirada automática al entrar: ${first.dice.join(" + ")} = ${first.total}.`,
+    );
+
+    if (firstRange?.destino) {
+      await showEncounter(firstRange.destino);
+      return;
+    }
+
+    if (firstRange?.siguiente !== "segunda_tirada") {
+      throw new Error(`La primera tirada automática de ${location.coord} no tiene una consecuencia válida.`);
+    }
+
+    const second = roll2d6(random);
+    const bonus = state.habilidades[event.segunda_tirada.habilidad]?.total || 0;
+    const total = second.total + bonus;
+    const secondRange = event.segunda_tirada.rangos.find(
+      (range) => total >= range.min && total <= range.max,
+    );
+    panel.appendNarrative(
+      `Segunda tirada: ${second.dice.join(" + ")} + ${bonus} (${event.segunda_tirada.habilidad}) = ${total}.`,
+    );
+
+    if (secondRange?.efecto === "movimiento_aleatorio") {
+      const destination = chooseRandomAdjacentCoordinate(location.coord, random);
+      await onRandomMove(destination, {
+        from: location.coord,
+        reason: "Te pierdes y avanzas en una dirección aleatoria",
+        entryId,
+      });
+    } else if (secondRange?.efecto !== "continuar") {
+      throw new Error(`La segunda tirada automática de ${location.coord} no tiene una consecuencia válida.`);
     }
   }
 
@@ -174,10 +232,11 @@ export function createEncounterController({
       return;
     }
 
-    const firstDie = rollD6();
-    const secondDie = rollD6();
+    const { dice, total: diceTotal } = roll2d6(random);
+    const firstDie = dice[0];
+    const secondDie = dice[1];
     const bonus = state.habilidades[encounter.habilidad]?.total || 0;
-    const result = firstDie + secondDie + bonus;
+    const result = diceTotal + bonus;
     const range = encounter.rangos.find(
       (item) =>
         result >= (item.min ?? 2) && result <= (item.max ?? 999),
@@ -318,7 +377,7 @@ export function createEncounterController({
     if (message) panel.appendNarrative(message);
   }
 
-  return { renderLocation, returnToMap, showEncounter };
+  return { enterLocation, renderLocation, returnToMap, showEncounter };
 }
 
 function itemType(item) {
@@ -327,8 +386,13 @@ function itemType(item) {
   return item.categoria;
 }
 
-function rollD6() {
-  return Math.floor(Math.random() * 6) + 1;
+function rollD6(random = Math.random) {
+  return Math.floor(random() * 6) + 1;
+}
+
+function roll2d6(random = Math.random) {
+  const dice = [rollD6(random), rollD6(random)];
+  return { dice, total: dice[0] + dice[1] };
 }
 
 export function getDialogueUrl(id) {
