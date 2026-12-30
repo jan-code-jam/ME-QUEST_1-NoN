@@ -1744,6 +1744,262 @@
     ]
   },
   {
+    "coord": "15F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Numerosos estanques y setos colorean el paisaje. Rodeada de campos fértiles y pantanosos, ubicada cerca del arroyo que lleva su mismo nombre, se encuentra Cepeda, ciudad principal del norte de Marjala.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 40 minutos, pasa al 439. (Si estás jugando con el Sistema Básico elige esta opción.) Si no has viajado más de 2 días y 340 minutos, pasa al 410. Si tu tiempo de viaje excede los 2 días y 340 minutos, pasa al 431.",
+    "opciones": []
+  },
+  {
+    "coord": "15G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "¡Ah, el pantanoso Marjala! Verde como un jardín, pero empapado como una esponja, es un peculiar pero bienvenido espectáculo visual.",
+    "instrucciones_originales": "Si tu viaje no te ha tomado más de 2 días y 140 minutos, pasa al 425. (Si juegas con las reglas del Sistema Básico recuerda que debes elegir esta opción.) Si no has viajado más de 2 días y 440 minutos, pasa al 415. Si tu tiempo de viaje excede de los 2 días y 440 minutos, pasa al 443.",
+    "opciones": []
+  },
+  {
+    "coord": "15H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Las marismas succionan tus pies con cada paso. Debes salir de este sucio lodazal o nunca advertirás a la Comarca a tiempo.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 334; si es un 7, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Viajar por las colinas de Scary te cansa en demasía. Le preguntas a algunos hombres acerca de comprar un pony o un caballo en las afueras de Cantera, pero nadie te vende uno ni ninguna otra cosa. Debes encontrar una ruta más rápida.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-6, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Cansado de subir y bajar durante tu jornada, anhelas descansar de nuevo. Te encuentras con un pequeño grupo de árboles y haces una pausa para recuperar el aliento.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 382; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "16C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Haces una pausa para ver la fértil escena que tienes delante. Los prados del área de los Campos del Puente calientan tu corazón, reforzando tu vigor y renovando tus esperanzas. Al ver a un granjero Hobbit trabajando en sus campos, agitas la mano para llamar su atención.",
+    "instrucciones_originales": "Si intentas advertir al área de los Campos del Puente, pasa al 413; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El camino se extiende muy tranquilo ahora. Hacia el norte, el suave flujo del agua te tranquiliza, ya que es fácilmente transitable por numerosas pasarelas y vados. Luego escuchas el estruendo de los cascos de unos caballos que se acercan rápidamente y te arrojas al suelo para ocultarte.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 246; de lo contrario, pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "16E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las colinas se extienden constantemente hacia el oeste; te detienes para descansar. Ves un camino que corre de sureste a suroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Colinas y pequeños rodales de bosques se interponen en tu visión, no permitiéndote ver a larga distancia. Te encuentras con un camino que conduce al noreste y noroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el área embarrada de Marjala, pides a varios Hobbits que te ayuden en tu misión, pero no parecen ser muy amigables. Uno incluso te llama \"bribón-sinvergüenza\".",
+    "instrucciones_originales": "Si intentas advertir al área de Marjala, pasa al 438. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a Marjala",
+        "destino": "438"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "16H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Caminando a través de la ciénaga, maldices tu suerte y tu decisión de tomar una ruta por el sur. Las voraces moscas y neekerbreekers muerden ávidamente tu piel. Esta parte de Marjala no es una simple excursión campestre.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si obtienes 8 o más, sigue adelante; de lo contrario, pasa al 334. Nota: Los Neekerbreekers eran unos grandes, molestos y ruidosos insectos, semejantes a grillos, del pantano de Moscacua (un gran pantano situado en la región de Eriador, al oeste de Bree; entre el bosque de Chet y las Colinas del Viento.) Fueron nombrados así por Samsagaz Gamyi, debido a su característico e incesante sonido nocturno, cuando los días 2 y 3 de octubre del 3018 T. E., Frodo, Sam, Merry y Pippin tuvieron que cruzar los pantanos de Moscagua guiados por Trancos a los tres días de salir de Bree en marcha hacia Rivendel, para evadir a los Nazgûl que les buscaban. Pasaron en estos pantanos dos incómodos días con sus respectivas noches. (Fuente: https://lotr.fandom.com/wiki/Neekerbreekers )",
+    "opciones": []
+  },
+  {
+    "coord": "17A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las Colinas de Scary son muy antiguas y están erosionadas por el paso del tiempo, pero albergan muchos males, si se puede creer en lo que cuentan las leyendas. Al oeste te encuentras con un camino que conduce al norte y al sur.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las fértiles colinas continúan. Un camino las corta al noroeste y al suroeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El incesante viaje de subidas y bajadas a través de los prados del área de los Campos del Puente te ralentiza. ¿Será esta la ruta más acertada?, te preguntas.",
+    "instrucciones_originales": "Si intentas advertir a la región de los Campos del Puente, pasa al 413; de lo contrario, tira dos dados: si es de 2-6, pasa al 382; si es de 7-12, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Advertir a los Campos del Puente",
+        "destino": "413"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La apacible corriente conocida como El Agua fluye al norte de la calzada. Se puede cruzar fácilmente por numerosas pasarelas y vados. Cerca de Surcos Blancos, el camino empieza a tener algo de tráfico: granjeros, comerciantes y jinetes de aspecto sombrío. Sin embargo, nadie se digna a llevarte en su carro o a lomos de su montura. ¿Será por tu lamentable aspecto? Al rato se acerca un carro conducido por un tipo de aspecto tosco que se demora para observarte.",
+    "instrucciones_originales": "Si le dices algo al hombre, pasa al 187; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Hablar con el hombre",
+        "destino": "187"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las granjas y prados establecidos en esta zona parecen no tener fin. Caminas, mirando siempre con el rabillo del ojo hacia atrás por si surgen problemas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Las colinas, las traicioneras y viles ciénagas y los bosques ralentizan tu avance. Un pequeño camino ante ti atraviesa el terreno al noreste y al oeste.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "17G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El Arroyo Cepeda fluye al lado, ideal para pescar, nadar o simplemente relajarse, pero dispones de poco tiempo.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-4, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "17H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los bosques al oeste parecen frescos y sombreados, pero debes darte prisa, no hay tiempo para descansar.",
+    "instrucciones_originales": "(El texto de la localización continúa en la página siguiente del PDF.)",
+    "opciones": []
+  },
+  {
     "coord": "27D",
     "nombre": "Hobbiton",
     "tipo": "pueblo",
