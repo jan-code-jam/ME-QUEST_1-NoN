@@ -1243,6 +1243,209 @@
     "opciones": []
   },
   {
+    "coord": "11A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ondulada y firme tierra continúa desafiándote y cansándote. Más adelante, un castillo en ruinas se yergue en solitario sobre la cima de una pequeña colina.",
+    "instrucciones_originales": "Si exploras el decadente castillo, pasa al 160; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el castillo",
+        "destino": "160"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "11B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ondulada y rocosa tierra parece no rendirse a las llanuras que hay más al oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 198; si es de 5-6, pasa al 370; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escabrosa y rígida tierra se extiende ante ti, poniendo a prueba tu fuerza de voluntad.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "11D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "Sientes que la tierra se vuelve más plana a medida que te acercas al río. La Gran Calzada del Este parece extrañamente tranquila, demasiado tranquila.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-6, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El corazón del bosque es fresco y brumoso. Te duele todo cuando te tumbas para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es 3 o 4, pasa al 382; si es un 5, pasa al 196; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "La sombra del bosque es bienvenida pero a la vez es algo siniestra.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o 3, pasa al 128; si es 4 o 5, pasa al 348; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-9, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El oscuro y profundo bosque te asusta y te confunde.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es 3 o 4, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "11H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "El bosque es profundo y misterioso. De repente estás muy cansado. Debes acostarte y descansar entre los majestuosos sauces a orillas del que crees que es el río Tornasauce, que se extiende justo al sur del sendero este-oeste a través del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 348; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
+    "coord": "12A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El accidentado y ondulado terreno pasa factura a tus botas — ¡y a tus pies!",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Arriba y abajo por la áspera y ondulada tierra en la que caminas, tu misión te lleva a toda prisa.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 198; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El escarpado terreno te cansa; te duele todo y paras para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 225; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 45,
+    "texto": "La tierra se aplana y se ablanda. El río debería estar cerca. Pero si prestas atención a las advertencias de Trancos, no debes quedarte demasiado cerca de la calzada.",
+    "instrucciones_originales": "Pasa al 344.",
+    "opciones": []
+  },
+  {
+    "coord": "12E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El frío y brumoso bosque te agota. Te acuestas para descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es de 3-5, pasa al 231; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "La densa bruma y las enredadas vides dificultan tu avance, pero te apresuras a buscar un camino a través del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es un 3, pasa al 348; si es un 4 o 5, pasa al 399; si es de 6-12, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Los profundos y brumosos bosques te sosiegan. Anhelas descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es un 3 o un 4, pasa al 382; si es 5 o 6, pasa al 348; si obtienes de 7-12, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "12H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los bosques circundantes son profundos y desorientadores, pero el sendero y el arroyo que conducen hacia el este y el oeste hacen más fácil desplazarse.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 128; si es un 5, pasa al 382; si es de 6-12, pasa al 432.",
+    "opciones": []
+  },
+  {
+    "coord": "13A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "La escabrosa y ondulante tierra se niega a ceder.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "13B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Puedes oler el río hacia el oeste. Si sigues a tu nariz y te diriges hacia el oeste, verás las poderosas aguas marrones del Brandivino retorciéndose al sol. Pero según tu mapa, no hay forma de vadearlo aquí, ni transbordador.",
+    "instrucciones_originales": "Si nadas hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
