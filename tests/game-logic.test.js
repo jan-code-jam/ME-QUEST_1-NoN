@@ -226,9 +226,12 @@ test("rest clears the accumulated partial night hour", async () => {
     mochila: [{ tipo: "comida", cantidad: 1 }],
   };
 
-  restAtNight(state);
+  const result = restAtNight(state);
   assert.equal(state.minutosNocturnosAcumulados, 0);
   assert.equal(state.enActividadNocturna, false);
+  // 840 min despierto menos el umbral acordado de 720 = 120 min de exceso.
+  assert.equal(result.time.hours, 10);
+  assert.equal(result.time.minutes, 0);
 });
 
 
