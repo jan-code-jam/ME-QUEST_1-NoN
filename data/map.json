@@ -427,6 +427,133 @@
     ]
   },
   {
+    "coord": "4A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La tierra rocosa, escarpada y montañosa ante ti se extiende ininterrumpidamente hacia el horizonte. Luchando contra el viento del oeste, continúas, siempre vigilante por un Troll errante o una manada vagando de lobos hambrientos.",
+    "instrucciones_originales": "Tira dos dados: si está entre 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "4B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde la cima de una colina, puedes ver por kilómetros en todas las direcciones. No detectas movimiento; solo un mirlo grande y solitario se alza sobre la tierra escarpada y azotada por el viento. El pájaro vuela en círculos por encima de ti, como si estuviera vigilando tu posición.",
+    "instrucciones_originales": "Si llamas al ave, pasa al 203; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Llamar al ave",
+        "destino": "203"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La escueta y rocosa tierra se extiende ante ti, ondulando hacia el horizonte. Desde lo alto de una colina, espías la ancha calzada que corre hacia el este y el oeste a unas pocas millas al sur de donde estás. Podrías viajar más rápido a lo largo de la carretera, tal vez incluso viajar con alguien, pero también podrías conocer a los bandidos que se aprovechan de personas como tú, un joven inexperto tan lejos de su hogar.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": 45,
+    "texto": "El camino sube y baja con la tierra accidentada, con el viento siempre silbando en tus oídos. Ante ti, la calzada corre como una cinta marrón hecha jirones. Las ruinas de una torre de vigilancia abandonada y las cúpulas funerarias de tierra de los túmulos son las únicas rupturas en el paisaje. Miras al este y al oeste, pero no ves a nadie y nada se acerca. La inmensidad de tu misión pesa sobre ti, pero su importancia aligera tus pasos y te apresuras.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el viento que emana de los túmulos, escuchas un extraño sonido, un grito inquietante. ¿Es un llamamiento o una advertencia? De repente, el sonido se apaga y quedas solo, cruzando las colinas encantadas lo más rápido que puedes. Una tumba abovedada se encuentra a unos quince metros delante de ti.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
+    "coord": "4F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Un lamento sobrenatural en el viento del oeste llega a tus erguidas orejas. La piel de gallina se levanta en tus brazos y el vello en la parte posterior de tu cuello se eriza. ¿Pero es el lamento una advertencia o una petición de ayuda? Continúas cuidadosamente, observando cualquier movimiento, buscando infructuosamente en la tierra en busca de huellas.",
+    "instrucciones_originales": "Si buscas la fuente del sonido, pasa al 121. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Buscar la fuente del sonido",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "4G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Las tumbas abandonadas que te rodean ya no parecen tan aterradoras. Tienes la necesidad de explorar uno de los túmulos más grandes —tal vez un Príncipe del Norte escondió su fortuna allí hace mucho tiempo— y divisas uno justo delante. ¡Puede que encuentres un objeto mágico que te ayude en tu viaje!",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "408"
+      }
+    ]
+  },
+  {
+    "coord": "4H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Después de cruzar otra pequeña cresta que rodea una antigua tumba, decides descansar. Justo cuando cierras los ojos y te recuestas contra los lados lisos del túmulo, una mano helada te agarra de la manga. Saltas para alcanzar tu arma, pero no hay nada a la vista.",
+    "instrucciones_originales": "Si buscas en la tumba lo que te tocó, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Buscar en la tumba",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
