@@ -60,7 +60,7 @@ export function createEncounterController({
     };
 
     panel.setCombatLog();
-    panel.setNarrative(location.nombre || "Tierras Salvajes", location.texto);
+    panel.setNarrative(location.nombre || location.coord || "Tierras Salvajes", location.texto);
     panel.clearOptions();
 
     if (Array.isArray(location.opciones) && location.opciones.length > 0) {
@@ -185,10 +185,14 @@ export function createEncounterController({
     const resultText = `🎲 ${firstDie}+${secondDie}${bonus >= 0 ? "+" : ""}${bonus} = ${result}.`;
 
     if (!range) {
-      panel.setNarrative(
-        encounter.titulo,
-        `${resultText} Ningún resultado coincide.`,
-      );
+      if (encounter.destino_si_sin_rango === "mapa") {
+        returnToMap(`${resultText} Sigues adelante.`);
+      } else {
+        panel.setNarrative(
+          encounter.titulo,
+          `${resultText} Ningún resultado coincide.`,
+        );
+      }
       return;
     }
 
