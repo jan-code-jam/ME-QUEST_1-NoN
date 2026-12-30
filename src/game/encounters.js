@@ -52,15 +52,12 @@ export function createEncounterController({
   const completedEncounters = new Set();
   const encounterTimeSteps = new Map();
   let entrySequence = 0;
-  const automaticEntriesInProgress = new Set();
 
   async function enterLocation(coord) {
     const entryId = ++entrySequence;
     renderLocation(coord);
     const location = data.mapByCoord.get(coord);
     if (!location?.evento_entrada) return;
-    if (automaticEntriesInProgress.has(entryId)) return;
-    automaticEntriesInProgress.add(entryId);
     await resolveAutomaticEntry(location, entryId);
   }
 
@@ -101,7 +98,7 @@ export function createEncounterController({
     );
     panel.setNarrative(
       location.nombre || location.coord,
-      `${location.texto}\\n\\nTirada automática al entrar: ${first.dice.join(" + ")} = ${first.total}.`,
+      `${location.texto}\n\nTirada automática al entrar: ${first.dice.join(" + ")} = ${first.total}.`,
     );
 
     if (firstRange?.destino) {
