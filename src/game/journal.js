@@ -54,5 +54,6 @@ export function renderJournal(state) {
   });
 
   container.innerHTML = html;
-  container.scrollTop = container.scrollHeight;
+  const scrollContainer = container.parentElement;
+  scrollContainer.scrollTop = scrollContainer.scrollHeight;
 }
