@@ -30,9 +30,9 @@ Los datos del juego se cargan en `preload()` y se indexan por identificador en `
   * **Penalización de tiempo:** Cualquier movimiento en dirección aleatoria **duplica** el tiempo transcurrido de esa sección.
 
 ### C. Ciclo Día / Noche y Descanso
-* **Duración del día:** **13 horas (`780 minutos`)**.
-* **Llegada de la noche y descanso:** Al superar `780` minutos y entrar en una sección tranquila (sin tirada de dados, combate ni acción):
-  * Avanza **+1 día** y el reloj se reinicia a `0` (o `minutos - 780` si hubo actividad nocturna).
+* **Umbral de actividad hasta la noche:** **12 horas desde las 08:00 (`720 minutos`)**. La noche comienza a las **20:00**.
+* **Llegada de la noche y descanso:** Al llegar a las **20:00** (720 minutos desde las 08:00), se ofrece descansar o continuar de noche:
+  * Avanza **+1 día** y el reloj pasa a las 08:00 del día siguiente (o conserva como exceso los minutos de actividad por encima de 720 si se descansó después de viajar de noche).
   * Se consume automáticamente **1 comida** de la mochila: si tiene comida, recupera `15` puntos de daño sufrido; si no tiene comida, recibe `+5` de daño sufrido.
 * **Viajar de noche (penalizaciones oficiales):**
   1. Triplica el tiempo de actividad al aire libre (excepto combates).
