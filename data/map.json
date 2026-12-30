@@ -1446,16 +1446,300 @@
     ]
   },
   {
-    "coord": "14D",
-    "nombre": "Puente de los Arcos de Piedra",
-    "tipo": "camino",
-    "tiempo": 75,
-    "tiempo_calzada": 45,
-    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino.",
+    "coord": "13C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y la tierra rocosa se extienden hasta donde alcanza la vista.",
+    "instrucciones_originales": "Sigue adelante.",
     "opciones": [
       {
-        "texto": "🎲 Tirada de Percepción (Cruzar el puente)",
-        "destino": "tirada_14D"
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "¡Estás tan cerca del río que puedes olerlo! Ruborizado por la emoción, te arrastras por el brezo y los arbustos, con cuidado de vigilar constantemente el Puente. No hay nadie a la vista.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si obtienes 8 o más, pasa al 282; de lo contrario, pasa al 246.",
+    "opciones": []
+  },
+  {
+    "coord": "13E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Una pared de setos irregulares corre al sur de la calzada, con una quebrada línea de árboles a su lado. A medida que la pared vegetal se funde con el alto seto, los brumosos y frescos bosques dan paso a los campos de la región de Los Gamos.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 399; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "399"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te detienes a orillas del Brandivino, ocultándote entre arbustos y sauces.",
+    "instrucciones_originales": "Si nadas al otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "13G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Los oscuros y brumosos bosques te calman; te duele todo el cuerpo y quieres descansar.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 128; si es de 3-5, pasa al 196; si es un 6 o 7, pasa al 399; si es de 8-12, tira dos dados y añade tu bonificación General: si es de 2-6, te has perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "13H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": 75,
+    "texto": "El poderoso y turbio río de color marrón te lleva hacia el oeste. La corriente y un sendero parecen conducir directamente a las orillas del Brandivino. No hay vados ni ferry o transbordador a la vista.",
+    "instrucciones_originales": "Si quieres cruzar nadando hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Te detienes cerca de la orilla del Brandivino, ocultándote entre los arbustos. A través de los árboles puedes ver a dos hombres de aspecto rudo parados cerca de un ferry hecho de troncos.",
+    "instrucciones_originales": "Si permaneces oculto y observas a los hombres, pasa al 167. Si cruzas el río a nado, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Observar a los hombres",
+        "destino": "167"
+      },
+      {
+        "texto": "Cruzar el río a nado",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "El río sigue su avance con ímpetu. Hacia al oeste, puedes ver el extremo sur de las colinas de Scary.",
+    "instrucciones_originales": "Si quieres explorar la zona en la que estás, pasa al 325; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la zona",
+        "destino": "325"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El Brandivino gira y se retuerce al sol como una serpiente. Observas detenidamente una pequeña isla en el centro de las amplias aguas marrones.",
+    "instrucciones_originales": "Si quieres nadar hasta el otro lado del río, pasa al 205; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Nadar hasta el otro lado",
+        "destino": "205"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": 45,
+    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246.",
+    "opciones": []
+  },
+  {
+    "coord": "14E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Sin vado ni transbordador a la vista, haces una pausa para considerar qué hacer.",
+    "instrucciones_originales": "Si decides cruzar nadando hasta el otro lado del río, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "La verde tierra es esponjosa aquí, cerca del río. Ves un arroyo que fluye desde el sur.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 214; si es 5 o 6, pasa al 370; de otro modo, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "14G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "El bosque da paso a una pequeña aldea Hobbit, Burgonuevo. Allí, un amable mediano te indica el camino hacia el ferry. Escucha tus advertencias sobre los Jinetes Negros y agrega que ya había oído tales historias antes. Cruzas por Balsadera de Gamoburgo, donde los Hobbits se ocultan detrás de puertas cerradas mientras pasas, observándote de cerca. Bordeando Cricava, cruzas la Cerca, la gran empalizada que protege Los Gamos, y que corre a lo largo de la orilla del Brandivino desde el Puente hasta la aldea de Fin de la Cerca, donde el río Tornasauce sale de la floresta y se une al río de la Comarca, a través de una de sus Puertas (las cuales, los habitantes de la zona cierran al anochecer) en dirección a Casa Brandi, donde un orgulloso Hobbit llamado “Algo ininteligible-Buck” te cuenta una larga historia de su gran herencia. La tierra se allana a medida que te acercas al río. Delante ves un transbordador de fondo plano, aparentemente desatendido.",
+    "instrucciones_originales": "Si robas el ferry, pasa al 209; si observas la situación y permaneces oculto, pasa al 183; si cruzas nadando hasta la otra orilla, pasa al 339; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Robar el ferry",
+        "destino": "209"
+      },
+      {
+        "texto": "Observar y permanecer oculto",
+        "destino": "183"
+      },
+      {
+        "texto": "Cruzar nadando",
+        "destino": "339"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "14H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 150,
+    "tiempo_calzada": null,
+    "texto": "Las marismas se extienden ante ti, albergando la vida salvaje y, si los rumores son ciertos, pozas de arenas movedizas y muchas criaturas extrañas.",
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 334; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Las colinas de Scary se postran al norte; y a unos pocos kilómetros al oeste se encuentra la pequeña ciudad de Cantera.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "15B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las fértiles y onduladas colinas parecen darte la bienvenida, pero sabes que no estás a salvo aquí — ¡nadie lo está! Vislumbras las ruinas de un castillo a solo un kilómetro de distancia.",
+    "instrucciones_originales": "Si exploras las ruinas, pasa al 160; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar las ruinas",
+        "destino": "160"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "15C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás cansado de subir y bajar las colinas, pero has elegido esta ruta como la más segura. ¿Pero realmente lo es?",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este se extiende ante ti; hacia el sureste se encuentra un pequeño camino. El Agua fluye por el norte de la calzada principal. (La corriente se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-5, pasa al 246; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "15E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Desde la cima de una colina, miras en todas las direcciones y ves un pequeño camino que se dirige hacia el noroeste y el suroeste. Solo pequeños grupos de bosques y charcas rompen el aislamiento al oeste del Brandivino.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
       }
     ]
   },
