@@ -229,10 +229,11 @@ export function startMapGame({ state, data, onMove, onInvalidMove, onReady }) {
 
         if (grid.distance(currentHex, hex) === 1) {
           const direction = getVisualDirection(currentHex, hex);
+          const fromCoordinate = coordTexto(currentHex.col, currentHex.row);
           state.col = hex.col;
           state.row = hex.row;
           await animateMarkerTo(hex);
-          await onMove(coordinate, location, direction);
+          await onMove(coordinate, location, direction, fromCoordinate);
           // 
           //state.visitados.add(hex);
           if (!state.visitados.includes(coordinate)) {
