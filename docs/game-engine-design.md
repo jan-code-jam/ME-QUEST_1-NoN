@@ -97,6 +97,24 @@ Las transiciones, estados permitidos y eventos están especificados en [Máquina
 - La XP por derrotar a un enemigo procede de `enemigos.json`. `recompensa.exp` queda para recompensas narrativas no asociadas a derrotar a ese enemigo, evitando sumar la misma recompensa dos veces.
 - Los destinos numéricos de secciones todavía no escritas producen avisos de validación; una referencia rota a una tienda, enemigo u objeto existente es un error.
 
+### Eventos automáticos y acciones voluntarias de una localización
+
+Las instrucciones impresas al final de una localización no siempre representan una elección del jugador. Hay que distinguir dos disparadores:
+
+- **Evento automático al entrar**: se ejecuta una vez cuando el jugador entra en el hexágono. Por ejemplo, en 3B el texto ordena tirar dos dados sin ofrecer una acción previa. En el modelo de datos futuro se representará mediante un campo como `al_entrar` que apunte al encuentro o evento correspondiente.
+- **Acción voluntaria**: solo se ejecuta si el jugador selecciona una opción del panel. Por ejemplo, en 1A la tirada se realiza únicamente si el jugador elige «Explorar». Estas acciones se representan en `opciones`.
+
+Una tirada puede ser automática o voluntaria; el tipo de tirada no determina el disparador. El disparador debe quedar explícito en los datos para no convertir una instrucción automática en un botón ni ejecutar una acción opcional sin consentimiento.
+
+**Reglas de ejecución pendientes de implementar:**
+
+1. Los eventos `al_entrar` se ejecutan una sola vez por entrada efectiva en la localización, no al volver a dibujar el panel ni al refrescar la interfaz.
+2. Volver a mostrar una localización no debe repetir tiradas, cobrar tiempo ni aplicar efectos ya resueltos.
+3. Las opciones voluntarias solo se ejecutan tras la selección del jugador.
+4. Mientras no exista soporte para `al_entrar`, conservar las instrucciones originales en `instrucciones_originales` y no simularlas con botones. La implementación automática queda pendiente.
+
+Ejemplos de referencia: 1A es una tirada ligada a «Explorar»; 3B es una tirada automática al entrar. En ambos casos se conserva el texto original de instrucciones para trazabilidad.
+
 ### Tipos de encuentro
 
 - `tirada`: tira 2d6, aplica la habilidad indicada y selecciona el rango que incluya el total.
