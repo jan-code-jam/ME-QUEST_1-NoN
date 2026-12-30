@@ -29,17 +29,17 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run game logic tests (TAP report)
+      - name: Run game logic tests (JUnit report)
         shell: bash
-        run: set -o pipefail && npm test -- --test-reporter=tap | tee test-results.tap
+        run: set -o pipefail && npm test -- --test-reporter=junit | tee test-results.xml
 
       - name: Publish readable test report
         if: always()
         uses: dorny/test-reporter@v2
         with:
           name: Game logic test results
-          path: test-results.tap
-          reporter: tap
+          path: test-results.xml
+          reporter: java-junit
           fail-on-error: false
 
       - name: Upload raw test report
@@ -47,6 +47,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: game-logic-test-report
-          path: test-results.tap
+          path: test-results.xml
           if-no-files-found: warn
           retention-days: 14
