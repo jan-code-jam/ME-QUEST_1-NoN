@@ -31,7 +31,7 @@ jobs:
 
       - name: Run game logic tests (JUnit report)
         shell: bash
-        run: node --test --test-reporter=junit > test-results.xml
+        run: node --test --test-reporter=junit tests/game-logic.test.js > test-results.xml
 
       - name: Publish readable test report
         if: always()
