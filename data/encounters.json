@@ -7,8 +7,8 @@
     "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas. (Tira 2d6 + bonificación General).",
     "habilidad": "General",
     "rangos": [
-      { "min": 2, "max": 99, "destino": "152" },
-      { "min": 7, "max": 12, "destino": "170" }
+      { "min": 2, "max": 6, "destino": "152" },
+      { "min": 7, "max": 99, "destino": "170" }
     ],
     "opciones": [],
     "efectos": null,
