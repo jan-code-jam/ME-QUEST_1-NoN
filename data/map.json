@@ -1199,7 +1199,16 @@
     "tiempo_calzada": null,
     "texto": "Observas detenidamente la ancha calzada al sur de tu posición, y en ella, un carro que se dirige hacia el oeste.",
     "instrucciones_originales": "Si deseas explorar este camino principal, muévete a la posición 10D pero pasa al 270; de lo contrario, sigue adelante.",
-    "opciones": []
+    "opciones": [
+      {
+        "texto": "Explorar el camino principal",
+        "destino": "270"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
   },
   {
     "coord": "10D",
