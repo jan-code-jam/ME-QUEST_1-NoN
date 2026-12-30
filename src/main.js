@@ -58,6 +58,14 @@ async function startGame() {
       onMoveTo(coordinate) {
         movePlayerTo(coordinate);
       },
+      async onRandomMove(coordinate, { from, reason }) {
+        const location = data.mapByCoord.get(coordinate);
+        movePlayerTo(coordinate);
+        const timeStep = handleTimeStep(location?.tiempo ?? 30);
+        logJournal(state, `${reason}: ${from} → ${coordinate}.`);
+        await timeStep;
+        await encounters.enterLocation(coordinate);
+      },
       async onAdvanceTime(minutes) {
         //advanceTime(state, minutes);
         await handleTimeStep(minutes);
@@ -131,7 +139,7 @@ async function startGame() {
         const terreno = location?.tipo === "camino" ? " siguiendo el camino" : "";
 
         logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
-        encounters.renderLocation(coordinate);
+        await encounters.enterLocation(coordinate);
         await timeStep;
         // Keep the HUD synchronized with the final clock value after the
         // travel step and any night/dawn decision have completed.
@@ -147,7 +155,7 @@ async function startGame() {
       onReady(coordinate, moveTo, setNightMode) {
         movePlayerTo = moveTo;
         setMapNightMode = setNightMode;
-        encounters.renderLocation(coordinate);
+        encounters.enterLocation(coordinate);
       },  
     });
   } catch (error) {
