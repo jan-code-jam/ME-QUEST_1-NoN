@@ -128,7 +128,7 @@ async function startGame() {
     startMapGame({
       state,
       data,
-      async onMove(coordinate, location, direction) {
+      async onMove(coordinate, location, direction, fromCoordinate) {
         // handleTimeStep advances the campaign clock and refreshes the HUD
         // synchronously before its first possible modal await. Start it first,
         // then update the journal and location immediately instead of waiting
@@ -137,10 +137,11 @@ async function startGame() {
         const timeStep = handleTimeStep(location?.tiempo ?? 30);
 
         const rumbo = direction ? ` hacia el ${direction}` : "";
-        const lugar = location?.nombre ? ` (${location.nombre} - ${coordinate})` : ` (${coordinate})`;
+        const tramo = fromCoordinate ? ` (${fromCoordinate} -> ${coordinate})` : ` (${coordinate})`;
+        const lugar = location?.nombre ? ` · ${location.nombre}` : "";
         const terreno = location?.tipo === "camino" ? " siguiendo el camino" : "";
 
-        logJournal(state, `Viajas${rumbo}${lugar}${terreno}.`);
+        logJournal(state, `Viajas${rumbo}${tramo}${lugar}${terreno}.`);
         await encounters.enterLocation(coordinate);
         await timeStep;
         // Keep the HUD synchronized with the final clock value after the
