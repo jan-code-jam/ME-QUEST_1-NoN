@@ -828,6 +828,234 @@
     ]
   },
   {
+    "coord": "7A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "A través de los árboles, se vislumbra la vista más aterradora de las colinas de la región de Bree: una profunda cueva, sombría y habitada, ideal para los Orcos. Te acercas con cautela, aunque sabes por las horripilantes historias infantiles que los Orcos rara vez aparecen a la luz del día.",
+    "instrucciones_originales": "Pasa al 100.",
+    "opciones": []
+  },
+  {
+    "coord": "7B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Vislumbras las ruinas de una antigua casa señorial a través de los árboles. El techo se ha derrumbado, pero los muros de piedra siguen en pie. El viento que sopla a través de las grietas levanta un lastimero y tétrico sonido. De repente escuchas ruidos de movimiento dentro de las ruinas.",
+    "instrucciones_originales": "Si exploras más la desvencijada casa, pasa al 248; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la casa",
+        "destino": "248"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "7C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Llegas a una elevación y miras hacia el sur, en dirección a la calzada, que se encuentra tranquila y todavía a unos pocos kilómetros de distancia. El recuerdo de los antiguos cuentos de tu infancia sobre orcos, trolls y bandidos errantes te lleva a toda prisa a lo largo de las ondulantes colinas rocosas.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 327; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "7D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Tu agotador viaje continúa. De repente, ves a un hombre alto y de cabello oscuro emerger a caballo de un grupo de árboles a lo largo de la calzada.",
+    "instrucciones_originales": "Pasa al 441.",
+    "opciones": []
+  },
+  {
+    "coord": "7E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos se levantan a tu alrededor como espeluznantes pasteles de barro de la escabrosa y escueta tierra. Sientes la necesidad de apurarte, no piensas en tu cansado y dolorido cuerpo.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": []
+  },
+  {
+    "coord": "7F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "¿Por delante de cuántos túmulos más debo pasar?, te preguntas, ansioso por dejar atrás las escarpadas y azotadas por el viento tierras de la Quebrada. Miras a tu alrededor; la aterradora sensación de ser observado envía una oleada de miedo a través de tu cuerpo. Sin embargo, no ves nada más que túmulos funerarios, hierba y el cielo despejado.",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": []
+  },
+  {
+    "coord": "7G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Pasas junto otro antiguo túmulo funerario, ansioso por proseguir con tu misión. Caminar a favor del vigoroso viento te juega malas pasadas en tu cabeza; a veces juras que escuchas a un amigo que te grita para avisarte de que tengas cuidado, pero no hay nadie aquí.",
+    "instrucciones_originales": "Si exploras el montículo, pasa al 121; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar el montículo",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "7H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Parece que has estado deambulando por la Quebrada de los Túmulos durante días, y todavía más montículos antiguos se ciernen ante ti. El impulso de explorar uno se ve superado por la urgencia de tu misión, y sigues caminando penosamente hacia el oeste, hacia el río aún fuera de tu visión, el río al que debes llegar pronto si quieres alertar a la Comarca.",
+    "instrucciones_originales": "Si exploras un túmulo, pasa al 121; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar un túmulo",
+        "destino": "121"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Una extensión de bosque se encuentra ante ti. Escuchas un bramido diferente al de cualquier hombre.",
+    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-7, pasa al 180; si es de 8-12, puedes pasar al 403 o seguir adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "8B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Dejas atrás las colinas cubiertas de hierba por un grupo de altos árboles. Un bramido bestial te congela de miedo.",
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-5, pasa al 180; si obtienes de 6-12, puedes pasar al 403 o seguir adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "8C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Desde lo alto de una colina, observas la Gran Calzada del Este, a pocas millas al sur. Ahora tú decides si confiar tu destino en el camino o seguir adelante a través de la salvaje tierra más al norte de este.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Una desvencijada y abandonada posada se levanta junto a la calzada, el viento silba una misteriosa melodía a través de ella. Desde el exterior, el antiguo edificio de dos pisos parece seguro y firme.",
+    "instrucciones_originales": "Si exploras la posada, pasa al 169; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la posada",
+        "destino": "169"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos se extienden ante ti como feos nudillos de tierra. El viento te golpea en la cara cuando te acercas a un esférico túmulo, su pesada puerta de roble está cerrada y atrancada.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Ante ti, se levanta un antiguo túmulo de cúpula redonda, con la puerta cerrada. ¿Qué oro y armas podrían estar esparcidos dentro?",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "8G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Vislumbras el Bosque Viejo a unas pocas millas al oeste; el fresco y antiguo bosque parece como si te llamara. Caminar a través de los encantados túmulos de la Quebrada ya no te asusta.",
+    "instrucciones_originales": "Pasa al 408.",
+    "opciones": []
+  },
+  {
+    "coord": "8H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Solo un tramo de bajadas se interpone entre tú y la entrada al antiguo bosque llamado Bosque Viejo. Te apresuras por los ondulados montículos, azotados por el viento, ansioso por llegar al río. Sobre una de las cuestas, tropiezas con un gran túmulo.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 103; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "103"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
