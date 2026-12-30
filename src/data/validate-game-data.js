@@ -82,6 +82,38 @@ export function validateGameData(data) {
       assertFinite(location.tiempo_calzada, `map[${location.coord}].tiempo_calzada`);
     }
     validateOptions(location.opciones, `map[${location.coord}].opciones`);
+    if (location.evento_entrada !== undefined) {
+      const event = location.evento_entrada;
+      assert(event.tipo === "tirada_encadenada",
+        `El evento de entrada de ${location.coord} tiene un tipo desconocido.`);
+      assert(event.tirada_inicial?.dados === 2,
+        `La primera tirada automática de ${location.coord} debe usar dos dados.`);
+      assert(Array.isArray(event.tirada_inicial.rangos) && event.tirada_inicial.rangos.length > 0,
+        `La primera tirada automática de ${location.coord} necesita rangos.`);
+      for (const range of event.tirada_inicial.rangos) {
+        assertFinite(range.min, `map[${location.coord}].evento_entrada.tirada_inicial.min`);
+        assertFinite(range.max, `map[${location.coord}].evento_entrada.tirada_inicial.max`);
+        assert(range.max >= range.min, `Rango no válido en el evento de entrada de ${location.coord}.`);
+        if (range.destino) validateDestination(range.destino, `map[${location.coord}].evento_entrada.destino`);
+        else assert(range.siguiente === "segunda_tirada",
+          `El rango de entrada de ${location.coord} necesita destino o segunda tirada.`);
+      }
+      if (event.segunda_tirada) {
+        assert(event.segunda_tirada.dados === 2,
+          `La segunda tirada automática de ${location.coord} debe usar dos dados.`);
+        assert(ENCOUNTER_SKILLS.has(event.segunda_tirada.habilidad),
+          `La segunda tirada automática de ${location.coord} usa una habilidad desconocida.`);
+        assert(Array.isArray(event.segunda_tirada.rangos) && event.segunda_tirada.rangos.length > 0,
+          `La segunda tirada automática de ${location.coord} necesita rangos.`);
+        for (const range of event.segunda_tirada.rangos) {
+          assertFinite(range.min, `map[${location.coord}].evento_entrada.segunda_tirada.min`);
+          assertFinite(range.max, `map[${location.coord}].evento_entrada.segunda_tirada.max`);
+          assert(range.max >= range.min, `Rango no válido en la segunda tirada de ${location.coord}.`);
+          assert(["movimiento_aleatorio", "continuar"].includes(range.efecto),
+            `Efecto desconocido en la segunda tirada de ${location.coord}.`);
+        }
+      }
+    }
   }
 
   for (const item of data.items) {

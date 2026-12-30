@@ -29,9 +29,16 @@ jobs:
         with:
           node-version: 20
 
+      # Keep the test file explicit so the JUnit reporter always receives its test cases.
       - name: Run game logic tests (JUnit report)
         shell: bash
-        run: node --test --test-reporter=junit > test-results.xml
+        run: |
+          set +e
+          node --test --test-reporter=junit tests/game-logic.test.js > raw-test-results.xml
+          test_status=$?
+          set -e
+          node --input-type=module -e 'import { readFileSync, writeFileSync } from "node:fs"; const xml = readFileSync("raw-test-results.xml", "utf8"); const wrapped = xml.replace("<testsuites>", "<testsuites>\\n  <testsuite name=\"Game logic tests\">").replace("</testsuites>", "  </testsuite>\\n</testsuites>"); writeFileSync("test-results.xml", wrapped);'
+          exit "$test_status"
 
       - name: Publish readable test report
         if: always()

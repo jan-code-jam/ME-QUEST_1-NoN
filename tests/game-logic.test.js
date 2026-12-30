@@ -8,6 +8,7 @@ import { eatRation, useHealingHerb } from "../src/game/inventory.js";
 import { createGameState } from "../src/game/state.js";
 import { advanceTime, getCampaignTime } from "../src/game/time.js";
 import { coordTexto } from "../src/map/coordinates.js";
+import { logJournal } from "../src/game/journal.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
 import { getDialogueUrl } from "../src/game/encounters.js";
 
@@ -354,4 +355,91 @@ test("data validation rejects unknown skill IDs and incomplete skill-check range
     assert.throws(() => validateGameData(data), /sin huecos ni solapamientos/);
     check.rangos[1].min = originalMin;
   }
+});
+
+
+test("random travel directions include only adjacent hexes inside map boundaries", async () => {
+  const { getAdjacentCoordinates, chooseRandomAdjacentCoordinate } = await import("../src/map/coordinates.js");
+
+  const fromCenter = getAdjacentCoordinates("14D");
+  assert.equal(fromCenter.length, 6);
+  assert.equal(new Set(fromCenter).size, 6);
+
+  const topLeft = getAdjacentCoordinates("27A");
+  assert(topLeft.length < 6);
+  assert(topLeft.every((coordinate) => !/^0/.test(coordinate)));
+  assert.throws(() => chooseRandomAdjacentCoordinate("27A", () => 1), /entre 0/);
+  assert.throws(() => chooseRandomAdjacentCoordinate("27A", () => -0.1), /entre 0/);
+
+  const selected = chooseRandomAdjacentCoordinate("14D", () => 0);
+  assert(fromCenter.includes(selected));
+});
+
+test("5H defines its chained automatic entry roll in map data", async () => {
+  const data = await loadRepositoryGameData();
+  const location = data.map.find((entry) => entry.coord === "5H");
+  assert.equal(location.evento_entrada.tipo, "tirada_encadenada");
+  assert.deepEqual(location.evento_entrada.tirada_inicial.rangos, [
+    { min: 2, max: 4, destino: "304" },
+    { min: 5, max: 12, siguiente: "segunda_tirada" },
+  ]);
+  assert.equal(location.evento_entrada.segunda_tirada.habilidad, "General");
+  assert.deepEqual(location.evento_entrada.segunda_tirada.rangos, [
+    { min: 2, max: 7, efecto: "movimiento_aleatorio" },
+    { min: 8, max: 99, efecto: "continuar" },
+  ]);
+});
+
+
+test("5H resolves chained automatic rolls and random movement only on entry", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const randomValues = [0.5, 0.5, 0, 0, 0];
+  const random = () => randomValues.shift() ?? 0;
+  const randomMoves = [];
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random,
+    onRandomMove: async (destination, details) => {
+      const target = indexes.mapByCoord.get(destination);
+      advanceTime(state, target.tiempo);
+      logJournal(state, `${details.reason}: ${details.from} → ${destination}.`);
+      randomMoves.push({ destination, details, minutes: target.tiempo });
+    },
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(randomMoves.length, 1);
+  assert.equal(randomMoves[0].details.from, "5H");
+  assert.equal(randomMoves[0].details.reason, "Te pierdes y avanzas en una dirección aleatoria");
+  assert(indexes.mapByCoord.has(randomMoves[0].destination));
+  assert.equal(panel.title, "5H");
+  assert.equal(state.minutosTotales, 480 + randomMoves[0].minutes);
+  assert.equal(state.diario.at(-1).text, `Te pierdes y avanzas en una dirección aleatoria: 5H → ${randomMoves[0].destination}.`);
+
+  // Re-rendering the same location must not execute the entry event again.
+  controller.renderLocation("5H");
+  assert.equal(randomMoves.length, 1);
+});
+
+test("automatic entry roll can route directly to its numbered section", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random: () => 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(panel.title, "Sección 304 no disponible");
 });
