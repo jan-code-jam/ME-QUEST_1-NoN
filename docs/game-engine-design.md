@@ -139,6 +139,15 @@ El código heredado usaba `1d100 + PA - PD`; las propuestas de diseño mencionan
 
 La resolución debe ser una función pura de reglas, por ejemplo: estado + combate + acción + fuente de azar -> nuevo estado + resultado. La arena solo presenta ese resultado.
 
+### Ciclo día/noche y descanso
+
+- El reloj visible parte de las 08:00.
+- **La noche comienza a las 20:00** (12 horas / 720 minutos desde las 08:00).
+- Al cruzar las 20:00 se solicita al jugador decidir entre descansar o continuar viajando de noche.
+- Si continúa, se aplican las reglas nocturnas documentadas: tiempo al aire libre ×3, movimiento aleatorio, bonificadores a la mitad y 1 punto de daño por hora de actividad nocturna.
+- Si descansa después de trasnochar, el exceso de actividad sobre los 720 minutos se arrastra al día siguiente. No debe usarse el antiguo umbral de 780 minutos / 21:00.
+- El umbral de amanecer del reloj sigue siendo las 06:00.
+
 ### Viaje, comida y carga
 
 Antes de activar estas reglas, acordar:
