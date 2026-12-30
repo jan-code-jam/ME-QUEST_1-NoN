@@ -388,3 +388,52 @@ test("5H defines its chained automatic entry roll in map data", async () => {
     { min: 8, max: 99, efecto: "continuar" },
   ]);
 });
+
+
+test("5H resolves chained automatic rolls and random movement only on entry", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const randomValues = [0.5, 0.5, 0, 0, 0];
+  const random = () => randomValues.shift() ?? 0;
+  const randomMoves = [];
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random,
+    onRandomMove: async (destination, details) => {
+      randomMoves.push({ destination, details });
+    },
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(randomMoves.length, 1);
+  assert.equal(randomMoves[0].details.from, "5H");
+  assert.equal(randomMoves[0].details.reason, "Te pierdes y avanzas en una dirección aleatoria");
+  assert(indexes.mapByCoord.has(randomMoves[0].destination));
+  assert.equal(panel.title, "5H");
+
+  // Re-rendering the same location must not execute the entry event again.
+  controller.renderLocation("5H");
+  assert.equal(randomMoves.length, 1);
+});
+
+test("automatic entry roll can route directly to its numbered section", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random: () => 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(panel.title, "Sección 304 no disponible");
+});
