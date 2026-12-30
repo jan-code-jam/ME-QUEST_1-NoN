@@ -7,13 +7,22 @@
     "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas. (Tira 2d6 + bonificación General).",
     "habilidad": "General",
     "rangos": [
-      { "min": 2, "max": 6, "destino": "152" },
-      { "min": 7, "max": 12, "destino": "170" }
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "152"
+      },
+      {
+        "min": 7,
+        "max": 12,
+        "destino": "170"
+      }
     ],
     "opciones": [],
     "efectos": null,
     "combate": null,
-    "tienda": null
+    "tienda": null,
+    "destino_si_sin_rango": "mapa"
   },
   {
     "id": "tirada_14D",
@@ -23,9 +32,21 @@
     "texto": "Observas el puente y las aguas marrones del Brandivino antes de acercarte. (Tira 2d6 + bonificación Percepción).",
     "habilidad": "Percepción",
     "rangos": [
-      { "min": 2, "max": 9, "destino": "246" },
-      { "min": 10, "max": 11, "destino": "289" },
-      { "min": 12, "max": 12, "destino": "mapa" }
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "246"
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "destino": "289"
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "destino": "mapa"
+      }
     ],
     "opciones": [],
     "efectos": null,
@@ -40,9 +61,18 @@
     "texto": "Compruebas cuánto tiempo ha transcurrido desde que saliste de Bree...",
     "habilidad": null,
     "rangos": [
-      { "max_minutos_desde_inicio": 3340, "destino": "233" },
-      { "max_minutos_desde_inicio": 4600, "destino": "175" },
-      { "max_minutos_desde_inicio": 999999, "destino": "299" }
+      {
+        "max_minutos_desde_inicio": 3340,
+        "destino": "233"
+      },
+      {
+        "max_minutos_desde_inicio": 4600,
+        "destino": "175"
+      },
+      {
+        "max_minutos_desde_inicio": 999999,
+        "destino": "299"
+      }
     ],
     "opciones": [],
     "efectos": null,
@@ -73,16 +103,24 @@
     "tipo": "decision",
     "titulo": "134 — El contacto en Archet",
     "tiempo": 10,
-    "recompensa": { "exp": 2 },
+    "recompensa": {
+      "exp": 2
+    },
     "texto": "Muestras tu daga a un Hobbit bien vestido con peludos pies bien cepillados y le cuentas lo de Trancos y la llegada de los Jinetes Negros. «Estás en grave peligro», dice. «Advertiré a toda la gente buena en el área. Aquí, sólo puedo ofrecerte esto. ¡Ahora vete!».",
     "habilidad": null,
     "rangos": [],
     "opciones": [
-      { "texto": "🧭 Seguir adelante", "destino": "mapa" }
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
     ],
     "efectos": {
       "ganar_items": [
-        { "id": "pipa", "cantidad": 1 }
+        {
+          "id": "pipa",
+          "cantidad": 1
+        }
       ],
       "curar_dano": 0,
       "mover_a": null
@@ -99,10 +137,15 @@
     "habilidad": null,
     "rangos": [],
     "opciones": [
-      { "texto": "🧭 Salir de la tienda y seguir adelante", "destino": "mapa" }
+      {
+        "texto": "🧭 Salir de la tienda y seguir adelante",
+        "destino": "mapa"
+      }
     ],
     "efectos": null,
     "combate": null,
-    "tienda": { "tienda_id": "tienda_446" }
+    "tienda": {
+      "tienda_id": "tienda_446"
+    }
   }
 ]
