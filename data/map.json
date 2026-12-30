@@ -693,6 +693,141 @@
     ]
   },
   {
+    "coord": "6A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Un pequeño grupo de bosques se cierne ante ti. Te apresuras y encuentras un pequeño estanque con agua clara. Te inclinas para tomar un sorbo del agua, que es refrescante y reanudas tu caminata.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Las colinas ininterrumpidas dan paso a un grupo de álamos y un estanque natural. Te detienes para saciar tu sed, observando la entrada de una gran cueva escondida detrás de árboles y arbustos.",
+    "instrucciones_originales": "Si quieres explorar, pasa al 225. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar",
+        "destino": "225"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Los túmulos del norte se terminan aquí, dando un aspecto menos siniestro a los túmulos funerarios terrestres abovedados. Justo delante de ti, hay un pequeño túmulo. ¿Podría alguien — o algo — estar dentro?",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Oyes caballos galopando hacia ti, con sus cascos golpeando como martillos el camino.",
+    "instrucciones_originales": "Tira dos dados y suma tu bonificación de Pericia: si es 8 o más, pasa al 363; de lo contrario, pasa al 373.",
+    "opciones": []
+  },
+  {
+    "coord": "6E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Nunca soñaste que hubieran vivido tantos príncipes y que sus huesos reales pudieran ocupar tantas tumbas. Sólo el viento constante y un grito aterrador del este rompen el siniestro silencio de la Quebrada. Ante ti, un túmulo se levanta en una cuesta ascendente.",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190. De lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "La naturaleza ascendente y descendente de la Quebrada te cansa. Te detienes para descansar en la cumbre erosionada de un túmulo, su redondeada cúpula es lisa y está al descubierto.",
+    "instrucciones_originales": "Si investigas la tumba, pasa al 190; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Investigar la tumba",
+        "destino": "190"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En lo alto de la cresta que rodea una antigua tumba real, haces una pausa para inspeccionar el paisaje. No ves nada más que un par de pájaros dando vueltas en lo alto. Un túmulo, antaño majestuoso, se encuentra a solo seis metros. ¿Quién sabe qué botín podrías encontrar? Pero tu misión te apremia con toda la urgencia que puedas reunir.",
+    "instrucciones_originales": "Si exploras la tumba, pasa al 107; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Explorar la tumba",
+        "destino": "107"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "6H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "Más túmulos abovedados se elevan ante ti, como toscos atolones en un mar de tierra. Te das cuenta con un sobresalto de que la pesada puerta de roble hacia una tumba, a solo quince metros de distancia, parece estar entornada. ¡Quizás puedas meterte y apoderarte de un tesoro de la Primera Edad o de un objeto mágico para ayudarte! ¿Pero tal tesoro permanecerá sin vigilancia?",
+    "instrucciones_originales": "Pasa al 421.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "421"
+      }
+    ]
+  },
+  {
     "coord": "14D",
     "nombre": "Puente de los Arcos de Piedra",
     "tipo": "camino",
