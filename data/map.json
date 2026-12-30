@@ -2284,6 +2284,280 @@
     "opciones": []
   },
   {
+    "coord": "20G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Un camino que conduce al noreste y al oeste atraviesa el corazón del bosque.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 370; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "20H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "El bosque se extiende sobre ti; rodeas los rodales y zonas más espesas de matorral.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si es 4 o 5, pasa al 382; si es de 6-12, tira dos dados y agrega tu bonificación General: si es de 2-8, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "21A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te apresuras a pasar por estas colinas y campos abandonados, ansioso por contarles a los Hobbits tu vital información.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Los campos y las colinas obstaculizan tu visión y te debilitan.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Vigilas atentamente la Gran Calzada del Este desde una colina. Unirse a este camino principal podría acelerar tu misión, pero ¿vale la pena el riesgo?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Al oeste de la población de Los Ranales, la carretera está sorprendentemente libre de tránsito. El Agua fluye al norte del camino. La placentera corriente se puede cruzar fácilmente por numerosas pasarelas y vados. De repente divisas un carro.",
+    "instrucciones_originales": "Si te acercas al carro, pasa al 215; de lo contrario, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Acercarse al carro",
+        "destino": "215"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al norte de El País de las Colinas Verdes, te mantienes alerta en busca de señales de posibles bandidos.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "21F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": null,
+    "texto": "En el extremo norte del País de las Colinas Verdes, buscas la ruta más rápida a tu destino.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, de nuevo tira dos dados y agrega tu bonificación General: si es de 2-5, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "21G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El bosque es profundo y oscuro. Puedes ver un camino que corre de este a oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 370; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "21H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "En el borde del bosque cerca de la Cuaderna del Sur, ves a los granjeros Hobbit descansando a la sombra y saludándote con la mano.",
+    "instrucciones_originales": "Tira dos dados: si es 2 o 3, pasa al 304; si obtienes de 4-12, de nuevo tira dos dados y añade tu bonificación General: si es de 2-6, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La ruta del norte te cansa en exceso: demasiadas colinas y tan poco que ver.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las colinas y los bosques ponen a prueba tu fuerza de voluntad; te apresuras hacia Hobbiton para completar tu misión.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "La calzada se extiende al este y al oeste solo a unos cinco kilómetros al sur ante ti. ¿Pero merece la pena arriesgarse a tomar ese camino principal?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este y El Agua, una hermosa corriente azul, atraviesan la Comarca como una cinta. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados). ¡Qué hermosa región de la Tierra Media para descansar! ¡Qué pena que no tengas tiempo!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "22E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Justo al norte de El País de las Colinas Verdes, haces una pausa para descansar. La Comarca aquí parece ser un lugar muy sereno, todo es campos y caminos y puertas redondas de smials — las casas subterráneas de los Hobbits.",
+    "instrucciones_originales": "Pasa al 214.",
+    "opciones": []
+  },
+  {
+    "coord": "22F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "En los densos bosques, haces una pausa para descansar.",
+    "instrucciones_originales": "Tira dos dados: si sacas un 2 o un 3, pasa al 304; si es 4 o 5, pasa al 370; si es un 6, pasa al 104; si obtienes de 7-12, nuevamente tira dos dados y añade tu bonificación General: si es de 2-5, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "22G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "El bosque es profundo y sombrío aquí. Después de cruzar un pequeño riachuelo, haces una pausa para recuperar el aliento cerca de un camino que conduce hacia el este y el oeste.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si es un 5, pasa al 382; si es de 6-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "22H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Has llegado al extremo sur del País de las Colinas Verdes.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-4, pasa al 304; si obtienes de 5-12, vuelve a tirar dos dados y agrega tu bonificación General: si es 2-7, estás perdido; avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Para tratarse de la apacible Comarca, las colinas y los campos aquí son salvajes; haces una pausa para descansar a la sombra de un roble.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 382; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "23B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Las rocosas colinas y los campos cultivados se extienden ante ti, desafiando tu resistencia.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "23C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "El camino se extiende al este y al oeste en la distancia. Se encuentra a pocos kilómetros al sur de tu posición y unirte a él podría acelerar tu misión, pero... ¿merece la pena correr ese riesgo?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "23D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 40,
+    "tiempo_calzada": 45,
+    "texto": "La Gran Calzada del Este está libre de viajeros, ¿será demasiado tarde para advertir a Hobbiton? El Agua fluye al norte del camino; su apacible corriente de aguas claras se puede cruzar fácilmente por numerosas pasarelas y vados.",
+    "instrucciones_originales": "Tira dos dados: si es de 2-5, pasa al 214; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
     "coord": "27D",
     "nombre": "Hobbiton",
     "tipo": "pueblo",
