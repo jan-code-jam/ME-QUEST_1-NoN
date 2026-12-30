@@ -355,3 +355,36 @@ test("data validation rejects unknown skill IDs and incomplete skill-check range
     check.rangos[1].min = originalMin;
   }
 });
+
+
+test("random travel directions include only adjacent hexes inside map boundaries", async () => {
+  const { getAdjacentCoordinates, chooseRandomAdjacentCoordinate } = await import("../src/map/coordinates.js");
+
+  const fromCenter = getAdjacentCoordinates("14D");
+  assert.equal(fromCenter.length, 6);
+  assert.equal(new Set(fromCenter).size, 6);
+
+  const topLeft = getAdjacentCoordinates("27A");
+  assert(topLeft.length < 6);
+  assert(topLeft.every((coordinate) => !/^0/.test(coordinate)));
+  assert.throws(() => chooseRandomAdjacentCoordinate("27A", () => 1), /entre 0/);
+  assert.throws(() => chooseRandomAdjacentCoordinate("27A", () => -0.1), /entre 0/);
+
+  const selected = chooseRandomAdjacentCoordinate("14D", () => 0);
+  assert(fromCenter.includes(selected));
+});
+
+test("5H defines its chained automatic entry roll in map data", async () => {
+  const data = await loadRepositoryGameData();
+  const location = data.map.find((entry) => entry.coord === "5H");
+  assert.equal(location.evento_entrada.tipo, "tirada_encadenada");
+  assert.deepEqual(location.evento_entrada.tirada_inicial.rangos, [
+    { min: 2, max: 4, destino: "304" },
+    { min: 5, max: 12, siguiente: "segunda_tirada" },
+  ]);
+  assert.equal(location.evento_entrada.segunda_tirada.habilidad, "General");
+  assert.deepEqual(location.evento_entrada.segunda_tirada.rangos, [
+    { min: 2, max: 7, efecto: "movimiento_aleatorio" },
+    { min: 8, max: 99, efecto: "continuar" },
+  ]);
+});
