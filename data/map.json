@@ -2803,6 +2803,151 @@
     "opciones": []
   },
   {
+    "coord": "26A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Al norte de la Gran Calzada del Este y en la Cuaderna del Oeste, haces una pausa para mirar tu mapa y decidir cuál puede ser la mejor ruta hasta Hobbiton.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras tan solo a unos cinco kilómetros de Hobbiton, estás muy agotado pero te niegas a descansar. ¡Debes advertir a los Hobbits a tiempo!",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás tan cerca de Hobbiton y Delagua que casi puedes oler el humo de los fumadores de pipa de la aldea, esperas llegar a tiempo para advertir a los Hobbits.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26D",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "Estás cerca de Hobbiton, donde un arroyo desemboca en la corriente de El Agua y la Gran Calzada del Este se divide. (La tranquila corriente de color azul se puede cruzar por numerosas pasarelas y vados).",
+    "instrucciones_originales": "Si ingresaste a este espacio desde el este, el noreste o el sureste, pasa al 162; de lo contrario, pasa al 151.",
+    "opciones": []
+  },
+  {
+    "coord": "26E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Estás en la Cuaderna del Oeste, a no más de una legua de Hobbiton, el clímax de tu misión. La Gran Calzada del Este y las aldeas Hobbit de Delagua y Hobbiton se encuentran al norte, al noreste se puede divisar la Piedra de las Tres Cuadernas.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "26F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 105,
+    "tiempo_calzada": null,
+    "texto": "Cerca de la esquina noreste del boscoso País de las Colinas Verdes haces una pausa para descansar. El tosco camino desde el norte de Alforzada hacia Hobbiton se encuentra justo al oeste.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, tira dos dados de nuevo y añade tu bonificación General: si es de 2-5, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "26G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 50,
+    "texto": "Te encuentras al noreste de Alforzada, y te apresuras por los profundos bosques del País de las Colinas Verdes, apremiado por la importancia de tu misión. Un angosto camino que conduce al suroeste corta entre los árboles.",
+    "instrucciones_originales": "Tira dos dados: si es un 2 o un 3, pasa al 304; si es de 4-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "26H",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 120,
+    "tiempo_calzada": null,
+    "texto": "Estás justamente al este de Alforzada, los altos árboles del País de las Colinas Verdes se alzan como una pared, evitando tus intentos de apresurarte hacia Hobbiton.",
+    "instrucciones_originales": "Tira dos dados: si es 2-4, pasa al 304; si es un 5, pasa al 382; si es de 6-12, tira dos dados y agrega tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante.",
+    "opciones": []
+  },
+  {
+    "coord": "27A",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Tan lejos, muy al norte de Hobbiton, no esperas encontrar ningún problema. Los tranquilos campos y prados calman tus nervios, aunque los Hobbits de la región parecen desaparecer al acercarte.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27B",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "Te encuentras al noroeste de Hobbiton, te das prisa para advertir a la aldea Hobbit a tiempo. Aquí, la corriente de El Agua atraviesa los campos y es bastante estrecha, lo que permite cruzarla fácilmente gracias a numerosas pasarelas y vados.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27C",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 75,
+    "tiempo_calzada": null,
+    "texto": "A solo una legua de Hobbiton, arrojas toda precaución al viento y corres hacia la aldea, llamando a voces cada granjero Hobbit que ves en busca de ayuda y de un caballo. Los Hobbits que encuentras parecen pensar que estás loco y cierran sus puertas al pasar ante ellos. La corriente poco profunda que fluye suavemente llamada El Agua conduce al sureste. Numerosas pasarelas y vados lo convierten en un obstáculo bastante moderado.",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
     "coord": "27D",
     "nombre": "Hobbiton",
     "tipo": "pueblo",
@@ -2817,17 +2962,48 @@
     ]
   },
   {
+    "coord": "27E",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": 45,
+    "texto": "El camino se curva hacia Cavada Grande, hacia el oeste, la otra bifurcación conecta Alforzada con Hobbiton. Varios granjeros Hobbit te echan de sus tierras. ¿Qué ha sucedido? ¿Acaso te consideran un enemigo aquí?",
+    "instrucciones_originales": "Sigue adelante.",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ]
+  },
+  {
+    "coord": "27F",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 90,
+    "tiempo_calzada": 45,
+    "texto": "Caminas por los profundos bosques del País de las Colinas Verdes a toda prisa. Al este, un camino atraviesa el bosque hacia el noreste y hacia el sureste.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, pasa al 447.",
+    "opciones": []
+  },
+  {
+    "coord": "27G",
+    "nombre": null,
+    "tipo": null,
+    "tiempo": 60,
+    "tiempo_calzada": null,
+    "texto": "Justo al norte de Alforzada, el bosque se alza alto y premonitorio. Un camino conduce al noroeste hacia Hobbiton y al suroeste hacia Alforzada.",
+    "instrucciones_originales": "Tira dos dados: si es un 2, pasa al 304; si obtienes de 3-12, pasa al 447.",
+    "opciones": []
+  },
+  {
     "coord": "27H",
-    "nombre": "Alforzaburgo (Tuckborough)",
-    "tipo": "pueblo",
+    "nombre": null,
+    "tipo": null,
     "tiempo": 90,
     "tiempo_calzada": 45,
     "texto": "Al doblar un tranquilo recodo en el bosque, ves el pueblo de Alforzada.",
-    "opciones": [
-      {
-        "texto": "🏘️ Entrar en Alforzada (Comprobar tiempo)",
-        "destino": "tiempo_27H"
-      }
-    ]
+    "instrucciones_originales": "Si tu tiempo de viaje registrado no ha durado más de 2 días y 460 minutos, pasa al 233. (Elige esta opción si juegas con las reglas del Sistema Básico). Si tu viaje no ha durado más de 3 días y 280 minutos, pasa al 175. Si tu viaje te ha tomado más de 3 días y 280 minutos, pasa al 299.",
+    "opciones": []
   }
 ]
