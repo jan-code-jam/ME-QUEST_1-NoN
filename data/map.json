@@ -8,11 +8,11 @@
     "texto": "Altos robles y olmos se extienden ininterrumpidamente ante ti. Los gritos inquietantes de extraños pájaros hacen eco en lo alto, por encima de tu cabeza. Bajo tus pies, vides oscuras y retorcidas parecen agarrarte de los tobillos.",
     "opciones": [
       {
-        "texto": "Si exploras",
+        "texto": "Explorar",
         "destino": "tirada_1A"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -31,7 +31,7 @@
         "destino": "235"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -54,7 +54,7 @@
         "destino": "446"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -73,7 +73,7 @@
         "destino": "446"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -92,7 +92,7 @@
         "destino": "160"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -111,7 +111,7 @@
         "destino": "215"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -130,7 +130,7 @@
         "destino": "244"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -149,7 +149,7 @@
         "destino": "155"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -165,7 +165,7 @@
     "instrucciones_originales": "Sigue adelante.",
     "opciones": [
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
@@ -180,7 +180,7 @@
     "instrucciones_originales": "Sigue adelante.",
     "opciones": [
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
@@ -195,7 +195,7 @@
     "instrucciones_originales": "Sigue adelante.",
     "opciones": [
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
@@ -209,7 +209,7 @@
     "texto": "La gran Calzada del Este parece menos transitada de lo que pensabas; tal vez todas esas historias que escuchaste de niño sobre bandidos y magos errantes y mercaderes a lo largo de la ruta eran solo cuentos. Con tu pueblo natal de Bree a unos pocos kilómetros de distancia, comienzas a sentir nostalgia y una sensación de impotencia. ¡Te han pedido que hagas demasiado! Luego, tu mano agarra la daga plateada de tu cinturón y nuevamente te sientes valiente y capaz.",
     "opciones": [
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ],
@@ -229,7 +229,7 @@
         "destino": "107"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
@@ -263,7 +263,7 @@
         "destino": "103"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
@@ -282,7 +282,7 @@
         "destino": "190"
       },
       {
-        "texto": "Sigue adelante",
+        "texto": "Continuar",
         "destino": "mapa"
       }
     ]
