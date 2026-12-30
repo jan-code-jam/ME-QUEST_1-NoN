@@ -4,23 +4,48 @@ on:
   push:
     branches:
       - main
+      - develop
       - fixes
   pull_request:
     branches:
       - main
+      - develop
 
 permissions:
   contents: read
+  checks: write
+  pull-requests: write
 
 jobs:
   test:
+    name: Automated game tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run game logic tests
-        run: npm test
+
+      - name: Run game logic tests (TAP report)
+        run: npm test -- --test-reporter=tap | tee test-results.tap
+
+      - name: Publish readable test report
+        if: always()
+        uses: dorny/test-reporter@v2
+        with:
+          name: Game logic test results
+          path: test-results.tap
+          reporter: tap
+          fail-on-error: false
+
+      - name: Upload raw test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-logic-test-report
+          path: test-results.tap
+          if-no-files-found: warn
+          retention-days: 14
