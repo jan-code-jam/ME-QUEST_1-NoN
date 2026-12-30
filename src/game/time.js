@@ -62,10 +62,10 @@ export function advanceTime(state, baseMinutes) {
 }
 
 export function restAtNight(state) {
-  // Penalización si trasnochó: el nuevo día empieza con (actividad - 780) minutos extra
-
+  // El día de actividad comienza a las 08:00; el umbral nocturno acordado son 720 min.
+  // Si se descansa tras seguir de noche, el exceso sobre esos 720 min pasa al día siguiente.
   const carryOver = state.enActividadNocturna
-    ? Math.max(0, (state.minutosDespierto ?? 0) - 780)
+    ? Math.max(0, (state.minutosDespierto ?? 0) - 720)
     : 0;
 
   const currentJourneyIndex = Math.floor(Math.max(0, state.minutosTotales - 360) / 1440);
