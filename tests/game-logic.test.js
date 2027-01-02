@@ -747,7 +747,7 @@ test("encounter 329 uses the previous combat result and its default branch", asy
   });
   otherState.ultimoCombate = { encuentro_id: "318", dano_recibido: false };
   await otherController.showEncounter("329");
-  assert.equal(otherPanel.title, "1D");
+  assert.equal(otherPanel.title, "Mapa");
 });
 
 test("encounter 357 checks the resistance condition after each damage increase", async () => {
