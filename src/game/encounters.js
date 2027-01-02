@@ -289,6 +289,7 @@ export function createEncounterController({
     if (result.outcome === "victory") {
       if (enemyIndex + 1 < enemyIds.length) {
         panel.appendNarrative(result.message);
+        panel.clearOptions();
         addCombatOption(encounter, enemyIndex + 1);
       } else {
         completeEncounter(encounter);
