@@ -4455,6 +4455,465 @@
     "instrucciones_originales": "Si quieres comprar provisiones, pasa al 416. De lo contrario, sigue adelante."
   },
   {
+    "id": "331",
+    "tipo": "tirada_encadenada",
+    "titulo": "Escapas de las arenas movedizas",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Con esfuerzo y mediante movimientos serpentinos logras liberar un brazo y extender tu cuerpo sobre las arenas movedizas. Agarras y tiras de la punta de la raíz que sobresale, logrando así salir de la traicionera poza.",
+    "habilidad": null,
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 12,
+          "resultado": {
+            "tipo": "movimiento_aleatorio"
+          },
+          "mensaje": "Consigues salir, pero sufres el daño de la caída y avanzas en una dirección aleatoria."
+        }
+      ]
+    },
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y aumenta tu Daño Sufrido en esa cantidad. Avanza en una dirección aleatoria."
+  },
+  {
+    "id": "332",
+    "tipo": "tirada",
+    "titulo": "Prisionero en el sótano",
+    "tiempo": 180,
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "332_final",
+        "mensaje": "No consigues escapar y tu misión termina como prisionero."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "396",
+        "mensaje": "Consigues liberarte."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Podrías pudrirte en el sótano, por lo que a los hobbits respecta. Ignoran tus súplicas y solo te traen agua. ¡Tu misión puede terminar aquí, como prisionero de los Hobbits! Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 10, tu búsqueda termina aquí, mientras esperas el juicio por asesinato; si obtienes 10 o más, pasa al 396."
+  },
+  {
+    "id": "333",
+    "tipo": "decision",
+    "titulo": "Llegada a Delagua",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "El pueblo de Delagua se encuentra al sur de la Laguna Delagua y del apacible arroyo llamado El Agua.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Advertir a los habitantes de Delagua",
+        "destino": "434"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "151"
+      }
+    ],
+    "instrucciones_originales": "Si quieres advertir a los habitantes de Delagua, pasa al 434; de lo contrario, pasa al 151."
+  },
+  {
+    "id": "334",
+    "tipo": "tirada",
+    "titulo": "Atrapado en las arenas movedizas",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "A toda prisa, entras hasta las caderas en un pozo oculto de arenas movedizas. Te estás hundiendo a una velocidad de aproximadamente cinco centímetros por minuto y debes agarrarte rápidamente a la raíz de un árbol justo fuera de tu alcance o lanzar una cuerda para salvarte.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "400",
+        "mensaje": "No consigues alcanzar la raíz ni salvarte."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "360",
+        "mensaje": "Consigues salvarte de las arenas movedizas."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 6, pasa al 400; si es 6 o más, pasa al 360."
+  },
+  {
+    "id": "335",
+    "tipo": "tirada",
+    "titulo": "Te escondes de los jinetes",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te agazapas en la alta hierba del camino y ves a dos hombres fornidos a caballo, que se detienen para mirar alrededor. ¿Te están persiguiendo?",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "214",
+        "mensaje": "Los jinetes te descubren."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Los jinetes no te descubren y puedes seguir adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menos de 7, pasa al 214; si obtienes 7 o más, sigue adelante."
+  },
+  {
+    "id": "336",
+    "tipo": "decision",
+    "titulo": "El tesoro del Troll",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Entras de puntillas en la oscura cueva y echas una ojeada alrededor del pasadizo. Ves a un Troll de casi tres metros de altura, ancho como una casa, de color marrón verdoso y con la piel cubierta de escamas aceradas, probándose varias pulseras relucientes y murmurando para sí. Cerca de ti hay un montón de armas —espadas cortas, garrotes y dagas—; entre tú y el Troll hay un montón de tesoros brillantes: joyas, collares, anillos y aretes. Puedes imaginar dónde deben estar sus legítimos dueños ahora.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Robar un arma",
+        "destino": "347"
+      },
+      {
+        "texto": "Robar una joya",
+        "destino": "354"
+      },
+      {
+        "texto": "Hacer un ataque furtivo",
+        "destino": "388"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si robas un arma, pasa al 347. Si robas un artículo de joyería, pasa al 354. Si haces un ataque furtivo (consulta la Tabla de Acción al final del libro), pasa al 388. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "337",
+    "tipo": "decision",
+    "titulo": "Mueres por el veneno",
+    "tiempo": 1,
+    "texto": "El veneno completa su trabajo. Estás muerto; tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "terminar_mision": true
+    },
+    "instrucciones_originales": "El veneno completa perfectamente su trabajo. Estás muerto, tu búsqueda ha terminado."
+  },
+  {
+    "id": "338",
+    "tipo": "decision",
+    "titulo": "Te hundes en las arenas movedizas",
+    "tiempo": 10,
+    "texto": "A medida que tu cabeza se desliza debajo de la superficie, te das cuenta de que has tenido y desaprovechado tu última oportunidad. Tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "terminar_mision": true
+    },
+    "instrucciones_originales": "A medida que tu cabeza se desliza debajo de la superficie, te das cuenta de que has tenido y desaprovechado tu última oportunidad. Tu búsqueda ha terminado."
+  },
+  {
+    "id": "339",
+    "tipo": "tirada",
+    "titulo": "Nadas hacia la otra orilla",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Cuidadosamente agrupas todo tu equipo y lo colocas sobre un leño. Luego entras en las rápidas y frías aguas y te aventuras en la fuerte corriente del río, nadando hacia la orilla opuesta.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 2,
+        "destino": "365",
+        "mensaje": "El resultado es desastroso."
+      },
+      {
+        "min": 3,
+        "max": 10,
+        "destino": "376",
+        "mensaje": "Consigues cruzar el río."
+      },
+      {
+        "min": 11,
+        "max": 99,
+        "destino": "389",
+        "mensaje": "Logras cruzar el río con un resultado especialmente favorable."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es un 2, pasa al 365; si es de 3-10, pasa al 376; si es 11 o 12, pasa al 389."
+  },
+  {
+    "id": "340",
+    "tipo": "decision",
+    "titulo": "Escapas del Jinete Negro",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 13
+    },
+    "texto": "Desapareces en el interior de un tronco hueco. El jinete se detiene, olisqueando el aire en busca de tu olor, pero finalmente se rinde. ¡Has escapado de un Jinete Negro!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Desapareces en el interior de un tronco hueco; el jinete se detiene, olisqueando el aire en busca de tu olor, pero finalmente se rinde. ¡Has escapado de un Jinete Negro! Sigue adelante."
+  },
+  {
+    "id": "341",
+    "tipo": "decision",
+    "titulo": "Conoces a un hombre en la Bruja Lisiada",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El Hobbit te lleva a una posada con el sorprendente nombre de la Bruja Lisiada. Allí te presenta a un hombre delgado, con una coleta, que viste una armadura ligera y lleva una espada larga y un cuchillo. Al estrecharte la mano, te aprieta tanto que tienes que apretar los dientes y gritar «¡Basta!». El hombre te invita a sentarte y entrega al Hobbit un puñado de piezas de cobre. «Bueno», comienza, «cuéntame todo al respecto. ¿Quieres un poco de cerveza?»",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Quedarte y hablar con el hombre",
+        "destino": "358"
+      },
+      {
+        "texto": "Irte",
+        "destino": "374"
+      }
+    ],
+    "instrucciones_originales": "Si te quedas y hablas con el hombre, pasa al 358. Si te vas, pasa al 374."
+  },
+  {
+    "id": "342",
+    "tipo": "combate",
+    "titulo": "Combate contra el hombre de la posada",
+    "tiempo": 5,
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_342",
+      "destino_victoria": "352",
+      "destino_derrota": "361"
+    },
+    "instrucciones_originales": "Te apresuras a enfrentarte al hombre en combate. HOMBRE: PACC 3, PD 2, PR 36. Si ganas la pelea, pasa al 352. Si pierdes la pelea, pasa al 361."
+  },
+  {
+    "id": "343",
+    "tipo": "tirada",
+    "titulo": "Intentas liberarte de las ataduras",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "No logras liberarte de las ataduras que te retienen.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "343",
+        "mensaje": "No consigues liberarte y sufres más daño. Debes volver a intentarlo."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "326",
+        "mensaje": "Consigues liberarte."
+      }
+    ],
+    "opciones": [],
+    "efectos": {
+      "danio_sufrido_aumentar": 1
+    },
+    "instrucciones_originales": "Aumenta tu daño sufrido en uno. Tira dos dados y añade tu bonificación de Pericia: si es de 2-7, pasa al 343 (repite esta sección); si es de 8-12, pasa al 326."
+  },
+  {
+    "id": "344",
+    "tipo": "decision",
+    "titulo": "Se acercan unos caballos",
+    "tiempo": 5,
+    "texto": "Caminas con cuidado, atento a posibles problemas. De repente, escuchas los sonidos de caballos que se acercan rápidamente desde detrás de los árboles cercanos.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Esconderte",
+        "destino": "335"
+      },
+      {
+        "texto": "Quedarte al descubierto",
+        "destino": "214"
+      }
+    ],
+    "instrucciones_originales": "Si te escondes, pasa al 335. Si te quedas al descubierto, pasa al 214."
+  },
+  {
+    "id": "345",
+    "tipo": "tirada",
+    "titulo": "Intentas escapar del Troll",
+    "tiempo": 90,
+    "recompensa": {
+      "exp": 5
+    },
+    "texto": "Tropiezas y caes, casi noqueándote. El pesado garrote del Troll cae una y otra vez contra tu cabeza. Todo se vuelve negro. Te despiertas sin sentido, aturdido y encadenado; un Troll hace guardia sobre ti. Por un momento, te sientes demasiado débil para moverte. Luego, cuando el Troll se va a unirse a sus compañeros junto al fuego, decides escapar.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "343",
+        "mensaje": "No consigues escapar."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "326",
+        "mensaje": "Consigues escapar de las ligaduras."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menor de 6, pasa al 343; si es 6 o más, pasa al 326."
+  },
+  {
+    "id": "346",
+    "tipo": "decision",
+    "titulo": "La serpiente te muerde",
+    "tiempo": 10,
+    "texto": "Corres a lo loco. La serpiente sisea tras tus talones y no va a renunciar; debes girarte y pelear. Tras esto, ella te muerde.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "318"
+      }
+    ],
+    "efectos": {
+      "danio_sufrido_aumentar": 2
+    },
+    "instrucciones_originales": "Corres a lo loco, la serpiente sisea tras tus talones. No va a renunciar; debes girarte y pelear. Tras esto, ella te muerde; aumenta tu daño sufrido en 2. Pasa al 318."
+  },
+  {
+    "id": "347",
+    "tipo": "tirada",
+    "titulo": "Intentas robar un arma al Troll",
+    "tiempo": 5,
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "372",
+        "mensaje": "El Troll se gira y te ve mientras te diriges hacia el arma."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "404",
+        "mensaje": "Tomas un arma de tu elección y corres hacia la entrada."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 7, el Troll se gira y te ve dirigiéndote hacia el arma; pasa al 372. Si obtienes 7 o más, tomas un arma de tu elección y corres hacia la entrada; pasa al 404."
+  },
+  {
+    "id": "348",
+    "tipo": "tirada",
+    "titulo": "La desesperación debilita tu voluntad",
+    "tiempo": 15,
+    "habilidad": "Magia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "364",
+        "mensaje": "La desesperación te vence."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "386",
+        "mensaje": "Resistes el debilitamiento de tu voluntad."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Como golpeado por un poder abrumador, sientes un debilitamiento de tu voluntad. ¿Por qué molestarse en advertir a la Comarca? ¿A quién le importan los hobbits? Te duele todo y tienes que descansar. Si duermes, no pasa nada. Te desplomas al suelo. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 364; si es 8 o más, pasa al 386."
+  },
+  {
+    "id": "349",
+    "tipo": "tirada",
+    "titulo": "Intentas escapar por la ventana",
+    "tiempo": 30,
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "332",
+        "mensaje": "No consigues liberarte de las ligaduras ni escapar."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "396",
+        "mensaje": "Consigues liberarte y trepar por la ventana."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Te esfuerzas y te retuerces por liberarte de las ligaduras que te atan y trepar por la ventana. Tira dos dados y agrega tu bonificación de Pericia: si es menor que 9, pasa al 332; si es 9 o más, pasa al 396."
+  },
+  {
+    "id": "350",
+    "tipo": "decision",
+    "titulo": "El Jinete Negro te alcanza",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Has recorrido al menos cincuenta metros cuando el jinete te alcanza y te agarra por el cuello. Estás paralizado por su helado agarre, frío e impotente. Cuando su agarre se tensa sobre tu garganta, te desmayas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "300"
+      }
+    ],
+    "instrucciones_originales": "Has recorrido al menos cincuenta metros cuando el jinete te alcanza y te agarra por el cuello. Estás paralizado por su helado agarre, frío e impotente. Cuando su agarre se tensa sobre tu garganta, te desmayas. Pasa al 300."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
@@ -4491,6 +4950,20 @@
       "tienda_id": "tienda_446"
     },
     "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios; un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber. SIDRA (1/4 de galón) 1 pieza de cobre; COMIDA 2 piezas de cobre; DAGA 3 piezas de plata; ESCUDO 5 piezas de plata (¡ESPECIAL!); LANZA 3 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 40 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 2 piezas de cobre. El brusco propietario reúne rápidamente lo que deseas y toma tu dinero sin intercambiar una palabra. Anota lo que compres en tu Tarjeta de Identificación, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre). Luego, sigue adelante."
+  },
+  {
+    "id": "332_final",
+    "tipo": "decision",
+    "titulo": "Tu misión termina en el sótano",
+    "tiempo": 0,
+    "texto": "Tu intento de escapar fracasa. Permaneces prisionero de los Hobbits a la espera de juicio por asesinato. Tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "terminar_mision": true
+    },
+    "instrucciones_originales": "Tu búsqueda termina aquí, mientras esperas el juicio por asesinato."
   },
   {
     "id": "5H",
