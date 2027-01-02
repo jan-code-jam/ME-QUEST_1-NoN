@@ -168,5 +168,15 @@
     "pr": 15,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "gildor_294",
+    "nombre": "Gildor Inglorion",
+    "tipo": "fijo",
+    "pacc": 10,
+    "pd": 13,
+    "pr": 54,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
