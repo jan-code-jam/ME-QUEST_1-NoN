@@ -503,5 +503,92 @@
       }
     ],
     "instrucciones_originales": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido. Sigue adelante."
+  },
+  {
+    "id": "117",
+    "tipo": "combate",
+    "titulo": "Ataque por sorpresa al hombre",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Cuando te mueves para atacar al hombre por detrás, él retrocede, sonriendo horriblemente. «Ven entonces, vamos a... divertirnos un poco», se burla. Ves su mano izquierda alcanzar el cuchillo de su cinturón.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_117",
+      "sorprendido": false,
+      "permite_huir": false,
+      "bonificacion_pacc_primer_asalto": 2,
+      "destino_victoria": "125",
+      "destino_derrota": "124"
+    },
+    "instrucciones_originales": "Aumenta tu PACC en +2 para el primer asalto. (HOMBRE: PACC: 1 PD: 0 PR: 26). Si ganas la pelea, pasa al 125. Si pierdes la pelea, pasa al 124."
+  },
+  {
+    "id": "123",
+    "tipo": "decision",
+    "titulo": "El dardo de la trampa",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un dardo de acero pasa junto a tu cabeza, fallando por poco. Tu corazón late con fuerza. «¡Estuve cerca de ser asesinado!», piensas. «Debo tener más cuidado».",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "112"
+      }
+    ],
+    "instrucciones_originales": "Un dardo de acero pasa junto a tu cabeza, fallando por poco. Tu corazón late con fuerza. — ¡Estuve cerca de ser asesinado! —, piensas. — Debo tener más cuidado —. Pasa al 112."
+  },
+  {
+    "id": "124",
+    "tipo": "decision",
+    "titulo": "Escapar herido del castillo",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 5
+    },
+    "texto": "Te despiertas débil y mareado, con una punzada ardiendo en tu costado. Tocas la herida y sientes el flujo cálido y pegajoso de tu propia sangre. Poniéndote de pie, te diriges a la puerta y te arrastras por la escalera rota. Dejas el castillo y sales al aire fresco y claro del exterior.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Te despiertas débil y mareado, con una punzada ardiendo en tu costado. Tocas la herida y sientes el flujo cálido y pegajoso de tu propia sangre. Poniéndote de pie, te diriges a la puerta y te arrastras por la escalera rota. Dejas el castillo y sales al aire fresco y claro del exterior. Sigue adelante."
+  },
+  {
+    "id": "126",
+    "tipo": "decision",
+    "titulo": "El hombre que te saca de la trampa",
+    "tiempo": 190,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "Tu voz se cansa de gritar. ¿Nadie vendrá?, te preguntas asustado. Tu corazón se acelera; rondas por la trampa como una bestia. Después de tres horas de cautiverio, oyes unas botas que se aproximan por el piso de arriba. Un hombre grande y peludo te encuentra y te ayuda a salir con una cuerda. Una vez fuera, te exige las dos piezas de plata que habías prometido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "💰 Pagar las dos piezas de plata",
+        "destino": "291"
+      },
+      {
+        "texto": "⚔️ Pelear con el hombre",
+        "destino": "115"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "109"
+      }
+    ],
+    "instrucciones_originales": "Después de tres horas de cautiverio, el sonido de las botas que se aproximan golpea el piso de arriba. “¡Eey! ¿Qué tenemos aquí?” — Grita una voz ronca. Miras hacia arriba a la cabeza grande y peluda de un hombre que duplica tu tamaño. “¿Quién eres?”, grita a viva voz. “¿Qué quieres?” Te inventas un nombre y se lo das. Le dices: “Soy solo un viajero sin trabajo ni hogar. Me perdí y mi codicia por el oro me llevó a esta trampa”. “¿Tienes dinero?”, grita. Tú asientes. “¿Cuánto?” “Sólo dos piezas de plata”, mientes. El hombre se rasca sus bigotes, considerando el trato. “Está bien. Te sacaré. Arrójame la plata”. Sacudes la cabeza. “Tú me sacas primero. Entonces te pagaré”. El hombre gruñe pero cede, tirando una cuerda. Te preguntas si así es como se gana la vida. Agarras la cuerda y te izas. “¡Ahora paga!”. Exige, agarrándote por los hombros. Parece desarmado. Si pagas el dinero pactado, pasa al 291. Si peleas con el hombre, pasa al 115. Si huyes, pasa al 109."
   }
 ]
