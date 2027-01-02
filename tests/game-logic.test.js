@@ -457,9 +457,9 @@ test("group combat resolves each enemy before the victory destination", async ()
     Math.random = () => 0.99;
     await controller.showEncounter("173");
     assert.match(panel.options[0].text, /Hombre #1/);
-    panel.options[0].action();
+    await panel.options[0].action();
     assert.match(panel.options[0].text, /Hombre #2/);
-    panel.options[0].action();
+    await panel.options[0].action();
     assert.equal(panel.title, indexes.encountersById.get("164").titulo);
   } finally {
     Math.random = originalRandom;
