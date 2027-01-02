@@ -350,7 +350,7 @@ export function createEncounterController({
   }
   function addEncounterOptions(encounter) {
     const visibleOptions = (encounter.opciones || []).filter((option) =>
-      !option.condicion || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+      !option.condicion || typeof option.condicion === "string" || evaluateCondition(option.condicion, { state, data, completedEncounters }),
     );
     for (const option of visibleOptions) {
       panel.addOption(option.texto, () => {
