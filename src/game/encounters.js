@@ -217,7 +217,8 @@ export function createEncounterController({
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
-      await addCombatOption(encounter, 0);
+      const shouldPresentCombat = await addCombatOption(encounter, 0);
+      if (!shouldPresentCombat) return;
     }
 
     if (encounter.tipo === "tienda") {
@@ -451,17 +452,32 @@ export function createEncounterController({
     const enemyIds = combat.enemigos_ids || [combat.enemigo_id];
     const enemyTemplate = data.enemiesById.get(enemyIds[enemyIndex]);
     if (!enemyTemplate) throw new Error(`El combate ${encounter.id} referencia un enemigo inexistente: ${enemyIds[enemyIndex]}.`);
-    const enemy = resolveEnemyVariant(enemyTemplate);
+
+    let enemy = enemyTemplate;
+    if (enemyTemplate.tipo === "aleatorio_2d6") {
+      const roll = roll2d6(random);
+      logJournal(state, `Tirada para determinar el perfil del enemigo: ${roll.dice.join(" + ")} = ${roll.total}.`);
+      enemy = resolveEnemyVariant(enemyTemplate, () => roll.total);
+      if (enemy.pr === 0) {
+        logJournal(state, enemy.mensaje_sin_combate || `${enemy.nombre} no puede luchar.`);
+      } else {
+        logJournal(state, `${enemy.nombre}: PACC ${enemy.pacc}, PD ${enemy.pd}, PR ${enemy.pr}.`);
+      }
+    } else {
+      enemy = resolveEnemyVariant(enemyTemplate);
+    }
+
     if (enemy.pr === 0) {
       if (enemyIndex + 1 < enemyIds.length) return addCombatOption(encounter, enemyIndex + 1);
       completeEncounter(encounter);
-      await showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
-      return;
+      await showCombatResult(combat.destino_victoria, enemy.mensaje_sin_combate || `${enemy.nombre} no puede luchar.`);
+      return false;
     }
     const groupLabel = enemyIds.length > 1 ? ` (${enemyIndex + 1} de ${enemyIds.length})` : "";
     panel.addOption(`⚔️ Combatir contra ${enemy.nombre}${groupLabel}`, () =>
       resolveCombat(enemy, combat, encounter, enemyIndex, enemyIds),
     );
+    return true;
   }
 
   async function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
@@ -480,8 +496,8 @@ export function createEncounterController({
       if (enemyIndex + 1 < enemyIds.length) {
         panel.appendNarrative(result.message);
         panel.clearOptions();
-        await addCombatOption(encounter, enemyIndex + 1);
-        await panel.presentModal?.({ icon: "⚔️" });
+        const shouldPresentCombat = await addCombatOption(encounter, enemyIndex + 1);
+        if (shouldPresentCombat) await panel.presentModal?.({ icon: "⚔️" });
       } else {
         completeEncounter(encounter);
         await showCombatResult(destinations.destino_victoria, `${result.log}\\n\\n${result.message}`);

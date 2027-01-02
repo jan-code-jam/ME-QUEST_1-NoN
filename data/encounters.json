@@ -8188,5 +8188,41 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Si eres derrotado, tira dos dados: si es de 2-6, pasa al 223; si es de 7-12, pasa al 239."
+  },
+  {
+    "id": "129",
+    "tipo": "combate",
+    "titulo": "El ataque del Wight en las sombras",
+    "tiempo": 5,
+    "texto": "En las misteriosas sombras, te preparas para el ataque.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "wight_129",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "110",
+      "destino_derrota": "141"
+    },
+    "instrucciones_originales": "En las misteriosas sombras, te preparas para el ataque. Para determinar las capacidades de combate del Wight, tira dos dados: si es de 2-3 (WIGHT #1: PACC: 3 PD: 1 PR: 42); si es de 4-7 (WIGHT #2: PACC: 2 PD: 2 PR: 34); si es de 8-11 (WIGHT #3: PACC: 1 PD: 3 PR: 23); si es 12, el WIGHT de repente huye. Si derrotas al Wight o él huye, pasa al 110. Si eres derrotado por el Wight, pasa al 141."
+  },
+  {
+    "id": "135",
+    "tipo": "combate",
+    "titulo": "El Wight aparece en el túmulo",
+    "tiempo": 5,
+    "texto": "Te preparas para enfrentarte al Wight.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "wight_135",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "120",
+      "destino_derrota": "141"
+    },
+    "instrucciones_originales": "Para determinar las capacidades de combate del Wight, tira dos dados: si es de 2-4 (WIGHT #1: PACC: 4 PD: 0 PR: 38); si es de 5-8 (WIGHT #2: PACC: 3 PD: 1 PR: 33); si es de 9-11 (WIGHT #3: PACC: 2 PD: 1 PR: 29); si es un 12, no aparece el Wight. Si derrotas al Wight o él no aparece, pasa al 120. Si el Wight te derrota, pasa al 141."
   }
 ]
