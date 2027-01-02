@@ -3737,5 +3737,146 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": ""
+  },
+  {
+    "id": "274",
+    "tipo": "narrativo",
+    "titulo": "Encuentro con Hamfast Gamyi en El Mediano Cojo",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "En el Mediano Cojo, una taberna dirigida por Haling Halbut, un hirsuto pero desdichado Hobbit, conoces a Hamfast Gamyi. «Soy el que andas buscando, Hamfast Gamyi», dice, presentándose. Parece próspero y luce unos pies bien cepillados y una mirada centelleante. «¿Quién eres tú? ¿Por qué preguntas por Bolsón Cerrado? ¿Qué te trae a nuestra hermosa Comarca?». Otro Hobbit parado cerca susurra: «me parece que es un malhechor». «Debemos hablar en privado», susurras, habiendo aprendido una o dos cosas en tu viaje. «Por favor». Dicho esto, le muestras la daga plateada que Trancos te dio. Gamyi asiente, impresionado, y te lleva a una estancia privada en la parte trasera de la taberna.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar hablando con Hamfast Gamyi",
+        "destino": "262"
+      }
+    ],
+    "instrucciones_originales": "Pasa al 262."
+  },
+  {
+    "id": "282",
+    "tipo": "decision",
+    "titulo": "El Jinete Negro se acerca al Puente",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Desde tu escondite al lado de la calzada, miras hacia el Puente, que parece desierto. Entonces el clop-clop de los cascos de un caballo te alerta. Te agachas en un pequeño hueco y te tumbas aplastándote contra el suelo cuando el sonido del caballo se acerca. A través de la hierba y por encima de las raíces enredadas de un árbol, ves que se acerca un gran caballo negro; encima del corcel se encuentra la ancha figura de un hombre envuelta en una capa y capucha negras, con sus brillantes botas negras visibles en los estribos. La capucha cubre completamente el rostro del hombre, si es que es un hombre. Te paralizas, un escalofrío te atraviesa. El caballo se detiene en el extremo oriental del puente; ves al jinete inclinar la cabeza, como si escuchara el más mínimo sonido. Aguantas la respiración. Luego, desde el interior de la capucha, surge un sonido de olfateo: el «hombre» está tratando de captar tu olor, te das cuenta. La transpiración te hace temblar de miedo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Escabullirte",
+        "destino": "256"
+      },
+      {
+        "texto": "Pasar sigilosamente al jinete por el puente",
+        "destino": "313"
+      },
+      {
+        "texto": "Hablar con el jinete",
+        "destino": "267"
+      },
+      {
+        "texto": "Atacar al jinete",
+        "destino": "295"
+      }
+    ],
+    "instrucciones_originales": "Si te escabulles, pasa al 256. Si intentas pasar sigilosamente al jinete por el puente, pasa al 313. Si hablas con el jinete, pasa al 267. Si atacas al jinete, pasa al 295."
+  },
+  {
+    "id": "283",
+    "tipo": "decision",
+    "titulo": "Encuentro con Gildor y los Elfos",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El canto se oye cada vez más cerca, una voz dirige a las demás en la más bella de las melodías que hayas oído jamás, sin embargo, las palabras que entonan son desconocidas para ti. Entonces ellos aparecen. Incluso bajo la luz de las estrellas brillan el cabello rubio y los relucientes ojos de los Elfos, altos y delgados como fuertes troncos de árboles jóvenes. Se mantienen en silencio cuando te acercas con valentía. Te presentas a ti mismo, mencionando el nombre de Trancos para obtener su ayuda para así completar tu misión de advertir a la Comarca. Su líder da un paso adelante, un elfo de más de dos metros de altura e incluso más impresionante que los demás. «Soy Gildor Inglorion de la Casa de Finrod», dice, observándote cuidadosamente. «Estamos exiliados en esta tierra, pero por poco tiempo y, te ayudaremos en tu misión. Trancos es bien conocido por nosotros. No es nuestra costumbre…», continúa, «dar la bienvenida a los forasteros, pero te proporcionaremos comida, alojamiento y hierbas para acelerar tu camino. Ven». Gildor se da la vuelta y conduce a sus Elfos en silencio por el bosque.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir a Gildor y a los Elfos",
+        "destino": "297"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si deseas seguir a Gildor y a los Elfos, pasa al 297. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "290",
+    "tipo": "tirada",
+    "titulo": "Escapar del Jinete saltando al río",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "Saltas a las arremolinadas y turbias aguas justo cuando la hoja del jinete zumba por encima de tu cabeza. Has escuchado que los No-Muertos no pueden soportar el agua en movimiento, y de seguro esperas que este tampoco pueda. La corriente te hace dar vueltas y te arrastra rápidamente río abajo, pero luchas por mantenerte a flote y llegar al otro lado.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 3,
+        "destino": "final_290",
+        "mensaje": "La lucha es en vano y te ahogas. Tu búsqueda ha terminado."
+      },
+      {
+        "min": 4,
+        "max": 10,
+        "destino": "316",
+        "mensaje": "Consigues llegar al otro lado del río."
+      },
+      {
+        "min": 11,
+        "max": 99,
+        "destino": "280",
+        "mensaje": "Consigues llegar al otro lado del río, aunque exhausto."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es 2 o 3, luchas en vano y te ahogas; tu búsqueda ha terminado. Si es de 4-10, pasa al 316. Si es 11 o 12, pasa al 280."
+  },
+  {
+    "id": "tirada_285",
+    "tipo": "tirada",
+    "titulo": "Intentar escapar del Jinete saltando al río",
+    "tiempo": 0,
+    "texto": "Intentas escapar del Jinete Negro saltando al río.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "295",
+        "mensaje": "El Jinete te corta el paso y debes luchar."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "290",
+        "mensaje": "Consigues saltar al río y escapar."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: con 2-8 debes luchar y pasar al 295; con 9-12 saltas al río y pasas al 290."
+  },
+  {
+    "id": "final_290",
+    "tipo": "final",
+    "titulo": "Ahogarse en el río",
+    "tiempo": 0,
+    "texto": "La corriente te arrastra bajo el agua. Luchas en vano por mantenerte a flote y te ahogas. Tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Te ahogas. Tu búsqueda ha terminado."
   }
 ]
