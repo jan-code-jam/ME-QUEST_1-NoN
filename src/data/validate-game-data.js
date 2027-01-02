@@ -10,6 +10,10 @@ const ENCOUNTER_TYPES = new Set([
   "combate",
   "tienda",
   "tirada_encadenada",
+  "final",
+  "narrativo",
+  "movimiento_aleatorio",
+  "efecto",
 ]);
 
 function assert(condition, message) {
