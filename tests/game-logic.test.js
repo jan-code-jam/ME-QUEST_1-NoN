@@ -332,6 +332,22 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("encounter 308 adds damage on repeated rolls before reaching its outcome", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.4, 0.4, 0, 0];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("308");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 1);
+  assert.equal(state.exp, 2);
+  assert.equal(panel.title, "Sección 277 no disponible");
+});
 test("encounter 253 recovers belongings according to its 2d6 result", async () => {
   const rawData = await loadRepositoryGameData();
   const { indexes } = validateGameData(rawData);
