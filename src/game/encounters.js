@@ -180,20 +180,7 @@ export function createEncounterController({
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
-      const enemyTemplate = data.enemiesById.get(encounter.combate.enemigo_id);
-      const enemy = resolveEnemyVariant(enemyTemplate);
-      if (enemy.pr === 0) {
-        completeEncounter(encounter);
-        showCombatResult(
-          encounter.combate.destino_victoria,
-          `${enemy.nombre} no puede luchar.`,
-        );
-        return;
-      }
-
-      panel.addOption(`⚔️ Combatir contra ${enemy.nombre}`, () =>
-        resolveCombat(enemy, encounter.combate, encounter),
-      );
+      addCombatOption(encounter, 0);
     }
 
     if (encounter.tipo === "tienda") {
@@ -276,19 +263,39 @@ export function createEncounterController({
     else await showEncounter(range.destino);
   }
 
-  function resolveCombat(enemy, destinations = {}, encounter) {
+  function addCombatOption(encounter, enemyIndex) {
+    const combat = encounter.combate;
+    const enemyIds = combat.enemigos_ids || [combat.enemigo_id];
+    const enemyTemplate = data.enemiesById.get(enemyIds[enemyIndex]);
+    if (!enemyTemplate) throw new Error(`El combate ${encounter.id} referencia un enemigo inexistente: ${enemyIds[enemyIndex]}.`);
+    const enemy = resolveEnemyVariant(enemyTemplate);
+    if (enemy.pr === 0) {
+      if (enemyIndex + 1 < enemyIds.length) return addCombatOption(encounter, enemyIndex + 1);
+      completeEncounter(encounter);
+      showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
+      return;
+    }
+    const groupLabel = enemyIds.length > 1 ? ` (${enemyIndex + 1} de ${enemyIds.length})` : "";
+    panel.addOption(`⚔️ Combatir contra ${enemy.nombre}${groupLabel}`, () =>
+      resolveCombat(enemy, combat, encounter, enemyIndex, enemyIds),
+    );
+  }
+
+  function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
     const result = resolveCombatRound(state, enemy);
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
 
-    if (result.outcome === "victory" || result.outcome === "defeat") {
-      if (result.outcome === "victory") completeEncounter(encounter);
-      showCombatResult(
-        result.outcome === "victory"
-          ? destinations.destino_victoria
-          : destinations.destino_derrota,
-        result.message,
-      );
+    if (result.outcome === "victory") {
+      if (enemyIndex + 1 < enemyIds.length) {
+        panel.appendNarrative(result.message);
+        addCombatOption(encounter, enemyIndex + 1);
+      } else {
+        completeEncounter(encounter);
+        showCombatResult(destinations.destino_victoria, result.message);
+      }
+    } else if (result.outcome === "defeat") {
+      showCombatResult(destinations.destino_derrota, result.message);
     } else if (result.outcome === "escape") {
       returnToMap(result.message);
     }
