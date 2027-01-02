@@ -1,4 +1,3 @@
-
 name: Deploy production and preview
 
 on:
@@ -40,23 +39,29 @@ jobs:
           ref: develop
           path: site/preview
 
-      # Configurar Node para ejecutar las pruebas
+      # Configurar Node para ejecutar las comprobaciones
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # Ejecutar tests de producción si cambia main
-      - name: Test production
+      # Validar y probar producción si cambia main
+      - name: Check production
         if: github.ref == 'refs/heads/main'
         working-directory: site
-        run: npm test
+        run: |
+          npm install --no-audit --no-fund
+          npm run lint
+          npm test
 
-      # Ejecutar tests de desarrollo si cambia develop
-      - name: Test preview
+      # Validar y probar desarrollo si cambia develop
+      - name: Check preview
         if: github.ref == 'refs/heads/develop'
         working-directory: site/preview
-        run: npm test
+        run: |
+          npm install --no-audit --no-fund
+          npm run lint
+          npm test
 
       # Evitar procesamiento innecesario de Jekyll
       - name: Disable Jekyll
