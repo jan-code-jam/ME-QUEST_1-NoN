@@ -3988,7 +3988,7 @@
   },
   {
     "id": "311",
-    "tipo": "final",
+    "tipo": "decision",
     "titulo": "Muerte por congelación",
     "tiempo": 10,
     "texto": "Tu conciencia se vuelve confusa y fría por un instante. Entras en un mundo rígido y helado de hielo y oscuridad antes de morir. Tu misión ha terminado.",
@@ -4047,7 +4047,7 @@
   },
   {
     "id": "314",
-    "tipo": "narrativa",
+    "tipo": "decision",
     "titulo": "Escapas de la casa con el botín",
     "tiempo": 10,
     "recompensa": {
@@ -4056,8 +4056,12 @@
     "texto": "Te deslizas por la ventana y corres silenciosamente alrededor de la casa para reincorporarte al camino de piedra hacia el bosque, con tu botín en la bolsa. De repente, el bosque se vuelve oscuro y brumoso.",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
-    "destino": "287",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "287"
+      }
+    ],
     "instrucciones_originales": "Pasa al 287."
   },
   {
@@ -4089,7 +4093,7 @@
   },
   {
     "id": "316",
-    "tipo": "movimiento_aleatorio",
+    "tipo": "decision",
     "titulo": "La corriente te arrastra río abajo",
     "tiempo": 30,
     "recompensa": {
@@ -4098,9 +4102,15 @@
     "texto": "Agotado, mojado y derrotado, te rindes y dejas que la corriente te deposite en el mismo lado del río desde el que empezaste, un espacio más aguas abajo. Has perdido todas tus armas y armaduras, excepto tu daga, pero conservas el resto de tu equipo.",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
     "efectos": {
-      "perder_armas_y_armaduras_excepto": "daga"
+      "perder_armas_y_armaduras_excepto": "daga",
+      "movimiento_aleatorio": true
     },
     "instrucciones_originales": "Has perdido todas tus armas y armaduras (si las tenías) excepto tu daga, pero aún tienes el resto de tu equipo. Avanza un espacio aguas abajo y lee el texto del nuevo espacio."
   },
@@ -4205,7 +4215,7 @@
   },
   {
     "id": "321",
-    "tipo": "tirada",
+    "tipo": "tirada_encadenada",
     "titulo": "Desafías al hombre del camino",
     "tiempo": 5,
     "texto": "Empuñas un arma y desafías al hombre, que de repente se pone serio y busca su espada. «¡Eres muy imprudente!», grita.",
@@ -4225,23 +4235,50 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-8, pasa al 166; si es de 9-12, pasa al 342."
+    "instrucciones_originales": "Tira dos dados: si el resultado es de 2-8, pasa al 166; si es de 9-12, pasa al 342.",
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 8,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "166"
+          },
+          "mensaje": "El hombre no llega a enfrentarse contigo."
+        },
+        {
+          "min": 9,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "342"
+          },
+          "mensaje": "El hombre se prepara para luchar."
+        }
+      ]
+    }
   },
   {
     "id": "322",
-    "tipo": "narrativa",
+    "tipo": "decision",
     "titulo": "Ataque de las ardillas rabiosas",
     "tiempo": 15,
     "texto": "Las ardillas rabiosas te superan en número y caen de los árboles a tu alrededor. ¡Debes luchar contra ellas!",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
-    "destino": "387",
+    "opciones": [
+      {
+        "texto": "Luchar contra las ardillas rabiosas",
+        "destino": "387"
+      }
+    ],
     "instrucciones_originales": "Pasa al 387."
   },
   {
     "id": "323",
-    "tipo": "narrativa",
+    "tipo": "decision",
     "titulo": "Un hombre del bosque cura tus heridas",
     "tiempo": 90,
     "recompensa": {
@@ -4250,11 +4287,16 @@
     "texto": "¡Escuchas una llamada de respuesta! Un hombre alto de los bosques se acerca, silbando una alegre melodía. Tras echar un rápido vistazo a tu daga plateada, atiende tu herida con un cuchillo y un ungüento curativo. Después de agradecerle su ayuda, te desmayas. Cuando despiertas, la fiebre y el dolor han desaparecido. El hombre no ha robado nada de tu equipo.",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "218"
+      }
+    ],
     "efectos": {
+      "curar_dano": 9999,
       "danio_sufrido": 0
     },
-    "destino": "218",
     "instrucciones_originales": "Reduce tu Daño Sufrido a cero. Pasa al 218."
   },
   {
@@ -4282,14 +4324,18 @@
   },
   {
     "id": "325",
-    "tipo": "narrativa",
+    "tipo": "decision",
     "titulo": "Las colinas junto al Brandivino",
     "tiempo": 15,
     "texto": "Las deterioradas colinas, gastadas por el paso del tiempo, se extienden hacia el norte. Hacia el este se encuentra el embarcadero del ferry y el poderoso Brandivino. No hay muchas esperanzas de encontrar un poni por aquí.",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
-    "destino": "mapa",
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
     "instrucciones_originales": "Sigue adelante."
   },
   {
@@ -4347,6 +4393,7 @@
     "rangos": [],
     "opciones": [],
     "combate": {
+      "enemigo_id": "troll_1_328",
       "enemigos_ids": [
         "troll_1_328",
         "troll_2_328",
@@ -4360,7 +4407,7 @@
   },
   {
     "id": "329",
-    "tipo": "condicional",
+    "tipo": "decision",
     "titulo": "Compruebas las heridas de la serpiente",
     "tiempo": 5,
     "recompensa": {
@@ -4747,7 +4794,7 @@
   },
   {
     "id": "tirada_317",
-    "tipo": "tirada",
+    "tipo": "tirada_encadenada",
     "titulo": "Huir de los tres trolls",
     "tiempo": 0,
     "habilidad": null,
@@ -4766,7 +4813,29 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados: si es menor de 6, pasa al 345; si es 6 o más, logras escapar. Sigue adelante."
+    "instrucciones_originales": "Tira dos dados: si es menor de 6, pasa al 345; si es 6 o más, logras escapar. Sigue adelante.",
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 5,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "345"
+          },
+          "mensaje": "Los Trolls te alcanzan antes de que puedas escapar."
+        },
+        {
+          "min": 6,
+          "max": 12,
+          "resultado": {
+            "tipo": "continuar"
+          },
+          "mensaje": "Consigues escapar y seguir adelante."
+        }
+      ]
+    }
   },
   {
     "id": "tirada_5D",
