@@ -181,6 +181,11 @@ export function createEncounterController({
       );
     }
 
+    if (encounter.tipo === "movimiento_aleatorio") {
+      await moveRandomly("Avanzas en una dirección aleatoria.");
+      return;
+    }
+
     if (encounter.tipo === "combate" && encounter.combate) {
       addCombatOption(encounter, 0);
     }
@@ -195,7 +200,8 @@ export function createEncounterController({
       }
     }
 
-    addEncounterOptions(encounter);  }
+    addEncounterOptions(encounter);
+  }
 
   function addEncounterOptions(encounter) {
     for (const option of encounter.opciones || []) {
