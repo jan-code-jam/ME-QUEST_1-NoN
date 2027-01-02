@@ -456,3 +456,23 @@ test("automatic entry roll can route directly to its numbered section", async ()
   await controller.enterLocation("5H");
   assert.equal(panel.title, "Sección 304 no disponible");
 });
+
+
+test("skill-check encounter rolls and player-facing outcomes are recorded in the journal", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.5, 0.5]; // 4 + 4; General bonus decides final result.
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("tirada_1A");
+  panel.options[0].action();
+  assert.equal(state.diario.length, 2);
+  assert.match(state.diario[0].text, /Tirada: 4 \+ 4 \+ .*\(General\) = /);
+  assert.match(state.diario[1].text, /Te pierdes entre la maleza|Encuentras el camino/);
+});
