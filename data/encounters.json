@@ -2078,17 +2078,17 @@
   {
     "id": "224",
     "tipo": "combate",
-    "titulo": "El Wight invisible en la tumba",
+    "titulo": "El Tumulario invisible en la tumba",
     "tiempo": 15,
     "recompensa": {
       "exp": 1
     },
-    "texto": "Dentro de la oscuridad de la tumba, comprendes que no puedes ver nada sin una antorcha o alguna luz mágica. La chirriante puerta y el silbido del viento te ponen nervioso. En la negrura, una mano helada te agarra y te arrastra a las profundidades de la oscuridad. ¡Debes luchar por tu vida contra un Wight invisible!",
+    "texto": "Dentro de la oscuridad de la tumba, comprendes que no puedes ver nada sin una antorcha o alguna luz mágica. La chirriante puerta y el silbido del viento te ponen nervioso. En la negrura, una mano helada te agarra y te arrastra a las profundidades de la oscuridad. ¡Debes luchar por tu vida contra un Tumulario invisible!",
     "habilidad": null,
     "rangos": [],
     "opciones": [],
     "combate": {
-      "enemigo_id": "tumulario_wight",
+      "enemigo_id": "wight_invisible_224",
       "sorprendido": false,
       "permite_huir": false,
       "destino_victoria": "110",
@@ -8192,7 +8192,7 @@
   {
     "id": "129",
     "tipo": "combate",
-    "titulo": "El ataque del Wight en las sombras",
+    "titulo": "El ataque del Tumulario en las sombras",
     "tiempo": 5,
     "texto": "En las misteriosas sombras, te preparas para el ataque.",
     "habilidad": null,
@@ -8210,9 +8210,9 @@
   {
     "id": "135",
     "tipo": "combate",
-    "titulo": "El Wight aparece en el túmulo",
+    "titulo": "El Tumulario aparece en el túmulo",
     "tiempo": 5,
-    "texto": "Te preparas para enfrentarte al Wight.",
+    "texto": "Te preparas para enfrentarte al Tumulario.",
     "habilidad": null,
     "rangos": [],
     "opciones": [],

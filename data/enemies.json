@@ -102,11 +102,21 @@
     "pacc": 6,
     "pd": 4,
     "pr": 45,
-    "exp": 45,
+    "exp": 0,
     "sprite": "assets/sprites/tumulario.png",
     "ambiente": "tumulos",
     "espectral": true,
     "intro": "¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.",
+    "variantes_2d6": []
+  },
+  {
+    "id": "wight_invisible_224",
+    "nombre": "Tumulario invisible",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 2,
+    "pr": 29,
+    "exp": 0,
     "variantes_2d6": []
   },
   {
@@ -361,7 +371,7 @@
   },
   {
     "id": "wight_129",
-    "nombre": "Wight",
+    "nombre": "Tumulario",
     "tipo": "aleatorio_2d6",
     "pacc": null,
     "pd": null,
@@ -371,7 +381,7 @@
       {
         "min": 2,
         "max": 3,
-        "nombre": "Wight #1",
+        "nombre": "Tumulario #1",
         "pacc": 3,
         "pd": 1,
         "pr": 42,
@@ -380,7 +390,7 @@
       {
         "min": 4,
         "max": 7,
-        "nombre": "Wight #2",
+        "nombre": "Tumulario #2",
         "pacc": 2,
         "pd": 2,
         "pr": 34,
@@ -389,7 +399,7 @@
       {
         "min": 8,
         "max": 11,
-        "nombre": "Wight #3",
+        "nombre": "Tumulario #3",
         "pacc": 1,
         "pd": 3,
         "pr": 23,
@@ -398,18 +408,18 @@
       {
         "min": 12,
         "max": 12,
-        "nombre": "Wight",
+        "nombre": "Tumulario",
         "pacc": 0,
         "pd": 0,
         "pr": 0,
         "exp": 0,
-        "mensaje_sin_combate": "El Wight huye repentinamente."
+        "mensaje_sin_combate": "El Tumulario huye repentinamente."
       }
     ]
   },
   {
     "id": "wight_135",
-    "nombre": "Wight",
+    "nombre": "Tumulario",
     "tipo": "aleatorio_2d6",
     "pacc": null,
     "pd": null,
@@ -419,7 +429,7 @@
       {
         "min": 2,
         "max": 4,
-        "nombre": "Wight #1",
+        "nombre": "Tumulario #1",
         "pacc": 4,
         "pd": 0,
         "pr": 38,
@@ -428,7 +438,7 @@
       {
         "min": 5,
         "max": 8,
-        "nombre": "Wight #2",
+        "nombre": "Tumulario #2",
         "pacc": 3,
         "pd": 1,
         "pr": 33,
@@ -437,7 +447,7 @@
       {
         "min": 9,
         "max": 11,
-        "nombre": "Wight #3",
+        "nombre": "Tumulario #3",
         "pacc": 2,
         "pd": 1,
         "pr": 29,
@@ -446,12 +456,12 @@
       {
         "min": 12,
         "max": 12,
-        "nombre": "Wight",
+        "nombre": "Tumulario",
         "pacc": 0,
         "pd": 0,
         "pr": 0,
         "exp": 0,
-        "mensaje_sin_combate": "El Wight no aparece."
+        "mensaje_sin_combate": "El Tumulario no aparece."
       }
     ]
   }
