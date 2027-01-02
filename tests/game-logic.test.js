@@ -332,6 +332,57 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("encounter 253 recovers belongings according to its 2d6 result", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+
+  async function play(random) {
+    const state = createGameState();
+    state.mochila = [
+      { id: "espada", tipo: "arma" },
+      { id: "lembas", tipo: "comida", cantidad: 5 },
+      { id: "hierba_curativa", tipo: "curacion", cantidad: 2 },
+      { id: "mapa", tipo: "especial" },
+    ];
+    state.equipado = { armadura: "Cota de Malla", capa: "Capa de viaje", daga: "Daga plateada (de Trancos)", bolsa: "Cinturón con bolsa" };
+    state.dinero = { plata: 3, cobre: 12 };
+    const panel = createPanelSpy();
+    let moved = false;
+    const controller = createEncounterController({
+      state, panel, data: { ...rawData, ...indexes }, random, onAdvanceTime() {},
+      async onRandomMove() { moved = true; },
+    });
+    await controller.showEncounter("253");
+    assert.equal(state.mochila.length, 0);
+    await panel.options[0].action();
+    assert.equal(moved, true);
+    assert.equal(state.exp, 4);
+    return state;
+  }
+
+  const low = await play(() => 0);
+  assert.deepEqual(low.mochila, [{ id: "lembas", tipo: "comida", cantidad: 2 }]);
+  assert.equal(low.equipado.bolsa, "Cinturón con bolsa");
+  assert.equal(low.equipado.daga, "Daga plateada (de Trancos)");
+  assert.equal(low.equipado.armadura, "Ninguna");
+  assert.equal(low.dinero.plata, 0);
+
+  const middle = await play(() => 0.5);
+  assert.deepEqual(middle.mochila, [
+    { id: "lembas", tipo: "comida", cantidad: 3 },
+    { id: "espada", tipo: "arma", cantidad: 1 },
+  ]);
+  assert.equal(middle.equipado.bolsa, "Cinturón con bolsa");
+  assert.equal(middle.equipado.daga, "Daga plateada (de Trancos)");
+
+  const high = await play(() => 0.99);
+  assert.equal(high.mochila.length, 4);
+  assert.equal(high.mochila.find(item => item.id === "lembas").cantidad, 5);
+  assert.equal(high.equipado.armadura, "Cota de Malla");
+  assert.equal(high.equipado.capa, "Capa de viaje");
+  assert.equal(high.dinero.plata, 3);
+  assert.equal(high.dinero.cobre, 12);
+});
 test("damage-roll encounters apply 2d6 damage before showing their choices", async () => {
   const rawData = await loadRepositoryGameData();
   const { indexes } = validateGameData(rawData);
