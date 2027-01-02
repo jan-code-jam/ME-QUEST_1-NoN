@@ -797,7 +797,6 @@ test("encounter conditions support compound groups and equipped objects", async 
     ],
   }, context), true);
 
-  state.equipado.daga = "Daga plateada de Trancos";
   assert.equal(evaluateCondition({
     tipo: "inventario", objeto_id: "daga_plateada", ubicacion: "equipado",
   }, context), true);
