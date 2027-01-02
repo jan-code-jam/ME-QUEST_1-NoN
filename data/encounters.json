@@ -1,255 +1,5 @@
 [
   {
-    "id": "tirada_1A",
-    "tipo": "tirada",
-    "titulo": "Bosque de Chet",
-    "tiempo": 0,
-    "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas.",
-    "habilidad": "General",
-    "rangos": [
-      {
-        "min": 2,
-        "max": 6,
-        "destino": "152",
-        "mensaje": "Te pierdes entre la maleza del Bosque de Chet."
-      },
-      {
-        "min": 7,
-        "max": 99,
-        "destino": "170",
-        "mensaje": "Encuentras el camino hacia el interior del bosque."
-      }
-    ],
-    "opciones": [],
-    "efectos": null,
-    "combate": null,
-    "tienda": null,
-    "destino_si_sin_rango": "mapa",
-    "instrucciones_originales": "Si exploras, tira dos dados y añade tu bonificación General: si obtienes 2-6, pasa al 152; si es 7-12, pasa al 170; de lo contrario, sigue adelante."
-  },
-  {
-    "id": "tirada_14D",
-    "tipo": "tirada",
-    "titulo": "Vigilancia del Puente del Brandivino",
-    "tiempo": 0,
-    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados).",
-    "habilidad": "Percepcion",
-    "rangos": [
-      {
-        "min": 2,
-        "max": 9,
-        "destino": "246",
-        "mensaje": "No consigues pasar inadvertido en el Puente del Brandivino."
-      },
-      {
-        "min": 10,
-        "max": 11,
-        "destino": "289",
-        "mensaje": "Tu vigilancia te permite descubrir algo sospechoso."
-      },
-      {
-        "min": 12,
-        "max": 99,
-        "destino": "mapa",
-        "mensaje": "No detectas ningún peligro y sigues adelante."
-      }
-    ],
-    "opciones": [],
-    "efectos": null,
-    "combate": null,
-    "tienda": null,
-    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246."
-  },
-  {
-    "id": "tirada_5D",
-    "tipo": "tirada",
-    "titulo": "Esconderse de los jinetes",
-    "tiempo": 0,
-    "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
-    "habilidad": "Pericia",
-    "rangos": [
-      {
-        "min": 2,
-        "max": 9,
-        "destino": "214",
-        "mensaje": "No consigues esconderte a tiempo."
-      },
-      {
-        "min": 10,
-        "max": 99,
-        "destino": "363",
-        "mensaje": "Encuentras un escondite y evitas que te descubran."
-      }
-    ],
-    "opciones": [],
-    "efectos": null,
-    "combate": null,
-    "tienda": null,
-    "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214."
-  },
-  {
-    "id": "tiempo_27H",
-    "tipo": "tiempo_limite",
-    "titulo": "Llegada a Alforzada (Tuckborough)",
-    "tiempo": 0,
-    "texto": "Compruebas cuánto tiempo ha transcurrido desde que saliste de Bree...",
-    "habilidad": null,
-    "rangos": [
-      {
-        "max_minutos_desde_inicio": 3340,
-        "destino": "233"
-      },
-      {
-        "max_minutos_desde_inicio": 4600,
-        "destino": "175"
-      },
-      {
-        "max_minutos_desde_inicio": 999999,
-        "destino": "299"
-      }
-    ],
-    "opciones": [],
-    "efectos": null,
-    "combate": null,
-    "tienda": null
-  },
-  {
-    "id": "104",
-    "tipo": "combate",
-    "titulo": "Ataque de un oso negro",
-    "tiempo": 10,
-    "texto": "Un estruendo a través de la maleza detrás de ti provoca una sacudida de puro miedo a través de tu cuerpo. Te volteas para enfrentarte a un gran oso negro que gruñe a la vez que se alza sobre sus patas traseras. Sacas un arma y te mantienes firme.",
-    "habilidad": null,
-    "rangos": [],
-    "opciones": [],
-    "efectos": null,
-    "combate": {
-      "enemigo_id": "oso_104",
-      "sorprendido": false,
-      "permite_huir": true,
-      "destino_victoria": "119",
-      "destino_derrota": "253"
-    },
-    "tienda": null
-  },
-  {
-    "id": "134",
-    "tipo": "decision",
-    "titulo": "El contacto en Archet",
-    "tiempo": 10,
-    "recompensa": {
-      "exp": 2
-    },
-    "texto": "Muestras tu daga a un Hobbit bien vestido con peludos pies bien cepillados y le cuentas lo de Trancos y la llegada de los Jinetes Negros. «Estás en grave peligro», dice. «Advertiré a toda la gente buena en el área. Aquí, sólo puedo ofrecerte esto. ¡Ahora vete!».",
-    "habilidad": null,
-    "rangos": [],
-    "opciones": [
-      {
-        "texto": "🧭 Seguir adelante",
-        "destino": "mapa"
-      }
-    ],
-    "efectos": {
-      "ganar_items": [
-        {
-          "id": "pipa",
-          "cantidad": 1
-        }
-      ],
-      "curar_dano": 0,
-      "mover_a": null
-    },
-    "combate": null,
-    "tienda": null
-  },
-  {
-    "id": "446",
-    "tipo": "tienda",
-    "titulo": "Tienda General de Bree",
-    "tiempo": 30,
-    "texto": "La Tienda General posee comida, bebida, armas y accesorios. Un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber.",
-    "habilidad": null,
-    "rangos": [],
-    "opciones": [
-      {
-        "texto": "🧭 Salir de la tienda y seguir adelante",
-        "destino": "mapa"
-      }
-    ],
-    "efectos": null,
-    "combate": null,
-    "tienda": {
-      "tienda_id": "tienda_446"
-    },
-    "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios; un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber. SIDRA (1/4 de galón) 1 pieza de cobre; COMIDA 2 piezas de cobre; DAGA 3 piezas de plata; ESCUDO 5 piezas de plata (¡ESPECIAL!); LANZA 3 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 40 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 2 piezas de cobre. El brusco propietario reúne rápidamente lo que deseas y toma tu dinero sin intercambiar una palabra. Anota lo que compres en tu Tarjeta de Identificación, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre). Luego, sigue adelante."
-  },
-  {
-    "id": "416",
-    "tipo": "tienda",
-    "titulo": "Tienda General de Surcos Blancos",
-    "tiempo": 45,
-    "texto": "La pequeña tienda general, propiedad de unos Hobbits y atendida por ellos, tiene de todo, desde tabaco para pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nada sobre tu apariencia o intenciones.",
-    "instrucciones_originales": "La pequeña tienda general, de propiedad y operada por Hobbits, tiene de todo, desde tabaco para fumar en pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nunca nada sobre tu apariencia o intenciones. Una lista de precios con pulcras y esmeradas letras cuelga en la pared detrás del mostrador: COMIDA 1 pieza de cobre; DAGA 4 piezas de plata; ESCUDO 6 piezas de plata; LANZA 6 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 30 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 1 pieza de cobre. El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
-    "opciones": [
-      {
-        "texto": "🧭 Salir de la tienda y seguir adelante",
-        "destino": "mapa"
-      }
-    ],
-    "tienda": {
-      "tienda_id": "tienda_416"
-    }
-  },
-  {
-    "id": "5H",
-    "tipo": "tirada_encadenada",
-    "titulo": "Desorientación entre los túmulos",
-    "tiempo": 0,
-    "texto": "",
-    "habilidad": null,
-    "tirada_inicial": {
-      "dados": 2,
-      "rangos": [
-        {
-          "min": 2,
-          "max": 4,
-          "resultado": {
-            "tipo": "ir_a_seccion",
-            "seccion": "304"
-          }
-        },
-        {
-          "min": 5,
-          "max": 12,
-          "resultado": {
-            "tipo": "ejecutar_tirada",
-            "tirada": "segunda_tirada"
-          }
-        }
-      ]
-    },
-    "segunda_tirada": {
-      "dados": 2,
-      "habilidad": "General",
-      "rangos": [
-        {
-          "min": 2,
-          "max": 7,
-          "resultado": {
-            "tipo": "movimiento_aleatorio"
-          }
-        },
-        {
-          "min": 8,
-          "max": 99,
-          "resultado": {
-            "tipo": "continuar"
-          }
-        }
-      ]
-    }
-  },
-  {
     "id": "103",
     "tipo": "tirada",
     "titulo": "La puerta del túmulo",
@@ -275,6 +25,25 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Tira dos dados y agrega tu bonificación de Pericia: si es 8 o más, pasa al 105, de lo contrario, sigue adelante."
+  },
+  {
+    "id": "104",
+    "tipo": "combate",
+    "titulo": "Ataque de un oso negro",
+    "tiempo": 10,
+    "texto": "Un estruendo a través de la maleza detrás de ti provoca una sacudida de puro miedo a través de tu cuerpo. Te volteas para enfrentarte a un gran oso negro que gruñe a la vez que se alza sobre sus patas traseras. Sacas un arma y te mantienes firme.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": {
+      "enemigo_id": "oso_104",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "119",
+      "destino_derrota": "253"
+    },
+    "tienda": null
   },
   {
     "id": "105",
@@ -486,25 +255,6 @@
     "instrucciones_originales": "Te paras sobre el hombre sangrante, casi lamentas haberlo lastimado después de que te ayudó a salir del pozo. Pero su acción exigió una dura y firme respuesta. Sigue adelante."
   },
   {
-    "id": "119",
-    "tipo": "decision",
-    "titulo": "El oso se retira",
-    "tiempo": 5,
-    "recompensa": {
-      "exp": 2
-    },
-    "texto": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido.",
-    "habilidad": null,
-    "rangos": [],
-    "opciones": [
-      {
-        "texto": "🧭 Seguir adelante",
-        "destino": "mapa"
-      }
-    ],
-    "instrucciones_originales": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido. Sigue adelante."
-  },
-  {
     "id": "117",
     "tipo": "combate",
     "titulo": "Ataque por sorpresa al hombre",
@@ -525,6 +275,25 @@
       "destino_derrota": "124"
     },
     "instrucciones_originales": "Aumenta tu PACC en +2 para el primer asalto. (HOMBRE: PACC: 1 PD: 0 PR: 26). Si ganas la pelea, pasa al 125. Si pierdes la pelea, pasa al 124."
+  },
+  {
+    "id": "119",
+    "tipo": "decision",
+    "titulo": "El oso se retira",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido. Sigue adelante."
   },
   {
     "id": "123",
@@ -659,6 +428,36 @@
       }
     ],
     "instrucciones_originales": "Observas mientras el hombre revuelve grandes pilas de papeles. Finalmente, toma un pergamino y lo lee con avidez. Sin darse cuenta de tu presencia, camina hacia el rincón más alejado de la habitación y comienza a excavar en una piedra en la pared a un metro del suelo. Observas cómo golpea el mortero polvoriento y suelta la piedra, que cae al suelo con un ruido sordo. De la pared saca un pequeño cofre cerrado y lo coloca en el suelo delante de él. Rompe la cerradura, abre la tapa y grita de placer. Lo ves hacer malabares con joyas, un collar, dos dagas relucientes con piedras preciosas y una docena de piezas de plata. Luego se pone de pie, llena la bolsa que lleva en la cintura con el botín y camina hacia la puerta que se oculta detrás de él. Si atacas al hombre, pasa al 117. Si permaneces oculto y lo observas más, pasa al 113."
+  },
+  {
+    "id": "134",
+    "tipo": "decision",
+    "titulo": "El contacto en Archet",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Muestras tu daga a un Hobbit bien vestido con peludos pies bien cepillados y le cuentas lo de Trancos y la llegada de los Jinetes Negros. «Estás en grave peligro», dice. «Advertiré a toda la gente buena en el área. Aquí, sólo puedo ofrecerte esto. ¡Ahora vete!».",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "ganar_items": [
+        {
+          "id": "pipa",
+          "cantidad": 1
+        }
+      ],
+      "curar_dano": 0,
+      "mover_a": null
+    },
+    "combate": null,
+    "tienda": null
   },
   {
     "id": "136",
@@ -940,5 +739,227 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Te acercas a las ruinas con cautela. Hace mucho tiempo, el castillo debió haber pertenecido a un gran señor. El desmoronamiento de los escalones de mármol hasta la entrada principal se numera por treinta. Cuando investigas para abrir la enorme puerta de roble, sientes una sacudida de miedo que te atraviesa. Tira dos dados y añade tu bonificación de Pericia: si está entre 2-4, pasa al 268; si es de 5-12, pasa al 123."
+  },
+  {
+    "id": "161",
+    "tipo": "decision",
+    "titulo": "El monje del carro",
+    "tiempo": 20,
+    "texto": "Después de llamarlo, el monje te saluda y te invita a subir a bordo de su carro. Lleva sandalias de cuero gastadas y túnicas de tela marrón. Tras unos minutos tranquilos, comienza a hacerte preguntas minuciosas: de dónde vienes, qué te lleva a esta parte del país y a quién sirves. Empiezas a sospechar. Al monje no le gustan tus respuestas, que no le dicen nada. Justo cuando ves un amuleto colgando de su cuello, alcanza algo debajo del asiento del carro, quizás un arma.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra el monje",
+        "destino": "217"
+      },
+      {
+        "texto": "🏃 Intentar huir",
+        "destino": "mapa",
+        "condicion": "huida_exitosa"
+      }
+    ],
+    "instrucciones_originales": "Después de llamarlo, el monje te saluda y te invita a subir a bordo de su carro. Lleva sandalias de cuero gastadas y túnicas de tela marrón. Después de unos minutos tranquilos, comienza a hacer preguntas minuciosas: ¿De dónde eres? ¿Qué te lleva a esta parte del país? ¿A quién sirves? Empiezas a sospechar. Al monje no le gustan tus respuestas, que no le dicen nada, y justo cuando ves un amuleto colgando alrededor de su cuello, él alcanza debajo del asiento del carro, quizás agarrando un arma. Si luchas contra el monje, pasa al 217. Si logras huir con éxito, sigue adelante."
+  },
+  {
+    "id": "416",
+    "tipo": "tienda",
+    "titulo": "Tienda General de Surcos Blancos",
+    "tiempo": 45,
+    "texto": "La pequeña tienda general, propiedad de unos Hobbits y atendida por ellos, tiene de todo, desde tabaco para pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nada sobre tu apariencia o intenciones.",
+    "instrucciones_originales": "La pequeña tienda general, de propiedad y operada por Hobbits, tiene de todo, desde tabaco para fumar en pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nunca nada sobre tu apariencia o intenciones. Una lista de precios con pulcras y esmeradas letras cuelga en la pared detrás del mostrador: COMIDA 1 pieza de cobre; DAGA 4 piezas de plata; ESCUDO 6 piezas de plata; LANZA 6 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 30 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 1 pieza de cobre. El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "🧭 Salir de la tienda y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "tienda": {
+      "tienda_id": "tienda_416"
+    }
+  },
+  {
+    "id": "446",
+    "tipo": "tienda",
+    "titulo": "Tienda General de Bree",
+    "tiempo": 30,
+    "texto": "La Tienda General posee comida, bebida, armas y accesorios. Un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Salir de la tienda y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": {
+      "tienda_id": "tienda_446"
+    },
+    "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios; un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber. SIDRA (1/4 de galón) 1 pieza de cobre; COMIDA 2 piezas de cobre; DAGA 3 piezas de plata; ESCUDO 5 piezas de plata (¡ESPECIAL!); LANZA 3 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 40 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 2 piezas de cobre. El brusco propietario reúne rápidamente lo que deseas y toma tu dinero sin intercambiar una palabra. Anota lo que compres en tu Tarjeta de Identificación, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre). Luego, sigue adelante."
+  },
+  {
+    "id": "5H",
+    "tipo": "tirada_encadenada",
+    "titulo": "Desorientación entre los túmulos",
+    "tiempo": 0,
+    "texto": "",
+    "habilidad": null,
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "304"
+          }
+        },
+        {
+          "min": 5,
+          "max": 12,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "segunda_tirada"
+          }
+        }
+      ]
+    },
+    "segunda_tirada": {
+      "dados": 2,
+      "habilidad": "General",
+      "rangos": [
+        {
+          "min": 2,
+          "max": 7,
+          "resultado": {
+            "tipo": "movimiento_aleatorio"
+          }
+        },
+        {
+          "min": 8,
+          "max": 99,
+          "resultado": {
+            "tipo": "continuar"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "tiempo_27H",
+    "tipo": "tiempo_limite",
+    "titulo": "Llegada a Alforzada (Tuckborough)",
+    "tiempo": 0,
+    "texto": "Compruebas cuánto tiempo ha transcurrido desde que saliste de Bree...",
+    "habilidad": null,
+    "rangos": [
+      {
+        "max_minutos_desde_inicio": 3340,
+        "destino": "233"
+      },
+      {
+        "max_minutos_desde_inicio": 4600,
+        "destino": "175"
+      },
+      {
+        "max_minutos_desde_inicio": 999999,
+        "destino": "299"
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null
+  },
+  {
+    "id": "tirada_14D",
+    "tipo": "tirada",
+    "titulo": "Vigilancia del Puente del Brandivino",
+    "tiempo": 0,
+    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados).",
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "246",
+        "mensaje": "No consigues pasar inadvertido en el Puente del Brandivino."
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "destino": "289",
+        "mensaje": "Tu vigilancia te permite descubrir algo sospechoso."
+      },
+      {
+        "min": 12,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "No detectas ningún peligro y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246."
+  },
+  {
+    "id": "tirada_1A",
+    "tipo": "tirada",
+    "titulo": "Bosque de Chet",
+    "tiempo": 0,
+    "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "152",
+        "mensaje": "Te pierdes entre la maleza del Bosque de Chet."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "170",
+        "mensaje": "Encuentras el camino hacia el interior del bosque."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "destino_si_sin_rango": "mapa",
+    "instrucciones_originales": "Si exploras, tira dos dados y añade tu bonificación General: si obtienes 2-6, pasa al 152; si es 7-12, pasa al 170; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "tirada_5D",
+    "tipo": "tirada",
+    "titulo": "Esconderse de los jinetes",
+    "tiempo": 0,
+    "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "214",
+        "mensaje": "No consigues esconderte a tiempo."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "363",
+        "mensaje": "Encuentras un escondite y evitas que te descubran."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214."
   }
 ]
