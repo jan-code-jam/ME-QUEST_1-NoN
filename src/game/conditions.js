@@ -1,3 +1,5 @@
+import { coordTexto } from "../map/coordinates.js";
+
 const STATE_FIELDS = new Set([
   "danoSufrido",
   "resistenciaMax",
@@ -60,8 +62,6 @@ export function evaluateCondition(condition, { state, data, completedEncounters 
           : false;
       }
       if (condition.tipo_terreno) {
-        const { coordTexto } = data.coordinateHelpers || {};
-        if (typeof coordTexto !== "function") return false;
         const location = data.mapByCoord?.get(coordTexto(state.col, state.row));
         return location?.tipo === condition.tipo_terreno;
       }
