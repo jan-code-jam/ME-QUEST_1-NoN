@@ -762,6 +762,30 @@
     "instrucciones_originales": "Después de llamarlo, el monje te saluda y te invita a subir a bordo de su carro. Lleva sandalias de cuero gastadas y túnicas de tela marrón. Después de unos minutos tranquilos, comienza a hacer preguntas minuciosas: ¿De dónde eres? ¿Qué te lleva a esta parte del país? ¿A quién sirves? Empiezas a sospechar. Al monje no le gustan tus respuestas, que no le dicen nada, y justo cuando ves un amuleto colgando alrededor de su cuello, él alcanza debajo del asiento del carro, quizás agarrando un arma. Si luchas contra el monje, pasa al 217. Si logras huir con éxito, sigue adelante."
   },
   {
+    "id": "162",
+    "tipo": "tiempo_limite",
+    "titulo": "Llegada a Delagua",
+    "tiempo": 15,
+    "texto": "Mirando por encima de un seto bajo y aprovechando su cobertura, puedes ver Delagua.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "max_minutos_desde_inicio": 3240,
+        "destino": "333"
+      },
+      {
+        "max_minutos_desde_inicio": 4400,
+        "destino": "171"
+      },
+      {
+        "max_minutos_desde_inicio": 999999,
+        "destino": "424"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Mirando por encima de un seto de baja altura, aprovechando su cobertura, puedes ver Delagua. Si tu viaje te ha tomado menos de 2 días y 360 minutos, pasa al 333. (Elige esta opción si juegas con las reglas del Sistema Básico). Si tu tiempo de viaje es inferior a 3 días y 80 minutos, pasa al 171. Si tu tiempo de viaje excede los 3 días y 80 minutos, pasa al 424."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
