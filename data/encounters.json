@@ -6370,5 +6370,492 @@
       }
     ],
     "instrucciones_originales": "Gritas por lo que parecen horas, pero nadie viene a ayudarte. Pasa al 377."
+  },
+  {
+    "id": "391",
+    "tipo": "tirada",
+    "titulo": "Pedir ayuda para advertir a Cepeda",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te diriges a un amable Hobbit que está cerca y le pides ayuda para advertir a Cepeda de la llegada de los Jinetes Negros.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 3,
+        "destino": "324",
+        "mensaje": "No consigues convencer al Hobbit de que te ayude."
+      },
+      {
+        "min": 4,
+        "max": 99,
+        "destino": "330",
+        "mensaje": "Consigues que el Hobbit te ayude a dar la voz de alarma."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Inclinas la cabeza a otro amable hobbit que está cerca y le pides ayuda para advertir a Cepeda de la llegada de los Jinetes Negros. Tira dos dados y añade tu bonificación de Percepción: si es un 2 o un 3, pasa al 324; si es 4 o más, pasa al 330."
+  },
+  {
+    "id": "392",
+    "tipo": "tirada",
+    "titulo": "Los Hobbits te apresan",
+    "tiempo": 90,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Los Hobbits enfurecidos te dejan sin sentido. Cuando recuperas parcialmente la conciencia, tienes las manos atadas. Se apoderan de tus pertenencias y te llevan a un grupo de agujeros Hobbit. Mientras te empujan hacia la puerta de una gran vivienda subterránea, insistes en que estás en una misión urgente y adviertes de la llegada de los Jinetes Negros. El grupo se detiene a escucharte.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "359",
+        "mensaje": "No consigues convencerlos; te llevan al sótano."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "375",
+        "mensaje": "Consigues que crean tu historia y acepten liberarte."
+      }
+    ],
+    "opciones": [],
+    "efectos": {
+      "perder_todas_las_pertenencias": true
+    },
+    "instrucciones_originales": "Los enfurecidos Hobbits te dejan sin sentido. Recuperas parcialmente la conciencia mientras te atan las manos con una cuerda. “¡Llevadlo a mi smial y encerradlo en el sótano!”. Grita un hobbit bien vestido. Se apoderan de tus pertenencias y te llevan a una congregación de madrigueras Hobbit, ignorando tus ruegos de comprensión. “¡Estoy en una misión urgente!”, suplicas sollozando mientras te empujan hacia la puerta redonda de un gran agujero hobbit. “¡Vienen los Jinetes Negros!”, gritas. “¡Trancos me envió!”. El grupo se detiene en la puerta. Tira dos dados y añade tu bonificación de Percepción: si es menos de 10, pasa al 359; si obtienes 10 o más, pasa al 375."
+  },
+  {
+    "id": "393",
+    "tipo": "decision",
+    "titulo": "Los Hobbits te acusan de matar al barquero",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 13
+    },
+    "texto": "El hombre yace sangrando a tus pies. Desde el bosque llegan gritos: «¡Ha matado al barquero! ¡Atrაპadlo!». Media docena de Hobbits aparece entre los árboles y arbustos, blandiendo garrotes y lanzas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra los Hobbits",
+        "destino": "384"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "367"
+      }
+    ],
+    "instrucciones_originales": "El hombre yace sangrando a tus pies. Del bosque llegan los gritos de un grupo de hobbits: “¡Ha matado al barquero! ¡Atrapadlo!”. Media docena de medianos emergen de detrás de árboles y arbustos, blandiendo garrotes y lanzas. Si luchas contra los Hobbits, pasa al 384. Si huyes, pasa al 367."
+  },
+  {
+    "id": "394",
+    "tipo": "combate",
+    "titulo": "Combate contra el falso barquero",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Mientras sacas tu arma, el hombre se abalanza sobre ti con el garrote levantado. Consigues esquivarlo y entablas combate.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "ferryman_394",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "393",
+      "destino_derrota": "118"
+    },
+    "instrucciones_originales": "Mientras sacas tu arma, el hombre se precipita hacia ti con su garrote levantado. Lo esquivas como puedes y entablas combate contra el hombre. (BARQUERO: PACC: -1 PD: 0 PR: 28). Si ganas el combate, pasa al 393. Si pierdes el combate, pasa al 118."
+  },
+  {
+    "id": "395",
+    "tipo": "decision",
+    "titulo": "Escapas del troll de la cueva",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Corres por tu vida hacia la luz de la entrada de la cueva, con el Troll avanzando pesadamente detrás de ti. Una última mirada confirma que has conseguido dejar atrás al gigante de pies lentos.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Corres por tu vida hacia la luz que ilumina la entrada de la cueva, con el Troll avanzando pesadamente detrás de ti. Una última mirada confirma que has superado al gigante de pies lentos. Sigue adelante."
+  },
+  {
+    "id": "396",
+    "tipo": "decision",
+    "titulo": "Escapas por la ventana",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Consigues liberar una mano, aflojas el nudo y liberas la otra. Saltas rápidamente por la ventana y sales al exterior, atento por si aparece algún guardia. No hay ninguno.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Avanzar en una dirección aleatoria",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Logras liberar una mano, aflojando el nudo y luego la otra. Rápidamente saltas hacia la ventana y te arrastras fuera, manteniéndote ojo avizor en busca de un posible guardia. No hay ninguno. Avanza en una dirección aleatoria."
+  },
+  {
+    "id": "397",
+    "tipo": "tirada",
+    "titulo": "Huir del Jinete Negro",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te das la vuelta y sales corriendo. El Jinete te persigue y los cascos de su caballo negro golpean el suelo detrás de ti.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "350",
+        "mensaje": "El Jinete Negro te alcanza."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "340",
+        "mensaje": "Consigues escapar del Jinete Negro."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Te das la vuelta y sales corriendo, el jinete te persigue, los cascos del negro corcel golpean el suelo detrás de ti. Tira dos dados y añade tu bonificación de Huida: si es menos de 9, pasa al 350; si es 9 o más, pasa al 340."
+  },
+  {
+    "id": "398",
+    "tipo": "decision",
+    "titulo": "Los Hobbits huyen",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 20
+    },
+    "texto": "Los Hobbits que siguen en pie huyen, pidiendo ayuda a gritos.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Los Hobbits no caídos a tus pies huyen, clamando a gritos en busca de ayuda. Sigue adelante."
+  },
+  {
+    "id": "399",
+    "tipo": "decision",
+    "titulo": "Un seto entre los robledales",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Vagas por el bosque hasta encontrar un seto que serpentea entre profundos rodales de robles y olmos. Lo trepas y continúas tu camino.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Vagas por el bosque y te encuentras con un seto que serpentea por los profundos rodales de robles y olmos. Te arrastras sobre el seto y sigues adelante."
+  },
+  {
+    "id": "400",
+    "tipo": "decision",
+    "titulo": "No alcanzas la raíz del árbol",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "¡No puedes alcanzar la raíz del árbol! Debes probar otra cosa, y deprisa.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Pedir ayuda",
+        "destino": "390"
+      },
+      {
+        "texto": "↩️ Intentar otra cosa",
+        "destino": "320"
+      }
+    ],
+    "instrucciones_originales": "¡No puedes alcanzar la raíz del árbol! ¡Debes probar otra cosa! ¡Rápido! Si deseas pedir ayuda, pasa al 390. De lo contrario, pasa al 320."
+  },
+  {
+    "id": "401",
+    "tipo": "decision",
+    "titulo": "Huyes de las ardillas rabiosas",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Huyes a ciegas, intimidado por las pequeñas bestias rabiosas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "condiciones": [
+      {
+        "si": "dano_sufrido_mayor_que_cero",
+        "destino": "356"
+      }
+    ],
+    "instrucciones_originales": "Huyes a ciegas, intimidado por las pequeñas bestias rabiosas. Si sufriste algún daño, pasa al 356; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "402",
+    "tipo": "decision",
+    "titulo": "Los salteadores rechazan hablar",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Intentas convencer a los dos salteadores de que no te roben. «Mira, seamos amigos», dices. Pero te apremian con las armas desenfundadas: no quieren dialogar.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Enfrentarte a los salteadores",
+        "destino": "272"
+      }
+    ],
+    "efectos": {
+      "siguiente_combate_sorpresa": true
+    },
+    "instrucciones_originales": "Intentas convencer a los dos salteadores de que no te roben. “Mira, seamos amigos”, dices. Te apuran con las armas desenfundadas. No quieren dialogar. Pasa al 272 y has sido sorprendido para este combate."
+  },
+  {
+    "id": "403",
+    "tipo": "decision",
+    "titulo": "Otro rugido en el bosque",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Otro rugido resuena por el bosque.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar más",
+        "destino": "180"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Otro rugido resuena por el bosque. Si exploras más, pasa al 180; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "404",
+    "tipo": "tirada",
+    "titulo": "Huir del troll hacia la entrada de la cueva",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Te das la vuelta y corres hacia la entrada de la cueva, con el imponente Troll tronando detrás de ti.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "388",
+        "mensaje": "El Troll te alcanza y debes enfrentarte a él."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "395",
+        "mensaje": "Consigues escapar del Troll."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Te giras y corres hacia la entrada de la cueva, con el imponente Troll tronando detrás de ti. Tira dos dados y añade tu bonificación de Huida: si es menor de 6, pasa al 388; si es 6 o más, pasa al 395."
+  },
+  {
+    "id": "405",
+    "tipo": "decision",
+    "titulo": "Llegada a la ciudad de Scary",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Junto al camino hay un letrero sucio y deteriorado que dice «SCARY». Te preguntas qué fortuna —buena o mala— te ha llevado a esta inquietante ciudad. Las pocas personas con las que te cruzas te miran como si fueras un espía o un gran gusano con extremidades.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Advertir o explorar la ciudad",
+        "destino": "216"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "SCARY, se lee en el sucio y estropeado letrero junto al camino. Te preguntas qué fortuna — buena o mala — te ha traído a esta ciudad tan inquietante. Las pocas personas que te encuentras te miran como si fueras un espía o un gran gusano con extremidades. Si intentas advertir o explorar la ciudad de Scary, pasa al 216; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "406",
+    "tipo": "decision",
+    "titulo": "Grainfoot acepta dar la alarma",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 23
+    },
+    "texto": "Grainfoot se muestra muy alterado. «Te ayudaré», dice. «Puedes contar con nosotros. Comenzaremos a correr la voz de inmediato». Al salir de la ciudad escuchas las llamadas de alarma. Has conseguido advertir a Los Ranales.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_los_ranales": true
+    },
+    "instrucciones_originales": "Grainfoot entra en un estado de agitación. “Te ayudaré”, dice. “Puedes contar con nosotros. Comenzaremos a correr la voz de inmediato”. Al salir de la ciudad escuchas las llamadas de alarma. Has advertido con éxito a Los Ranales. Sigue adelante."
+  },
+  {
+    "id": "407",
+    "tipo": "decision",
+    "titulo": "Pies Ligeros rechaza tu advertencia",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Pies Ligeros frunce el ceño. «¡Traes noticias inquietantes que no puedo creer! ¡Debo pedirte que abandones nuestro hermoso pueblo antes de que molestes a mis parientes!». Se marcha murmurando. No has conseguido advertir a Delagua.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🏘️ Entrar en Hobbiton",
+        "destino": "151"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Pies Ligeros frunce el ceño y dice: “¡Traes noticias inquietantes que no puedo creer! ¡Debo pedirte que abandones nuestro hermoso pueblo antes de que molestes a mis parientes!”. Se va, murmurando para sí mismo. ¡No logras advertir a Delagua! Para entrar en la cercana ciudad de Hobbiton, pasa al 151; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "408",
+    "tipo": "tirada_encadenada",
+    "titulo": "Resistir el impulso de saquear la tumba",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Una necesidad abrumadora de saquear una tumba cercana se apodera de ti. Te imaginas inmensamente rico, cubierto de joyas y sentado sobre un montón de piezas de oro. Intentas resistirte a ese impulso temerario.",
+    "habilidad": "Mágica",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "430",
+        "mensaje": "Cedes al impulso y te diriges hacia la tumba."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "decision_408",
+        "mensaje": "Resistes el impulso. Aún puedes decidir si exploras la tumba."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Una abrumadora necesidad de saquear una tumba cercana te golpea. Te imaginas inmensamente rico, colmado de joyas y sentado sobre un montón de piezas de oro. Intentas resistirte a este temerario impulso. Tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si obtienes de 8-12, si quieres, puedes explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "decision_408",
+    "tipo": "decision",
+    "titulo": "Decidir si explorar la tumba",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Has resistido el impulso mágico. Ahora puedes decidir si quieres explorar la tumba.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la tumba",
+        "destino": "430"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si obtienes de 8-12: si quieres, puedes explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "409",
+    "tipo": "decision",
+    "titulo": "Took acepta advertir a Casa del Bosque",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 20
+    },
+    "texto": "Took cree tu historia y promete comunicar a las demás Cuadernas el peligro que amenaza a todos los habitantes de la Comarca. Has conseguido advertir a Casa del Bosque.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_casa_del_bosque": true
+    },
+    "instrucciones_originales": "Took cree tu historia y promete comunicarle a las demás Cuadernas el peligro que se cierne sobre todos los habitantes de la Comarca. Anota en tu Tarjeta de Identificación del Personaje que lograste advertir a Casa del Bosque y anota el tiempo. Sigue adelante."
+  },
+  {
+    "id": "410",
+    "tipo": "decision",
+    "titulo": "Llegada a Cepeda",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un gran letrero junto al camino anuncia: «BIENVENIDO A CEPEDA». Debes advertir a los Hobbits cuanto antes. Una corriente de agua fresca y azul parece invitarte a descansar, pero te apresuras a buscar a alguien de confianza.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a los habitantes de Cepeda",
+        "destino": "222"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDO A CEPEDA, se puede leer en un gran letrero a la orilla del camino. ¡Debes advertir a los Hobbits de inmediato! Una fresca y azul corriente de agua parece tentarte a tomar un descanso, pero te apresuras a advertir a alguien digno de confianza. Si intentas advertir a los habitantes de Cepeda, pasa al 222; de lo contrario, sigue adelante."
   }
 ]
