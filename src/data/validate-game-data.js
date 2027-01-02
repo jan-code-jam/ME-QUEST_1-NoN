@@ -179,6 +179,10 @@ export function validateGameData(data) {
             assert(typeof range.resultado.tirada === "string" && encounter[range.resultado.tirada],
               `${path} referencia una tirada inexistente.`);
             if (!pending.includes(range.resultado.tirada)) pending.push(range.resultado.tirada);
+            if (range.resultado.danio_sufrido_aumentar !== undefined) {
+              assertFinite(range.resultado.danio_sufrido_aumentar, `${path}.resultado.danio_sufrido_aumentar`);
+              assert(range.resultado.danio_sufrido_aumentar >= 0, `${path}.resultado.danio_sufrido_aumentar no puede ser negativo.`);
+            }
           } else if (range.resultado.tipo === "recuperar_pertenencias") {
             assert(range.resultado.todo === true || Number.isInteger(range.resultado.comidas),
               `${path} debe indicar las comidas recuperadas o todo: true.`);
