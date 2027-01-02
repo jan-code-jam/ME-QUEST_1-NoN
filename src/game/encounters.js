@@ -183,6 +183,7 @@ export function createEncounterController({
       return;
     }
 
+    panel.setCombatLog();
     panel.setNarrative(
       encounter.titulo,
       additionalText ? `${encounter.texto}\\n\\n${additionalText}` : encounter.texto,
@@ -477,10 +478,10 @@ export function createEncounterController({
         await panel.presentModal?.({ icon: "⚔️" });
       } else {
         completeEncounter(encounter);
-        await showCombatResult(destinations.destino_victoria, result.message);
+        await showCombatResult(destinations.destino_victoria, `${result.log}\\n\\n${result.message}`);
       }
     } else if (result.outcome === "defeat") {
-      await showCombatResult(destinations.destino_derrota, result.message);
+      await showCombatResult(destinations.destino_derrota, `${result.log}\\n\\n${result.message}`);
     } else if (result.outcome === "continue") {
       panel.clearOptions();
       panel.addOption(`⚔️ Continuar luchando contra ${enemy.nombre}`, () =>
@@ -488,7 +489,7 @@ export function createEncounterController({
       );
       await panel.presentModal?.({ icon: "⚔️" });
     } else if (result.outcome === "escape") {
-      await returnToMap(result.message);
+      await returnToMap(`${result.log}\\n\\n${result.message}`);
     }
   }
 
