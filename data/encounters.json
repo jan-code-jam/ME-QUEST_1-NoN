@@ -10,12 +10,14 @@
       {
         "min": 2,
         "max": 6,
-        "destino": "152"
+        "destino": "152",
+        "mensaje": "Te pierdes entre la maleza del Bosque de Chet."
       },
       {
         "min": 7,
         "max": 99,
-        "destino": "170"
+        "destino": "170",
+        "mensaje": "Encuentras el camino hacia el interior del bosque."
       }
     ],
     "opciones": [],
@@ -36,17 +38,20 @@
       {
         "min": 2,
         "max": 9,
-        "destino": "246"
+        "destino": "246",
+        "mensaje": "No consigues pasar inadvertido en el Puente del Brandivino."
       },
       {
         "min": 10,
         "max": 11,
-        "destino": "289"
+        "destino": "289",
+        "mensaje": "Tu vigilancia te permite descubrir algo sospechoso."
       },
       {
         "min": 12,
         "max": 99,
-        "destino": "mapa"
+        "destino": "mapa",
+        "mensaje": "No detectas ningún peligro y sigues adelante."
       }
     ],
     "opciones": [],
@@ -66,12 +71,14 @@
       {
         "min": 2,
         "max": 9,
-        "destino": "214"
+        "destino": "214",
+        "mensaje": "No consigues esconderte a tiempo."
       },
       {
         "min": 10,
         "max": 99,
-        "destino": "363"
+        "destino": "363",
+        "mensaje": "Encuentras un escondite y evitas que te descubran."
       }
     ],
     "opciones": [],
@@ -160,7 +167,7 @@
     "tipo": "tienda",
     "titulo": "Tienda General de Bree",
     "tiempo": 30,
-    "texto": "La Tienda General posee comida, bebida, armas y accesorios. (1 pieza de plata = 100 piezas de cobre).",
+    "texto": "La Tienda General posee comida, bebida, armas y accesorios.",
     "habilidad": null,
     "rangos": [],
     "opciones": [
@@ -173,7 +180,8 @@
     "combate": null,
     "tienda": {
       "tienda_id": "tienda_446"
-    }
+    },
+    "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios. (1 pieza de plata = 100 piezas de cobre). El tendero reúne tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. Luego, sigue adelante."
   },
   {
     "id": "416",
