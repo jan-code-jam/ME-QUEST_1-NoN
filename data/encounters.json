@@ -1094,7 +1094,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Al principio fracasas, pero sigues intentándolo. Justo antes del amanecer, intentas nuevamente liberarte. Tira dos dados y añade tu bonificación de Pericia: si es menos de 5, pasa al 240; si 5 o más, pasa al 168."
+    "instrucciones_originales": "Al principio fracasas, pero sigues intentándolo. Justo antes del amanecer, intentas nuevamente liberarte. Tira dos dados y añade tu bonificación de Pericia: si es menos de 5, pasa al 240; si 5 o más, pasa al 168.",
+    "texto": "Al principio fracasas, pero sigues intentándolo. Justo antes del amanecer, intentas nuevamente liberarte."
   },
   {
     "id": "180",
@@ -1573,16 +1574,16 @@
     "habilidad": "Huida",
     "rangos": [
       {
-        "min": 6,
-        "max": 99,
-        "destino": "mapa",
-        "mensaje": "Consigues escapar antes de que los demás orcos te alcancen."
-      },
-      {
         "min": 2,
         "max": 5,
         "destino": "197",
         "mensaje": "No consigues escapar y el orco te alcanza."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues escapar antes de que los demás orcos te alcancen."
       }
     ],
     "opciones": [],
