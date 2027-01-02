@@ -78,7 +78,14 @@ export function validateGameData(data) {
       const optionPath = `${path}[${index}]`;
       assert(typeof option.texto === "string", `${optionPath}.texto debe ser texto.`);
       validateDestination(option.destino, `${optionPath}.destino`);
-      if (option.condicion !== undefined) validateCondition(option.condicion, `${optionPath}.condicion`);
+      if (option.condicion !== undefined) {
+        if (typeof option.condicion === "string") {
+          assert(["huida_exitosa", "espacio_adyacente_con_agua"].includes(option.condicion),
+            `${optionPath}.condicion usa una condición heredada desconocida.`);
+        } else {
+          validateCondition(option.condicion, `${optionPath}.condicion`);
+        }
+      }
     });
   }
 
