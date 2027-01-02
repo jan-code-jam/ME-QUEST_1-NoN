@@ -1309,7 +1309,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "El limpio y verde sendero en el bosque, bordeado por el mágico matorral que lo despeja, parece llamarte. Un arroyo burbujeante acompaña al camino en cada curva y recodo. Tira dos dados: si obtienes de 2-3, pasa al 348; si es de 4-6, sigue adelante; si es de 7-12, pasa al 128."
+    "instrucciones_originales": "El limpio y verde sendero en el bosque, bordeado por el mágico matorral que lo despeja, parece llamarte. Un arroyo burbujeante acompaña al camino en cada curva y recodo. Tira dos dados: si obtienes de 2-3, pasa al 348; si es de 4-6, sigue adelante; si es de 7-12, pasa al 128.",
+    "texto": "El limpio y verde sendero en el bosque, bordeado por el mágico matorral que lo despeja, parece llamarte. Un arroyo burbujeante acompaña al camino en cada curva y recodo."
   },
   {
     "id": "190",
@@ -2229,7 +2230,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Te sientes somnoliento y experimentas la tentación de acostarte. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 292; si obtienes 8 o más, sigue adelante."
+    "instrucciones_originales": "Te sientes somnoliento y experimentas la tentación de acostarte. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 292; si obtienes 8 o más, sigue adelante.",
+    "texto": "Te sientes somnoliento y experimentas la tentación de acostarte."
   },
   {
     "id": "232",
@@ -2461,7 +2463,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "El Hobbit te mira sospechosamente, tira dos dados y añade tu bonificación de Percepción: si es menos de 6, pasa al 227; si es 6 o más, pasa al 341."
+    "instrucciones_originales": "El Hobbit te mira sospechosamente, tira dos dados y añade tu bonificación de Percepción: si es menos de 6, pasa al 227; si es 6 o más, pasa al 341.",
+    "texto": "El Hobbit te mira sospechosamente."
   },
   {
     "id": "242",
@@ -3015,7 +3018,7 @@
   },
   {
     "id": "268",
-    "tipo": "tirada",
+    "tipo": "tirada_dano",
     "titulo": "Herido por un dardo en el castillo",
     "tiempo": 5,
     "texto": "Un dardo de acero te golpea en el cuello. Lo agarras; el torrente de sangre bombea a través de tus dedos. ¡Debes detener el flujo! Te rasgas la túnica y envuelves un pedazo alrededor de la herida.",
@@ -3382,7 +3385,7 @@
   },
   {
     "id": "284",
-    "tipo": "tirada",
+    "tipo": "tirada_dano",
     "titulo": "Liberarse del Viejo Sauce",
     "tiempo": 60,
     "texto": "Te despiertas sobresaltado y luchas por liberarte de la raíz del sauce que te estrangula. Te las arreglas para escapar de su mortal agarre, aunque te duele mucho la garganta. Lanzas un último puñetazo de pura rabia contra el sauce antes de apresurarte.",
@@ -4406,7 +4409,8 @@
       "destino_derrota": "362",
       "debe_derrotar_primer_enemigo_antes_de_huir": true
     },
-    "instrucciones_originales": "TROLL #1: PACC 2, PD 0, PR 28. TROLL #2: PACC 3, PD -1, PR 26. TROLL #3: PACC 4, PD -2, PR 31. Debes vencer al primer Troll antes de intentar huir. Si ganas el combate, pasa al 355. Si pierdes el combate, pasa al 362."
+    "instrucciones_originales": "TROLL #1: PACC 2, PD 0, PR 28. TROLL #2: PACC 3, PD -1, PR 26. TROLL #3: PACC 4, PD -2, PR 31. Debes vencer al primer Troll antes de intentar huir. Si ganas el combate, pasa al 355. Si pierdes el combate, pasa al 362.",
+    "texto": "Te enfrentas a los tres Trolls."
   },
   {
     "id": "329",
@@ -4502,7 +4506,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Podrías pudrirte en el sótano, por lo que a los hobbits respecta. Ignoran tus súplicas y solo te traen agua. ¡Tu misión puede terminar aquí, como prisionero de los Hobbits! Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 10, tu búsqueda termina aquí, mientras esperas el juicio por asesinato; si obtienes 10 o más, pasa al 396."
+    "instrucciones_originales": "Podrías pudrirte en el sótano, por lo que a los hobbits respecta. Ignoran tus súplicas y solo te traen agua. ¡Tu misión puede terminar aquí, como prisionero de los Hobbits! Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 10, tu búsqueda termina aquí, mientras esperas el juicio por asesinato; si obtienes 10 o más, pasa al 396.",
+    "texto": "Podrías pudrirte en el sótano, por lo que a los hobbits respecta. Ignoran tus súplicas y solo te traen agua. ¡Tu misión puede terminar aquí, como prisionero de los Hobbits!"
   },
   {
     "id": "333",
@@ -4728,7 +4733,8 @@
       "destino_victoria": "352",
       "destino_derrota": "361"
     },
-    "instrucciones_originales": "Te apresuras a enfrentarte al hombre en combate. HOMBRE: PACC 3, PD 2, PR 36. Si ganas la pelea, pasa al 352. Si pierdes la pelea, pasa al 361."
+    "instrucciones_originales": "Te apresuras a enfrentarte al hombre en combate. HOMBRE: PACC 3, PD 2, PR 36. Si ganas la pelea, pasa al 352. Si pierdes la pelea, pasa al 361.",
+    "texto": "Te apresuras a enfrentarte al hombre en combate."
   },
   {
     "id": "343",
@@ -4847,7 +4853,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 7, el Troll se gira y te ve dirigiéndote hacia el arma; pasa al 372. Si obtienes 7 o más, tomas un arma de tu elección y corres hacia la entrada; pasa al 404."
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si obtienes menos de 7, el Troll se gira y te ve dirigiéndote hacia el arma; pasa al 372. Si obtienes 7 o más, tomas un arma de tu elección y corres hacia la entrada; pasa al 404.",
+    "texto": "Intentas robar un arma al Troll."
   },
   {
     "id": "348",
@@ -4870,7 +4877,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Como golpeado por un poder abrumador, sientes un debilitamiento de tu voluntad. ¿Por qué molestarse en advertir a la Comarca? ¿A quién le importan los hobbits? Te duele todo y tienes que descansar. Si duermes, no pasa nada. Te desplomas al suelo. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 364; si es 8 o más, pasa al 386."
+    "instrucciones_originales": "Como golpeado por un poder abrumador, sientes un debilitamiento de tu voluntad. ¿Por qué molestarse en advertir a la Comarca? ¿A quién le importan los hobbits? Te duele todo y tienes que descansar. Si duermes, no pasa nada. Te desplomas al suelo. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 364; si es 8 o más, pasa al 386.",
+    "texto": "Como golpeado por un poder abrumador, sientes un debilitamiento de tu voluntad. ¿Por qué molestarse en advertir a la Comarca? ¿A quién le importan los hobbits? Te duele todo y tienes que descansar. Te desplomas al suelo."
   },
   {
     "id": "349",
@@ -4893,7 +4901,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Te esfuerzas y te retuerces por liberarte de las ligaduras que te atan y trepar por la ventana. Tira dos dados y agrega tu bonificación de Pericia: si es menor que 9, pasa al 332; si es 9 o más, pasa al 396."
+    "instrucciones_originales": "Te esfuerzas y te retuerces por liberarte de las ligaduras que te atan y trepar por la ventana. Tira dos dados y agrega tu bonificación de Pericia: si es menor que 9, pasa al 332; si es 9 o más, pasa al 396.",
+    "texto": "Te esfuerzas y te retuerces por liberarte de las ligaduras que te atan y trepar por la ventana."
   },
   {
     "id": "350",
@@ -4991,7 +5000,7 @@
     "tipo": "tirada",
     "titulo": "Intentas robar las joyas del Troll",
     "tiempo": 5,
-    "texto": "",
+    "texto": "Intentas robar las joyas del Troll.",
     "habilidad": "Pericia",
     "rangos": [
       {
@@ -5323,7 +5332,8 @@
       "destino_victoria": "383",
       "destino_derrota": "118"
     },
-    "instrucciones_originales": "Te preparas para luchar mientras el hombre se abalanza sobre ti. HOMBRE: PACC 1, PD 0, PR 31. Si ganas el combate, pasa al 383; si pierdes, pasa al 118."
+    "instrucciones_originales": "Te preparas para luchar mientras el hombre se abalanza sobre ti. HOMBRE: PACC 1, PD 0, PR 31. Si ganas el combate, pasa al 383; si pierdes, pasa al 118.",
+    "texto": "Te preparas para luchar mientras el hombre se abalanza sobre ti."
   },
   {
     "id": "367",
@@ -5617,7 +5627,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 10, pasa al 173; si es 10 o más, pasa al 192."
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 10, pasa al 173; si es 10 o más, pasa al 192.",
+    "texto": ""
   },
   {
     "id": "tirada_1A",
@@ -5668,7 +5679,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 5, pasa al 163; si es 5 o más, pasa al 208."
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 5, pasa al 163; si es 5 o más, pasa al 208.",
+    "texto": ""
   },
   {
     "id": "tirada_238",
@@ -5691,7 +5703,8 @@
       }
     ],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 230; si es de 7-12, pasa al 453."
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 230; si es de 7-12, pasa al 453.",
+    "texto": ""
   },
   {
     "id": "tirada_267",
@@ -5811,7 +5824,8 @@
           "mensaje": "Consigues escapar y seguir adelante."
         }
       ]
-    }
+    },
+    "texto": ""
   },
   {
     "id": "tirada_370",
