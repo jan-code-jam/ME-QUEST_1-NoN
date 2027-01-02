@@ -11,6 +11,7 @@ import { coordTexto } from "../src/map/coordinates.js";
 import { logJournal, logJournalSeparator } from "../src/game/journal.js";
 import { validateGameData } from "../src/data/validate-game-data.js";
 import { getDialogueUrl } from "../src/game/encounters.js";
+import { evaluateCondition } from "../src/game/conditions.js";
 
 test("Bree dialogue destinations map to their close-up pages", () => {
   assert.equal(getDialogueUrl("dialogue_trancos"), "chat_trancos.html");
@@ -107,6 +108,7 @@ async function loadRepositoryGameData() {
 function createPanelSpy() {
   const panel = {
     options: [],
+    modals: [],
     title: "",
     narrative: "",
     addOption(text, action) {
@@ -124,6 +126,9 @@ function createPanelSpy() {
       this.narrative = narrative;
     },
     updateHud() {},
+    async presentModal({ icon } = {}) {
+      this.modals.push({ icon, title: this.title, narrative: this.narrative, options: [...this.options] });
+    },
   };
   return panel;
 }
@@ -687,4 +692,91 @@ test("automatic chained entry rolls and their outcomes are recorded in the journ
   await controller.enterLocation("5H");
   assert(state.diario.some(entry => /Tirada automática: 1 \+ 1 = 2/.test(entry.text)));
   assert(state.diario.some(entry => /El resultado te lleva a la sección 304/.test(entry.text)));
+});
+
+
+test("declarative encounter conditions evaluate state, inventory, history and time", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const context = { state, data: { ...rawData, ...indexes }, completedEncounters: new Set(["304"]) };
+
+  assert.equal(evaluateCondition({
+    tipo: "comparacion_estado", campo: "danoSufrido", operador: "mayor_que", valor: 0,
+  }, context), false);
+  state.danoSufrido = 3;
+  assert.equal(evaluateCondition({
+    tipo: "comparacion_estado", campo: "danoSufrido", operador: "mayor_que", valor: 0,
+  }, context), true);
+  assert.equal(evaluateCondition({
+    tipo: "comparacion_estado", campo: "danoSufrido", operador: "mayor_que", valor_campo: "resistenciaMax",
+  }, context), false);
+  assert.equal(evaluateCondition({
+    tipo: "inventario", objeto_id: "hierba_curativa", cantidad_minima: 2,
+  }, context), true);
+  assert.equal(evaluateCondition({
+    tipo: "historial", encuentro_id: "304",
+  }, context), true);
+
+  state.minutosTotales = state.minutosInicio + 120;
+  assert.equal(evaluateCondition({
+    tipo: "tiempo", operador: "mayor_o_igual", minutos: 120,
+  }, context), true);
+  assert.equal(evaluateCondition({
+    tipo: "ubicacion", coord: "1D",
+  }, context), true);
+});
+
+test("encounter 329 uses the previous combat result and its default branch", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  state.ultimoCombate = { encuentro_id: "318", dano_recibido: true };
+  await controller.showEncounter("329");
+  assert.equal(panel.title, indexes.encountersById.get("385").titulo);
+
+  const otherState = createGameState();
+  const otherPanel = createPanelSpy();
+  const otherController = createEncounterController({
+    state: otherState, panel: otherPanel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+  otherState.ultimoCombate = { encuentro_id: "318", dano_recibido: false };
+  await otherController.showEncounter("329");
+  assert.equal(otherPanel.title, "1D");
+});
+
+test("encounter 357 checks the resistance condition after each damage increase", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.danoSufrido = 38;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("357");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 41);
+  assert.equal(panel.title, indexes.encountersById.get("337").titulo);
+});
+
+test("location and encounter narrative are presented through the modal interface", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("1D");
+  await controller.showEncounter("134");
+  assert.equal(panel.modals[0].title, "1D");
+  assert.equal(panel.modals[1].title, indexes.encountersById.get("134").titulo);
 });
