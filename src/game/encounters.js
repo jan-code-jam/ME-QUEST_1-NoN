@@ -118,10 +118,9 @@ export function createEncounterController({
       switch (result.tipo) {
         case "ir_a_seccion":
           await showEncounter(result.seccion);
-          return;
+          return "routed";
         case "ejecutar_tirada":
-          await resolveStep(result.tirada);
-          return;
+          return resolveStep(result.tirada);
         case "movimiento_aleatorio": {
           const destination = chooseRandomAdjacentCoordinate(location.coord, random);
           await onRandomMove(destination, {
@@ -129,17 +128,18 @@ export function createEncounterController({
             reason: "Te pierdes y avanzas en una dirección aleatoria",
             entryId,
           });
-          return;
+          return "moved";
         }
         case "continuar":
-          return;
+          return "continue";
         default:
           throw new Error(`Tipo de resultado desconocido "${result.tipo}" en ${encounter.id}.`);
       }
     }
 
     panel.setNarrative(location.nombre || location.coord, location.texto);
-    await resolveStep("tirada_inicial");
+    const outcome = await resolveStep("tirada_inicial");
+    if (outcome === "continue") await renderLocation(location.coord);
   }
 
   async function showEncounter(id, additionalText = "") {
