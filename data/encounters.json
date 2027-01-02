@@ -167,7 +167,7 @@
     "tipo": "tienda",
     "titulo": "Tienda General de Bree",
     "tiempo": 30,
-    "texto": "La Tienda General posee comida, bebida, armas y accesorios.",
+    "texto": "La Tienda General posee comida, bebida, armas y accesorios. Un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber.",
     "habilidad": null,
     "rangos": [],
     "opciones": [
@@ -181,7 +181,7 @@
     "tienda": {
       "tienda_id": "tienda_446"
     },
-    "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios. (1 pieza de plata = 100 piezas de cobre). El tendero reúne tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. Luego, sigue adelante."
+    "instrucciones_originales": "La Tienda General posee comida, bebida, armas y accesorios; un letrero escrito a mano y colocado en la pared más alejada del abarrotado establecimiento te dice todo lo que necesitas saber. SIDRA (1/4 de galón) 1 pieza de cobre; COMIDA 2 piezas de cobre; DAGA 3 piezas de plata; ESCUDO 5 piezas de plata (¡ESPECIAL!); LANZA 3 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 40 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 2 piezas de cobre. El brusco propietario reúne rápidamente lo que deseas y toma tu dinero sin intercambiar una palabra. Anota lo que compres en tu Tarjeta de Identificación, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre). Luego, sigue adelante."
   },
   {
     "id": "416",
@@ -189,7 +189,7 @@
     "titulo": "Tienda General de Surcos Blancos",
     "tiempo": 45,
     "texto": "La pequeña tienda general, propiedad de unos Hobbits y atendida por ellos, tiene de todo, desde tabaco para pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nada sobre tu apariencia o intenciones.",
-    "instrucciones_originales": "El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
+    "instrucciones_originales": "La pequeña tienda general, de propiedad y operada por Hobbits, tiene de todo, desde tabaco para fumar en pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nunca nada sobre tu apariencia o intenciones. Una lista de precios con pulcras y esmeradas letras cuelga en la pared detrás del mostrador: COMIDA 1 pieza de cobre; DAGA 4 piezas de plata; ESCUDO 6 piezas de plata; LANZA 6 piezas de plata; MOCHILA 20 piezas de cobre; CUERDA 30 piezas de cobre; ANTORCHAS (6) 2 piezas de cobre; ODRE DE AGUA 1 pieza de cobre. El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
     "opciones": [
       {
         "texto": "🧭 Salir de la tienda y seguir adelante",
