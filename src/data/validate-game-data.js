@@ -164,6 +164,10 @@ export function validateGameData(data) {
         assert(step && step.dados === 2, `La tirada ${stepName} de ${encounter.id} debe usar dos dados.`);
         if (step.habilidad != null) assert(ENCOUNTER_SKILLS.has(step.habilidad),
           `La tirada ${stepName} de ${encounter.id} usa una habilidad desconocida.`);
+        if (step.danio_sufrido_aumentar !== undefined) {
+          assertFinite(step.danio_sufrido_aumentar, `encounters[${encounter.id}].${stepName}.danio_sufrido_aumentar`);
+          assert(step.danio_sufrido_aumentar >= 0, `encounters[${encounter.id}].${stepName}.danio_sufrido_aumentar no puede ser negativo.`);
+        }
         assert(Array.isArray(step.rangos) && step.rangos.length > 0,
           `La tirada ${stepName} de ${encounter.id} necesita rangos.`);
         for (const [rangeIndex, range] of step.rangos.entries()) {
