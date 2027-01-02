@@ -6923,7 +6923,7 @@
     "id": "414",
     "tipo": "decision",
     "titulo": "Los Ranales han sido advertidos demasiado tarde",
-    "tiempo": 0,
+    "tiempo": 15,
     "recompensa": {
       "exp": 3
     },
@@ -7009,7 +7009,7 @@
     "id": "419",
     "tipo": "decision",
     "titulo": "Tock acepta advertir a Marjala",
-    "tiempo": 0,
+    "tiempo": 5,
     "recompensa": {
       "exp": 12
     },
