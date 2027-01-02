@@ -736,5 +736,133 @@
       }
     ],
     "instrucciones_originales": "En el interior, todo está tranquilo. La antecámara, de unos dos metros de alto por dos metros de ancho, está vacía y es de piedra lisa. Pero más profundamente, al internarte en la tumba, te encuentras con una cámara de tres metros y medio de diámetro, con dos puertas que salen de ella. Te mueves hacia la puerta más cercana cuando en la oscuridad surge un triste y escalofriante canto. Entonces los dos ojos brillantes de un Wight te congelan sobre tus pasos. El tintineo de los anillos en los esqueléticos dedos del Wight te produce escalofríos mientras una misteriosa luz verde que rodea al Wight aumenta tu miedo. Pasa al 129."
+  },
+  {
+    "id": "143",
+    "tipo": "decision",
+    "titulo": "Botín del falso monje",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 10
+    },
+    "texto": "Te mantienes victorioso sobre las túnicas ensangrentadas del falso monje. Rebuscas en su cadáver, pero no encuentras nada más que una pieza de plata y su daga.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Te mantienes victorioso sobre las túnicas ensangrentadas del falso monje. Rebuscas en su cadáver pero no encuentras nada más que una sola pieza de plata y su daga. Sigue adelante."
+  },
+  {
+    "id": "144",
+    "tipo": "combate",
+    "titulo": "El granjero descubre tu escondite",
+    "tiempo": 5,
+    "texto": "Una gran rata huye espantada de debajo del heno y te sorprende. Dejas escapar un pequeño grito. El conductor suelta las riendas y se gira para enfrentarte cara a cara. Sin dudarlo, saca una afilada daga de su bota y salta hacia ti.",
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_carro",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "114",
+      "destino_derrota": "296"
+    },
+    "instrucciones_originales": "Una gran rata huye espantada de debajo del heno, sorprendiéndote. Dejas escapar un pequeño grito. El conductor suelta las riendas y se gira para enfrentarte, cara a cara. Sin dudarlo, saca una afilada daga de su bota y salta hacia ti. (HOMBRE: PACC: 1 PD: -1 PR: 26). Si ganas la pelea, pasa al 114. Si pierdes la pelea, pasa al 296."
+  },
+  {
+    "id": "145",
+    "tipo": "decision",
+    "titulo": "El ermitaño bloquea tu huida",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te lanzas corriendo hacia la puerta y chocas contra una especie de muro invisible, cayendo al suelo. Ves al ermitaño agitando un dedo en señal de advertencia mientras te pones de pie.",
+    "opciones": [
+      {
+        "texto": "⚔️ Atacar al ermitaño",
+        "destino": "260"
+      },
+      {
+        "texto": "💬 Hablar con el ermitaño",
+        "destino": "142"
+      },
+      {
+        "texto": "🏃 Volver a huir",
+        "destino": "108"
+      }
+    ],
+    "instrucciones_originales": "Te lanzas corriendo hacia la puerta y chocas contra una especie de muro invisible, cayéndote al suelo. Ves al ermitaño agitando un dedo en forma de advertencia mientras te pones de pie. Si atacas al ermitaño, pasa al 260. Si hablas con el ermitaño, pasa al 142. Si vuelves a huir, pasa al 108."
+  },
+  {
+    "id": "147",
+    "tipo": "decision",
+    "titulo": "La carta de Dalgaff",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Caminas hacia la mesa y empiezas a leer un escrito firmado por Dalgaff. Habla del miedo a que todo lo bueno se pierda, de los Jinetes Oscuros y sus agentes que están por todas partes, y de la decisión de luchar y apresurar a sus mensajeros.",
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "136"
+      }
+    ],
+    "instrucciones_originales": "Caminas hacia la mesa y empiezas a leer el siguiente escrito: ...miedo a que todo lo bueno se pierda. Los Jinetes Oscuros y sus agentes están en todas partes; somos pocos en número y carecemos de los poderes que ellos ejercen. Aun así, vamos a luchar — es inevitable, como el día da paso a la noche. Iré al encuentro de tus mensajeros, los apresuraré en su camino. — Dalgaff. Pasa al 136."
+  },
+  {
+    "id": "148",
+    "tipo": "combate",
+    "titulo": "Enfrentamiento con el hombre más corpulento",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te enfrentas al hombre más alto y corpulento. «Ven, pequeño espía», se burla, mostrando unos feos dientes amarillos. «¡Prueba el acero de un hombre de verdad!». Te golpea; esquivas y paras su ataque.",
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_148",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "125",
+      "destino_derrota": "296"
+    },
+    "instrucciones_originales": "Te enfrentas contra el más alto y ancho hombre. “Ven, pequeño espía”, se burla, mostrando unos feos dientes amarillos mientras sonríe. “¡Prueba el acero de un hombre de verdad!” Te golpea; esquivas y paras su ataque. (HOMBRE: PACC: 1 PD: 0 PR: 23). Si ganas el combate, pasa al 125. Si pierdes el combate, pasa al 296."
+  },
+  {
+    "id": "149",
+    "tipo": "decision",
+    "titulo": "Abandonar el carro y continuar a pie",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 10
+    },
+    "texto": "Victorioso pero cansado, te diriges hacia el oeste a paso de caracol; la vieja yegua apenas puede arrastrar la carga. El cuerpo del hombre yace debajo del heno, donde lo escondiste. Al poco rato golpeas al equino con las riendas, pero se detiene y se niega a moverse. Abandonas el carro y continúas a pie hacia el oeste por la calzada.",
+    "opciones": [
+      {
+        "texto": "🧭 Continuar a pie hacia el oeste",
+        "destino": "4D"
+      }
+    ],
+    "instrucciones_originales": "Victorioso pero cansado, te diriges hacia el oeste a paso de caracol, la vieja yegua apenas puede arrastrar la carga. (El cuerpo del hombre yace debajo del heno, donde lo escondiste). Después de un corto rato, golpeas al equino con las riendas, pero simplemente se detiene, negándose a moverse. Abandonas el carro y te diriges hacia el oeste a pie por la calzada (estás en el espacio 4D). Sigue adelante."
+  },
+  {
+    "id": "150",
+    "tipo": "decision",
+    "titulo": "Esperar el regreso del ermitaño",
+    "tiempo": 120,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te sientas a la mesa y esperas, hojeando los papeles. Algunas páginas contienen recetas para pociones, pero ninguna tiene título. Lees varios pergaminos, aunque nunca has oído hablar de las hierbas y bayas que mencionan.",
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "136"
+      }
+    ],
+    "instrucciones_originales": "Te sientas a la mesa y esperas, hojeando los papeles sobre la mesa. Algunas son recetas para pociones, pero ninguna tiene título. Lees unos pocos pergaminos pero nunca has oído hablar de tales hierbas y bayas. Pasa al 136."
   }
 ]
