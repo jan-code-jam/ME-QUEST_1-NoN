@@ -11,7 +11,7 @@ const STATE_FIELDS = new Set([
 
 const normalizeItemName = (value) => String(value || "")
   .normalize("NFD")
-  .replace(/[\\u0300-\\u036f]/g, "")
+  .replace(/[\u0300-\u036f]/g, "")
   .toLowerCase()
   .replace(/[^a-z0-9]/g, "");
 
