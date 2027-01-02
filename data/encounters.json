@@ -4914,6 +4914,506 @@
     "instrucciones_originales": "Has recorrido al menos cincuenta metros cuando el jinete te alcanza y te agarra por el cuello. Estás paralizado por su helado agarre, frío e impotente. Cuando su agarre se tensa sobre tu garganta, te desmayas. Pasa al 300."
   },
   {
+    "id": "351",
+    "tipo": "tirada",
+    "titulo": "Intentas evitar hundirte en las arenas movedizas",
+    "tiempo": 10,
+    "texto": "Pronto las arenas movedizas cubrirán tu boca y tus ojos —¡todo tu cuerpo al completo!—. Una vez más, intentas maniobrar para minimizar el efecto del hundimiento.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "338"
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "331"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 9, pasa al 338; si es 9 o más, pasa al 331.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "352",
+    "tipo": "decision",
+    "titulo": "Descubres que el hombre es un Montaraz",
+    "tiempo": 10,
+    "texto": "El hombre yace inmóvil ante ti. Entonces observas la estrella en su hombro: ¡el símbolo de los Montaraces! Te disculpas profusamente, atiendes sus heridas y permaneces con él hasta que se restablece.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Modifica tu daño sufrido hasta igualar la mitad de tu Resistencia (redondeando hacia abajo). Sigue adelante.",
+    "recompensa": {
+      "exp": 23
+    },
+    "efectos": {
+      "ajustar_danio_sufrido": "mitad_resistencia_redondear_abajo"
+    }
+  },
+  {
+    "id": "353",
+    "tipo": "tirada",
+    "titulo": "Buscas tus pertenencias en la cueva",
+    "tiempo": 10,
+    "texto": "Te arrastras hacia un montón de botín en una esquina, apenas visible bajo la luz de la antorcha. Allí ves tus pertenencias arrojadas sobre un montón de ropa sucia. En otra pila yace tu daga y tus armas.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "317"
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "368"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menor de 8, pasa al 317; si es 8 o más, pasa al 368.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "354",
+    "tipo": "tirada",
+    "titulo": "Intentas robar las joyas del Troll",
+    "tiempo": 5,
+    "texto": "",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "372"
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "404"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menos de 7, el Troll se gira y te ve mientras te diriges hacia las joyas; pasa al 372. Si obtienes 7 o más, tomas un collar y un anillo (juntos valen 5 piezas de plata); pasa al 404."
+  },
+  {
+    "id": "355",
+    "tipo": "tirada",
+    "titulo": "Reclamas el botín de los tres Trolls",
+    "tiempo": 15,
+    "texto": "Ahora son tres Trolls los que yacen a tus pies, con su sangre negra derramada mezclándose a tu alrededor. Tienes solo un momento para reclamar algún botín. No te atreves a perder más tiempo aquí.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "mapa",
+        "mensaje": "Joyas por valor de 10 piezas de plata."
+      },
+      {
+        "min": 5,
+        "max": 8,
+        "destino": "mapa",
+        "mensaje": "Una daga y joyas por valor de 20 piezas de plata."
+      },
+      {
+        "min": 9,
+        "max": 12,
+        "destino": "mapa",
+        "mensaje": "Una daga y joyas por valor de 30 piezas de plata."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Si en algún momento en esta cueva perdiste tu equipo, ahora lo recuperas todo. Tira dos dados: 2-4, obtienes joyas por valor de 10 piezas de plata; 5-8, obtienes una daga y joyas por valor de 20 piezas de plata; 9-12, obtienes una daga y joyas por valor de 30 piezas de plata. Sigue adelante.",
+    "recompensa": {
+      "exp": 30
+    },
+    "efectos": {
+      "recuperar_equipo_perdido_en_cueva": true
+    }
+  },
+  {
+    "id": "356",
+    "tipo": "decision",
+    "titulo": "Has contraído una enfermedad similar a la rabia",
+    "tiempo": 30,
+    "texto": "La fiebre comienza a subir dentro de ti y tienes mucha sed. Te pones de pie. Has sido infectado con una enfermedad similar a la rabia.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Usar una hierba curativa, si tienes una",
+        "destino": "mapa"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si tienes una hierba curativa, aplícala ahora y estarás curado. De lo contrario, aumenta el daño sufrido en 1 cada hora que pase hasta que encuentres y uses una hierba curativa. Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    },
+    "efectos": {
+      "enfermedad": "similar_a_la_rabia",
+      "si_no_curada": {
+        "danio_sufrido_por_hora": 1
+      },
+      "movimiento_aleatorio": true
+    }
+  },
+  {
+    "id": "357",
+    "tipo": "tirada_encadenada",
+    "titulo": "Gritas pidiendo ayuda",
+    "tiempo": 15,
+    "texto": "Gritas pidiendo ayuda; el dolor te hace imposible continuar.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "danio_sufrido_aumentar": 3
+    },
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 8,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_357"
+          }
+        },
+        {
+          "min": 9,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "323"
+          }
+        }
+      ]
+    },
+    "condiciones": [
+      {
+        "si": "danio_sufrido_supera_resistencia",
+        "destino": "337"
+      }
+    ],
+    "instrucciones_originales": "Aumenta tu daño sufrido en 3. Si el daño sufrido excede tu resistencia, pasa al 337. De lo contrario, tira dos dados: 2-8, pasa al 357 nuevamente; 9-12, pasa al 323."
+  },
+  {
+    "id": "358",
+    "tipo": "decision",
+    "titulo": "El hombre te exige saber dónde está Bolsón",
+    "tiempo": 15,
+    "texto": "Mientras le cuentas al hombre lo que sabes de la llegada de los Jinetes Negros y los peligros de tu viaje, se lame los labios con aprecio. «¿Y el Hobbit Bolsón? ¿Dónde está él?». Sacudes la cabeza: «No lo sé». El hombre se enoja de repente y se pone de pie, amenazándote con su espada.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra el hombre",
+        "destino": "366"
+      },
+      {
+        "texto": "Irte lenta y deliberadamente",
+        "destino": "374"
+      },
+      {
+        "texto": "Huir",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Si luchas contra el hombre, pasa al 366. Si te vas lenta y deliberadamente, pasa al 374. Si huyes, avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "359",
+    "tipo": "decision",
+    "titulo": "Los Hobbits te encarcelan",
+    "tiempo": 60,
+    "texto": "Los Hobbits se ríen de tu absurda historia. «¡Jinetes Negros! ¡Claro que sí!», grita uno. Te arrojan al sótano húmedo de un smial y cierran la puerta detrás de ti. Puedes ver una pequeña ventana redonda a unos dos metros sobre el suelo; no parece estar bloqueada.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Intentar escapar por la ventana",
+        "destino": "349"
+      },
+      {
+        "texto": "Quedarte en el sótano",
+        "destino": "332"
+      }
+    ],
+    "instrucciones_originales": "Si intentas escapar, pasa al 349. De lo contrario, pasa al 332.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "360",
+    "tipo": "decision",
+    "titulo": "Consigues salir de las arenas movedizas",
+    "tiempo": 30,
+    "texto": "Agarras la raíz con la punta de los dedos y te tumbas completamente sobre el lodo, tirando de ti hasta un lugar seguro. Agotado y cubierto por las arenas movedizas, te limpias como mejor puedes.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Sigue adelante.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "361",
+    "tipo": "decision",
+    "titulo": "El hombre atiende tus heridas",
+    "tiempo": 60,
+    "texto": "Te despiertas aturdido y sangrando. El hombre está atendiendo tus heridas. «Tú, joven necio, podrías haberme matado», dice amablemente, sacudiendo la cabeza. Aplica un ungüento a tus heridas que al instante adormece el dolor. De su mochila saca una botella de lo que parece ser vino y te pide que te demores, si puedes, por un tiempo más.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "218"
+      }
+    ],
+    "instrucciones_originales": "Modifica tu daño sufrido hasta igualar la mitad de tu Resistencia (redondeando hacia abajo) y pasa al 218.",
+    "recompensa": {
+      "exp": 5
+    },
+    "efectos": {
+      "ajustar_danio_sufrido": "mitad_resistencia_redondear_abajo"
+    }
+  },
+  {
+    "id": "362",
+    "tipo": "tirada",
+    "titulo": "Despiertas prisionero de los Trolls",
+    "tiempo": 90,
+    "texto": "Te despiertas atado y dolorido por la paliza que te dio el Troll. Tus armas y pertenencias han desaparecido. Miras alrededor de la cueva; aparentemente no hay nadie de guardia.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "343"
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "326"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menor de 7, pasa al 343; si es 7 o más, pasa al 326.",
+    "recompensa": {
+      "exp": 5
+    },
+    "efectos": {
+      "perder_todo_equipo": true
+    }
+  },
+  {
+    "id": "363",
+    "tipo": "decision",
+    "titulo": "Los jinetes se alejan",
+    "tiempo": 10,
+    "texto": "Te arrojas rápidamente al suelo para ocultarte mientras dos hombres a caballo se detienen y buscan entre la maleza. «¿Lo ves?», pregunta uno. Parecen ser Dunlendings, hombres morenos y fornidos que se sienten incómodos a caballo. El otro gruñe: «Nos pondremos al día con el pequeño espía más tarde. ¡Vamos!». Se alejan entre una nube de polvo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Sigue adelante.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "364",
+    "tipo": "tirada_encadenada",
+    "titulo": "Duermes bajo el poder del sauce",
+    "tiempo": 60,
+    "texto": "Un poder invisible y malévolo ha tomado el control de tu voluntad. Estás dormido en la raíz de un sauce cubierto de musgo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "danio_sufrido_aumentar": 3
+    },
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "379"
+          }
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_364"
+          }
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "386"
+          }
+        }
+      ]
+    },
+    "instrucciones_originales": "Aumenta tu Daño Recibido en 3. Tira dos dados: 2-4, pasa al 379; 5-9, vuelve a leer esta misma sección (364); 10-12, pasa al 386."
+  },
+  {
+    "id": "365",
+    "tipo": "decision",
+    "titulo": "Te hundes en el río",
+    "tiempo": 30,
+    "texto": "Al principio progresas, golpeando con fuerza contra la corriente. Entonces unos calambres paralizantes aparecen en tu cuerpo y te debilitan. Te rindes, hundiéndote hasta el fondo del río. Tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Tu búsqueda ha terminado.",
+    "efectos": {
+      "terminar_mision": true
+    }
+  },
+  {
+    "id": "366",
+    "tipo": "combate",
+    "titulo": "Luchas contra el hombre de la posada",
+    "tiempo": 5,
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_366",
+      "destino_victoria": "383",
+      "destino_derrota": "118"
+    },
+    "instrucciones_originales": "Te preparas para luchar mientras el hombre se abalanza sobre ti. HOMBRE: PACC 1, PD 0, PR 31. Si ganas el combate, pasa al 383; si pierdes, pasa al 118."
+  },
+  {
+    "id": "367",
+    "tipo": "tirada",
+    "titulo": "Intentas escapar de los Hobbits",
+    "tiempo": 15,
+    "texto": "Te giras y corres a toda velocidad. Los Hobbits te persiguen y te gritan para que te detengas.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "392"
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "mapa"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menor que 6, pasa al 392; si obtienes 6 o más, sigue adelante.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "368",
+    "tipo": "tirada",
+    "titulo": "Escapas de la cueva con tus pertenencias",
+    "tiempo": 10,
+    "texto": "Te las arreglas para recoger tus pertenencias sin hacer ruido y escapar hacia la entrada de la cueva. Justo cuando te dispones a huir, un Troll aparece repentinamente desde un pasadizo y gruñe una advertencia a los demás. Los escuchas resoplando y gruñendo detrás de ti mientras corres para escapar.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "388"
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "mapa"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menor de 5, pasa al 388; si es 5 o más, sigue adelante.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "369",
+    "tipo": "decision",
+    "titulo": "Has derrotado a la serpiente",
+    "tiempo": 10,
+    "texto": "La serpiente yace muerta a tus pies. Compruebas sus colmillos, de unos cinco centímetros de largo y curvos, y sacudes la cabeza mientras limpias el arma.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "329"
+      }
+    ],
+    "instrucciones_originales": "Pasa al 329.",
+    "recompensa": {
+      "exp": 5
+    }
+  },
+  {
+    "id": "370",
+    "tipo": "decision",
+    "titulo": "Una serpiente se acerca entre la hierba",
+    "tiempo": 5,
+    "texto": "Una enorme serpiente de escamas adiamantadas de color verde y marrón se desliza hacia ti entre la hierba, siseando siniestramente. Como si estuviera bajo el control de algún tipo de poder, repta hacia tus pies y se detiene para atacar.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra la serpiente",
+        "destino": "318"
+      },
+      {
+        "texto": "Huir",
+        "destino": "tirada_370"
+      }
+    ],
+    "instrucciones_originales": "Si luchas contra la serpiente, pasa al 318. Si huyes, tira dos dados y añade tu bonificación de Huida: 2-7, pasa al 346; 8-12, avanza en una dirección aleatoria."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
@@ -5311,6 +5811,28 @@
         }
       ]
     }
+  },
+  {
+    "id": "tirada_370",
+    "tipo": "tirada",
+    "titulo": "Intentas huir de la serpiente",
+    "tiempo": 0,
+    "texto": "",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "346"
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Huida: si es de 2-7, pasa al 346; si es de 8-12, avanza en una dirección aleatoria."
   },
   {
     "id": "tirada_5D",
