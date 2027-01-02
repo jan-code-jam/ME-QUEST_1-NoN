@@ -113,6 +113,10 @@ export function validateGameData(data) {
         assert(Number.isInteger(condition.cantidad_minima) && condition.cantidad_minima > 0,
           `${path}.cantidad_minima debe ser un entero positivo.`);
       }
+      if (condition.ubicacion !== undefined) {
+        assert(["mochila", "equipado", "cualquiera"].includes(condition.ubicacion),
+          `${path}.ubicacion no es válida.`);
+      }
     } else if (condition.tipo === "combate_anterior") {
       assert(encountersById.has(condition.encuentro_id), `${path} referencia un encuentro inexistente.`);
       assert(condition.campo === "dano_recibido", `${path}.campo debe ser dano_recibido.`);
