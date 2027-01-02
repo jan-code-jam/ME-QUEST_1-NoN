@@ -4148,14 +4148,7 @@
         "destino": "mapa"
       }
     ],
-    "efectos": {
-      "ganar_items": [
-        {
-          "id": "jarron_oro",
-          "cantidad": 1
-        }
-      ]
-    },
+    "efectos": null,
     "instrucciones_originales": "Añade el jarrón de oro a tus pertenencias. Sigue adelante."
   },
   {
@@ -4178,7 +4171,7 @@
     "efectos": {
       "ganar_items": [
         {
-          "id": "espada_gildor",
+          "id": "espada",
           "cantidad": 1
         }
       ]
