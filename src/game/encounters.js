@@ -66,7 +66,7 @@ export function createEncounterController({
     await resolveAutomaticEntry(location, encounter, entryId);
   }
 
-  async function renderLocation(coord, { showOptions = true } = {}) {
+  async function renderLocation(coord, { showOptions = true, message = "" } = {}) {
     const location = data.mapByCoord.get(coord) || {
       nombre: "Tierras Salvajes",
       tipo: "llanura",
@@ -76,7 +76,10 @@ export function createEncounterController({
     };
 
     panel.setCombatLog();
-    panel.setNarrative(location.nombre || location.coord || "Tierras Salvajes", location.texto);
+    panel.setNarrative(
+      location.nombre || location.coord || "Tierras Salvajes",
+      message ? `${location.texto}\\n\\n${message}` : location.texto,
+    );
     panel.clearOptions();
 
     if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
@@ -139,7 +142,7 @@ export function createEncounterController({
     await resolveStep("tirada_inicial");
   }
 
-  async function showEncounter(id) {
+  async function showEncounter(id, additionalText = "") {
     const dialogueUrl = getDialogueUrl(id);
     if (dialogueUrl) {
       navigateToDialogue(dialogueUrl);
@@ -174,12 +177,16 @@ export function createEncounterController({
     const matchingCondition = findMatchingCondition(encounter.condiciones, { state, data, completedEncounters });
     if (matchingCondition?.destino) {
       completeEncounter(encounter);
-      if (matchingCondition.destino === "mapa") await returnToMap(matchingCondition.mensaje);
-      else if (matchingCondition.destino !== encounter.id) await showEncounter(matchingCondition.destino);
+      const conditionMessage = matchingCondition.mensaje || additionalText;
+      if (matchingCondition.destino === "mapa") await returnToMap(conditionMessage);
+      else if (matchingCondition.destino !== encounter.id) await showEncounter(matchingCondition.destino, conditionMessage);
       return;
     }
 
-    panel.setNarrative(encounter.titulo, encounter.texto);
+    panel.setNarrative(
+      encounter.titulo,
+      additionalText ? `${encounter.texto}\\n\\n${additionalText}` : encounter.texto,
+    );
     panel.clearOptions();
 
     if (encounter.tipo === "tirada") {
@@ -272,7 +279,7 @@ export function createEncounterController({
         panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
         panel.clearOptions();
         panel.updateHud();
-        return showEncounter(result.seccion);
+        return showEncounter(result.seccion, range.mensaje || "");
       }
       if (result.tipo === "recuperar_pertenencias") {
         restoreBelongings(encounter, result);
@@ -426,9 +433,9 @@ export function createEncounterController({
 
     completeEncounter(encounter);
     panel.setNarrative(encounter.titulo, outcomeText);
-    if (range.destino === "mapa") returnToMap();
+    if (range.destino === "mapa") await returnToMap(outcomeText);
     else if (range.destino === "movimiento_aleatorio") await moveRandomly(outcomeText);
-    else await showEncounter(range.destino);
+    else await showEncounter(range.destino, outcomeText);
   }
 
   function addCombatOption(encounter, enemyIndex) {
@@ -480,8 +487,7 @@ export function createEncounterController({
 
   async function showCombatResult(destination, message) {
     if (destination && destination !== "mapa") {
-      await showEncounter(destination);
-      panel.appendNarrative(message);
+      await showEncounter(destination, message);
     } else {
       await returnToMap(message);
     }
@@ -574,8 +580,7 @@ export function createEncounterController({
 
   async function returnToMap(message) {
     const coord = coordTexto(state.col, state.row);
-    await renderLocation(coord);
-    if (message) panel.appendNarrative(message);
+    await renderLocation(coord, { message });
   }
 
   return { enterLocation, renderLocation, returnToMap, showEncounter };
