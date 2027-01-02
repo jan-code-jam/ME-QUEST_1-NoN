@@ -332,6 +332,36 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("encounter 357 ends the mission when repeated damage exceeds resistance", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.danoSufrido = 39;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, random: () => 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("357");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 42);
+  assert.equal(panel.title, indexes.encountersById.get("337").titulo);
+});
+
+test("encounter 364 adds damage again when the roll repeats", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.4, 0.4, 0.99, 0.99];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("364");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 6);
+  assert.equal(panel.title, indexes.encountersById.get("386").titulo);
+});
 test("encounter 308 adds damage on repeated rolls before reaching its outcome", async () => {
   const rawData = await loadRepositoryGameData();
   const { indexes } = validateGameData(rawData);
