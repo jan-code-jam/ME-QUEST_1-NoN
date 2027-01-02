@@ -5226,7 +5226,8 @@
             "seccion": "323"
           }
         }
-      ]
+      ],
+      "danio_sufrido_aumentar": 3
     },
     "condiciones": [
       {
@@ -5234,7 +5235,30 @@
         "destino": "337"
       }
     ],
-    "instrucciones_originales": "Aumenta tu daño sufrido en 3. Si el daño sufrido excede tu resistencia, pasa al 337. De lo contrario, tira dos dados: 2-8, pasa al 357 nuevamente; 9-12, pasa al 323."
+    "instrucciones_originales": "Aumenta tu daño sufrido en 3. Si el daño sufrido excede tu resistencia, pasa al 337. De lo contrario, tira dos dados: 2-8, pasa al 357 nuevamente; 9-12, pasa al 323.",
+    "repetir_357": {
+      "dados": 2,
+      "habilidad": null,
+      "danio_sufrido_aumentar": 3,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 8,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_357"
+          }
+        },
+        {
+          "min": 9,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "323"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "358",
@@ -5413,9 +5437,41 @@
             "seccion": "386"
           }
         }
-      ]
+      ],
+      "danio_sufrido_aumentar": 3
     },
-    "instrucciones_originales": "Aumenta tu Daño Recibido en 3. Tira dos dados: 2-4, pasa al 379; 5-9, vuelve a leer esta misma sección (364); 10-12, pasa al 386."
+    "instrucciones_originales": "Aumenta tu Daño Recibido en 3. Tira dos dados: 2-4, pasa al 379; 5-9, vuelve a leer esta misma sección (364); 10-12, pasa al 386.",
+    "repetir_364": {
+      "dados": 2,
+      "habilidad": null,
+      "danio_sufrido_aumentar": 3,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "379"
+          }
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_364"
+          }
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "386"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "365",
