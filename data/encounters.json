@@ -4538,11 +4538,15 @@
     "opciones": [],
     "condiciones": [
       {
-        "si": "danio_sufrido_aumentado_por_serpiente",
+        "tipo": "combate_anterior",
+        "encuentro_id": "318",
+        "campo": "dano_recibido",
+        "operador": "igual",
+        "valor": true,
         "destino": "385"
       },
       {
-        "si": "no",
+        "tipo": "por_defecto",
         "destino": "mapa"
       }
     ],
@@ -5231,7 +5235,10 @@
     },
     "condiciones": [
       {
-        "si": "danio_sufrido_supera_resistencia",
+        "tipo": "comparacion_estado",
+        "campo": "danoSufrido",
+        "operador": "mayor_que",
+        "valor_campo": "resistenciaMax",
         "destino": "337"
       }
     ],
@@ -6292,7 +6299,10 @@
     ],
     "condiciones": [
       {
-        "si": "dano_sufrido_mayor_que_cero",
+        "tipo": "comparacion_estado",
+        "campo": "danoSufrido",
+        "operador": "mayor_que",
+        "valor": 0,
         "destino": "356"
       }
     ],
@@ -6800,7 +6810,10 @@
     ],
     "condiciones": [
       {
-        "si": "dano_sufrido_mayor_que_cero",
+        "tipo": "comparacion_estado",
+        "campo": "danoSufrido",
+        "operador": "mayor_que",
+        "valor": 0,
         "destino": "356"
       }
     ],
