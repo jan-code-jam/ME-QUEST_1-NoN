@@ -210,12 +210,20 @@ export function createEncounterController({
       panel.addOption(option.texto, () => {
         completeEncounter(encounter);
         if (!option.destino || option.destino === "mapa") returnToMap();
-        else showEncounter(option.destino);
+        else if (option.destino === "movimiento_aleatorio") {
+          return moveRandomly("Huyes y avanzas en una dirección aleatoria.");
+        } else return showEncounter(option.destino);
       });
     }
   }
 
-  function resolveEncounterRoll(encounter) {
+  async function moveRandomly(reason) {
+    const from = coordTexto(state.col, state.row);
+    const destination = chooseRandomAdjacentCoordinate(from, random);
+    await onRandomMove(destination, { from, reason });
+  }
+
+  async function resolveEncounterRoll(encounter) {
     if (encounter.tipo === "tiempo_limite") {
       const elapsedMinutes = state.minutosTotales - state.minutosInicio;
       const range = encounter.rangos.find(
@@ -264,7 +272,8 @@ export function createEncounterController({
     completeEncounter(encounter);
     panel.setNarrative(encounter.titulo, outcomeText);
     if (range.destino === "mapa") returnToMap();
-    else showEncounter(range.destino);
+    else if (range.destino === "movimiento_aleatorio") await moveRandomly(outcomeText);
+    else await showEncounter(range.destino);
   }
 
   function resolveCombat(enemy, destinations = {}, encounter) {
