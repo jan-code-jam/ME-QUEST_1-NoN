@@ -118,5 +118,15 @@
     "pr": 29,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_pozo",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": -2,
+    "pd": 0,
+    "pr": 40,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
