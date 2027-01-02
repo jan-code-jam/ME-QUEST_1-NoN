@@ -659,5 +659,82 @@
       }
     ],
     "instrucciones_originales": "Observas mientras el hombre revuelve grandes pilas de papeles. Finalmente, toma un pergamino y lo lee con avidez. Sin darse cuenta de tu presencia, camina hacia el rincón más alejado de la habitación y comienza a excavar en una piedra en la pared a un metro del suelo. Observas cómo golpea el mortero polvoriento y suelta la piedra, que cae al suelo con un ruido sordo. De la pared saca un pequeño cofre cerrado y lo coloca en el suelo delante de él. Rompe la cerradura, abre la tapa y grita de placer. Lo ves hacer malabares con joyas, un collar, dos dagas relucientes con piedras preciosas y una docena de piezas de plata. Luego se pone de pie, llena la bolsa que lleva en la cintura con el botín y camina hacia la puerta que se oculta detrás de él. Si atacas al hombre, pasa al 117. Si permaneces oculto y lo observas más, pasa al 113."
+  },
+  {
+    "id": "136",
+    "tipo": "decision",
+    "titulo": "El ermitaño de la barba gris",
+    "tiempo": 5,
+    "texto": "Tu lectura se interrumpe por una tos en la puerta, detrás de ti. Te giras y ves a un hombre pequeño y delgado, con una enmarañada barba gris que le llega hasta la cintura. Viste pieles y lleva un cuenco de madera rebosante de bayas.",
+    "opciones": [
+      {
+        "texto": "🏃 Huir",
+        "destino": "145"
+      },
+      {
+        "texto": "⚔️ Atacar al hombre",
+        "destino": "260"
+      },
+      {
+        "texto": "💬 Hablar con el hombre",
+        "destino": "142"
+      }
+    ],
+    "instrucciones_originales": "Tu lectura es interrumpida por una tos en la puerta, detrás de ti. Te giras para mirar cara a cara a un hombre pequeño y delgado con una enmarañada barba gris hasta su cintura. Viste pieles y lleva un cuenco de madera rebosante de bayas. Si huyes, pasa al 145. Si atacas al hombre, pasa al 260. Si hablas con el hombre, pasa al 142."
+  },
+  {
+    "id": "137",
+    "tipo": "decision",
+    "titulo": "El Jinete Negro y el carro",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Mientras observas desde detrás de un arbusto, el conductor del carro se reúne con un Jinete Negro montado en un gran corcel negro. Conversan unos momentos. Después, el jinete señala las colinas en tu dirección y se marcha al galope hacia el oeste, mientras el carro avanza lentamente.",
+    "opciones": [
+      {
+        "texto": "👣 Ir al encuentro del hombre del carro",
+        "destino": "270"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Mientras observas desde detrás de un arbusto, el conductor del carro está reunido con un jinete oscuro a lomos de un gran corcel negro. Conversan por unos momentos, después el hombre a caballo señala a las colinas en tu dirección. Luego se marcha a galope por el camino, en dirección al oeste, mientras el carro avanza lentamente. Si deseas ir al encuentro del hombre del carro, pasa al 270. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "139",
+    "tipo": "decision",
+    "titulo": "Seguir la canción de Tom",
+    "tiempo": 40,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Tom se mueve dando saltos y desaparece rápidamente entre la alta maleza, pero su canción te guía. Te sientes mareado cuando tus pies te llevan hacia la alegre canción. Pierdes la noción del tiempo y de la distancia.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir la canción",
+        "destino": "305"
+      }
+    ],
+    "instrucciones_originales": "Tom se mueve dando saltos y desaparece rápidamente entre la alta maleza, pero su canción te guía. Te sientes mareado cuando tus pies te llevan hacia la alegre canción. Pierdes la noción del tiempo y de la distancia. Pasa al 305."
+  },
+  {
+    "id": "140",
+    "tipo": "decision",
+    "titulo": "El Wight en la tumba",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "En el interior todo está tranquilo. La antecámara, de unos dos metros de alto por dos metros de ancho, está vacía y es de piedra lisa. Más adentro, al internarte en la tumba, encuentras una cámara de tres metros y medio de diámetro, con dos puertas que salen de ella. Te mueves hacia la puerta más cercana cuando en la oscuridad surge un triste y escalofriante canto. Entonces los dos ojos brillantes de un Wight te congelan sobre tus pasos. El tintineo de los anillos en sus dedos esqueléticos te produce escalofríos mientras una misteriosa luz verde que lo rodea aumenta tu miedo.",
+    "opciones": [
+      {
+        "texto": "⚔️ Enfrentarte al Wight",
+        "destino": "129"
+      }
+    ],
+    "instrucciones_originales": "En el interior, todo está tranquilo. La antecámara, de unos dos metros de alto por dos metros de ancho, está vacía y es de piedra lisa. Pero más profundamente, al internarte en la tumba, te encuentras con una cámara de tres metros y medio de diámetro, con dos puertas que salen de ella. Te mueves hacia la puerta más cercana cuando en la oscuridad surge un triste y escalofriante canto. Entonces los dos ojos brillantes de un Wight te congelan sobre tus pasos. El tintineo de los anillos en los esqueléticos dedos del Wight te produce escalofríos mientras una misteriosa luz verde que rodea al Wight aumenta tu miedo. Pasa al 129."
   }
 ]
