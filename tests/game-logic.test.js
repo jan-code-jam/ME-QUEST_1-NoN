@@ -121,6 +121,15 @@ test("Wight and tumulario profiles keep their encounter-specific combat stats", 
   );
   assert.equal(byId.get("wight_invisible_224").exp, 0);
   assert.equal(encounter224.combate.enemigo_id, "wight_invisible_224");
+  assert.equal(byId.get("wight_invisible_224").nombre, "Tumulario invisible");
+  assert.equal(encounter224.titulo, "El Tumulario invisible en la tumba");
+  assert.match(encounter224.texto, /Tumulario invisible/);
+  assert.doesNotMatch(encounter224.texto, /Wight/i);
+  assert.deepEqual(
+    [byId.get("wight_129").nombre, byId.get("wight_135").nombre],
+    ["Tumulario", "Tumulario"],
+  );
+  assert.equal(encounter224.instrucciones_originales.includes("Wight"), true);
 
   assert.deepEqual(
     byId.get("wight_129").variantes_2d6.map(({ min, max, pacc, pd, pr }) => [min, max, pacc, pd, pr]),
