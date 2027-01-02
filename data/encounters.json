@@ -6857,5 +6857,436 @@
       }
     ],
     "instrucciones_originales": "BIENVENIDO A CEPEDA, se puede leer en un gran letrero a la orilla del camino. ¡Debes advertir a los Hobbits de inmediato! Una fresca y azul corriente de agua parece tentarte a tomar un descanso, pero te apresuras a advertir a alguien digno de confianza. Si intentas advertir a los habitantes de Cepeda, pasa al 222; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "411",
+    "tipo": "final",
+    "titulo": "Hobbiton ha caído bajo la inundación",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Aprietas los dientes ante la visión de Hobbiton, inundada por las aguas turbulentas y marrones de El Agua. El molino está en ruinas; la mayoría de las casas junto a la corriente han quedado sumergidas. La basura y los escombros flotan río abajo. Incluso La Colina está dañada y las puertas de los smials permanecen abiertas: sus habitantes huyeron precipitadamente. Los sirvientes del Señor Oscuro ya han empleado aquí su magia. No has logrado completar tu misión.",
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "terminar_mision": true
+    },
+    "instrucciones_originales": "Aprietas los dientes ante la lamentable visión que llega a tus ojos. Ante ti, inundada por las aguas turbulentas y marrones de El Agua, yace Hobbiton. Su molino no es más que un decadente edificio en ruinas. Las casas junto a la corriente azul, una vez plácida, están en su mayoría sumergidas. La basura y los escombros están dispersos por todos lados, todo lo que queda de siglos de trabajo laborioso, salpica el paisaje, flotando hacia el este sobre el agua enfurecida. ¿Qué mal habrá causado este desastre al torcer las fuerzas de la naturaleza? Incluso La Colina ha quedado dañada. Las puertas de los smials de los hobbits a lo largo de sus flancos están abiertas, una señal de la prisa de sus habitantes por abandonar el pueblo. ¡Has fallado! Los sirvientes del Señor Oscuro ya han empleado su magia aquí. No has logrado completar tu misión. Ahora solo te queda lamentarte mientras piensas una y otra vez que podría haber pasado si hubieras sido un poco más rápido y hubieras tenido algo más de fortuna a la hora de tomar tus decisiones."
+  },
+  {
+    "id": "412",
+    "tipo": "decision",
+    "titulo": "Golpe mientras bebes del arroyo",
+    "tiempo": 15,
+    "texto": "Te detienes a beber de una corriente de agua cristalina. De pronto, recibes un golpe brutal en la cabeza y todo empieza a dar vueltas.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "188"
+      }
+    ],
+    "instrucciones_originales": "Haces una pausa para beber de una corriente de agua cristalina y sientes un duro y mareante golpe contra tu cabeza. Pasa al 188."
+  },
+  {
+    "id": "413",
+    "tipo": "tirada",
+    "titulo": "Un anfitrión en los Campos del Puente",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Los fragantes prados de los Campos del Puente reaniman tu ánimo. Un Hobbit amable te invita a su hogar y te ofrece tocino y huevos. Le cuentas tu misión mientras comes; el brillo de sus ojos te hace pensar que podrías haber encontrado un aliado.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "448",
+        "mensaje": "No consigues convencer a tu anfitrión."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "423",
+        "mensaje": "Tu anfitrión cree tu historia y se ofrece a ayudar."
+      }
+    ],
+    "opciones": [],
+    "condicion_previa": {
+      "si_ya_advertido": "continuar"
+    },
+    "instrucciones_originales": "Los fragantes prados del área de los Campos del Puente reviven tu espíritu decaído. Si ya has advertido a los habitantes de esta zona, sigue adelante. Un simpático hobbit te da la bienvenida a su hogar y te ofrece una sabrosa comida de tocino y huevos. “¿Has comido cinco o seis veces hoy?”, pregunta. Le informas sobre tu misión mientras devoras con ansia los alimentos. El intenso brillo en su mirada te hace creer que tienes un aliado en este mediano. Tira dos dados y añade tu bonificación de Percepción: si es de 2-6, pasa al 448; si es de 7-12, pasa al 423."
+  },
+  {
+    "id": "414",
+    "tipo": "decision",
+    "titulo": "Los Ranales han sido advertidos demasiado tarde",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Una niebla espeluznante cubre la próspera ciudad. El hedor llena el aire y las calles están desiertas. Los Nazgûl han llegado antes que tú. No has conseguido advertir a Los Ranales.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_los_ranales_fallido": true
+    },
+    "instrucciones_originales": "Un manto de espeluznante niebla envuelve la próspera ciudad. Un desagradable hedor llena el aire y no se ve a nadie mientras caminas por sus calles desiertas. Llegas muy tarde; los Nazgûl te han precedido. No has logrado advertir a tiempo a Los Ranales. Sigue adelante."
+  },
+  {
+    "id": "415",
+    "tipo": "decision",
+    "titulo": "Llegada a la región de Marjala",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Pasas junto a un amplio campo de nabos y una granja bien cuidada y vallada. El Ferry de Balsadera queda al este. Un granjero Hobbit te saluda.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a los habitantes de Marjala",
+        "destino": "438"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Pasas junto a un amplio campo de nabos y una granja bien cuidada y vallada. El Ferry de Balsadera se encuentra al este. Un granjero hobbit te saluda. Si intentas advertir al área de Marjala, pasa al 438; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "417",
+    "tipo": "decision",
+    "titulo": "No consigues advertir a Casa del Bosque",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 5
+    },
+    "texto": "Disfrutas de la comida, pero no consigues convencer a tu anfitrión de que tu historia es cierta. No has logrado advertir a los habitantes de Casa del Bosque.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_casa_del_bosque_fallido": true
+    },
+    "instrucciones_originales": "Disfrutas de la comida pero no consigues convencer a tu anfitrión de que tu historia es verdadera. No logras advertir a los ciudadanos de Casa del Bosque. Sigue adelante."
+  },
+  {
+    "id": "418",
+    "tipo": "decision",
+    "titulo": "Llegada a Surcos Blancos",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un cartel anuncia «BIENVENIDO A SURCOS BLANCOS», junto a la posada La Cerveza Hogareña. Los Hobbits siguen con sus quehaceres, aunque todos te observan. Una Hobbit amable te indica dónde encontrar la taberna y al Shirriff o su representante, el contacto que Trancos te recomendó.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a Surcos Blancos",
+        "destino": "201"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDO A SURCOS BLANCOS, se puede leer sobre un sencillo cartel pintado a mano cerca de una confortable posada, La Cerveza Hogareña. Hay Hobbits haciendo sus quehaceres, otros paseando por puro placer, pero todos te observan fijamente. Le preguntas a una Hobbit de aspecto amigable por el Shirriff o su ayudante, el contacto que Trancos te dijo que buscaras. Ella te señala la Taberna de la ciudad. Si intentas advertir a la ciudad de Surcos Blancos, pasa al 201; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "419",
+    "tipo": "decision",
+    "titulo": "Tock acepta advertir a Marjala",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Tock demuestra ser un buen oyente y quiere ayudar a su gente. Acepta difundir la noticia del peligro. ¡Has advertido con éxito a los habitantes de Marjala!",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_marjala": true
+    },
+    "instrucciones_originales": "Tock demuestra ser un oyente digno y tiene la intención de ayudar a su gente. Él acepta difundir la noticia del peligro. ¡Has advertido con éxito a los habitantes del área de Marjala! Sigue adelante."
+  },
+  {
+    "id": "420",
+    "tipo": "decision",
+    "titulo": "Ataque por sorpresa junto al arroyo",
+    "tiempo": 15,
+    "texto": "Mientras te detienes a beber de un arroyo cristalino, oyes un ruido a tu espalda. Al girarte ves a un hombre que levanta un gran garrote para golpearte. Apenas empiezas a sacar tu arma cuando otra voz te advierte que no has sido lo bastante rápido. Un golpe mareante te hace perder el conocimiento.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "188"
+      }
+    ],
+    "instrucciones_originales": "Mientras haces una pausa para beber de un arroyo de aguas cristalinas, escuchas un pequeño ruido detrás de ti. Al girarte, te enfrentas a un hombre con un gran garrote levantado para golpearte. Mientras sacas tu arma y te preparas para el combate, escuchas una voz detrás de ti que dice: “Eres rápido, pero no lo suficientemente rápido”. Ese es el último sonido que escuchas, cuando sientes un golpe mareante en tu cabeza. Pasa al 188."
+  },
+  {
+    "id": "421",
+    "tipo": "tirada_encadenada",
+    "titulo": "Resistir la compulsión de explorar la tumba",
+    "tiempo": 15,
+    "texto": "Oyes un gemido espeluznante y sientes una intensa compulsión por explorar una tumba cercana. Intentas resistirte al impulso.",
+    "habilidad": "Mágica",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "430",
+        "mensaje": "Cedes al impulso y te diriges hacia la tumba."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "decision_421",
+        "mensaje": "Resistes el impulso y puedes decidir qué hacer."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Escuchas un gemido espeluznante y sientes una intensa compulsión por explorar una tumba cercana. Intentas resistirte a este impulso, tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si es de 8-12, si deseas explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "decision_421",
+    "tipo": "decision",
+    "titulo": "Decidir si explorar la tumba",
+    "tiempo": 0,
+    "texto": "Has resistido la compulsión. Aún puedes decidir si quieres explorar la tumba.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la tumba",
+        "destino": "430"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si es de 8-12: si deseas explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "422",
+    "tipo": "decision",
+    "titulo": "Scary está desierta",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Las calles de Scary están desiertas. Solo oyes los latidos de tu corazón y el viento frío golpeando las persianas de las casas de piedra gris. Los habitantes se han marchado, algunos sin apagar siquiera los fuegos de sus cocinas. Has llegado demasiado tarde para advertir a Scary.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_scary_fallido": true
+    },
+    "instrucciones_originales": "Te quedas perplejo y tu fuerza de voluntad se debilita mientras contemplas las calles desiertas de la ciudad. Los únicos sonidos son los de tu propio corazón palpitante y el frío y fuerte viento que azota las persianas de las casas de piedra gris de Scary. Todos los habitantes de la ciudad se han marchado, algunos sin preocuparse por apagar el fuego en las cocinas de sus hogares. Llegas demasiado tarde para advertir a Scary. Sigue adelante."
+  },
+  {
+    "id": "423",
+    "tipo": "decision",
+    "titulo": "Tu anfitrión acepta advertir a los Campos del Puente",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Tu historia despierta la lealtad de tu anfitrión. Se levanta y promete ayudarte, aceptando difundir la noticia por toda la región. ¡Has advertido a los habitantes de los Campos del Puente!",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_campos_del_puente": true
+    },
+    "instrucciones_originales": "Tu historia despierta la lealtad de tu anfitrión. Él se levanta y jura ayudarte en tu tentativa, accediendo a correr la voz por el área. ¡Has logrado advertir a la región de los Campos del Puente! Sigue adelante."
+  },
+  {
+    "id": "424",
+    "tipo": "decision",
+    "titulo": "Delagua ha sido inundada",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "El Agua ya no fluye tranquilamente junto a la ciudad. Delagua está inundada por la corriente fangosa del que antes era un apacible arroyo azul. Sus habitantes han desaparecido y solo la Posada del Dragón Verde parece haber resistido la crecida. Has llegado demasiado tarde: el mal se ha adelantado.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_delagua_fallido": true
+    },
+    "instrucciones_originales": "El Agua ya no corre tranquilamente junto a la ciudad, Delagua está inundada por la corriente fangosa del antaño apacible arroyo de aguas azules. Sus habitantes no se ven por ninguna parte, y solo la robusta Posada del Dragón Verde parece haber sobrevivido a las torrenciales aguas de la inundación. Llegas muy tarde. La mano del mal ha precedido tu llegada. Sigue adelante."
+  },
+  {
+    "id": "425",
+    "tipo": "decision",
+    "titulo": "Llegada a la región de Marjala",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Pasas junto a un amplio campo de nabos y una granja bien cuidada y vallada. El Ferry de Balsadera queda al este. Un granjero Hobbit te saluda.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a los habitantes de Marjala",
+        "destino": "438"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Pasas junto a un amplio campo de nabos y una granja bien cuidada y vallada. El Ferry de Balsadera se encuentra al este. Un granjero hobbit te saluda. Si intentas advertir a los habitantes del área de Marjala, pasa al 438; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "426",
+    "tipo": "decision",
+    "titulo": "Tock rechaza tu advertencia",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Tock se muestra terco y empieza a irritarse. Finalmente te dice que no quiere participar en lo que considera un juego extraño. Los Hobbits de la zona son gente tranquila y te exige que te marches. Has fracasado en tu intento de advertir a Marjala.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_marjala_fallido": true
+    },
+    "instrucciones_originales": "Tock se muestra terco y comienza a irritarse. Finalmente dice: “¡Ya basta de esta tontería! ¡No quiero ser parte de este extraño juego que te traes entre manos! ¡Somos gente tranquila los que vivimos aquí! ¡Vete!”. Has fallado en tu intento de advertir al área de Marjala. Sigue adelante."
+  },
+  {
+    "id": "427",
+    "tipo": "tirada",
+    "titulo": "Took te invita a comer en Casa del Bosque",
+    "tiempo": 90,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Took te lleva a su casa y te ofrece tocino y huevos. Menciona que ha visto últimamente a personajes sospechosos por los alrededores.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "417",
+        "mensaje": "No consigues convencer a Took."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "409",
+        "mensaje": "Took cree tu historia y acepta advertir a Casa del Bosque."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Took te lleva a su casa y te ofrece tocino y huevos para comer — es solo su tercera comida del día, te dice. Él menciona haber visto personajes de aspecto sospechoso por los alrededores últimamente. Tira dos dados y añade tu bonificación de Percepción: si es de 2-5, pasa al 417; si es de 6-12, pasa al 409."
+  },
+  {
+    "id": "428",
+    "tipo": "decision",
+    "titulo": "Llegada a Surcos Blancos",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un cartel anuncia «BIENVENIDO A SURCOS BLANCOS», junto a la posada La Cerveza Hogareña. Los Hobbits siguen con sus quehaceres, aunque todos te observan. Una Hobbit amable te indica dónde encontrar la taberna y al Shirriff o su representante, el contacto que Trancos te recomendó.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a Surcos Blancos",
+        "destino": "201"
+      },
+      {
+        "texto": "Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDO A SURCOS BLANCOS, puedes leer en un simple cartel pintado a mano cerca de una acogedora posada, La Cerveza Hogareña. Hay Hobbits haciendo sus quehaceres, otros paseando placenteramente, pero todos te observan detenidamente. Le preguntas a una Hobbit de aspecto amigable por el Shirriff o su representante, el contacto que Trancos te dijo que buscaras. Ella te señala en dirección a la taberna local. Si intentas advertir a Surcos Blancos, pasa al 201; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "429",
+    "tipo": "tirada",
+    "titulo": "Grainfoot escucha tu advertencia",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un letrero anuncia la entrada a Los Ranales, junto al camino. El Agua fluye al norte y puede cruzarse por pasarelas y vados. Preguntas por el Shirriff y descubres que es el molinero, Ways Grainfoot. Mientras le cuentas lo sucedido, sus ojos se abren cada vez más.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "440",
+        "mensaje": "Grainfoot no cree tu historia."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "406",
+        "mensaje": "Grainfoot te cree y acepta dar la alarma."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "BIENVENIDO A LOS RANALES, se lee en el letrero a la entrada del pueblo junto al camino. El Agua fluye al norte de la ciudad. La plácida corriente se puede cruzar fácilmente por numerosas pasarelas y vados. Preguntas por el Shirriff, que resulta ser el molinero, Ways Grainfoot. Mientras le cuentas tu historia, sus ojos se hacen más y más amplios. Tira dos dados y añade tu bonificación de Percepción: si es de 2-5, pasa al 440; si es de 6-12, pasa al 406."
+  },
+  {
+    "id": "430",
+    "tipo": "tirada",
+    "titulo": "Entrar en la tumba",
+    "tiempo": 5,
+    "texto": "Al acercarte a la puerta abierta de la tumba, una emoción repentina te recorre al pensar en el tesoro y la aventura que te esperan dentro. Entras rápidamente en la oscuridad.",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "140",
+        "mensaje": "Te adentras en la tumba."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "105",
+        "mensaje": "Te adentras en la tumba."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Cuando te acercas a la puerta abierta de la tumba, una súbita emoción te recorre la mente al pensar en el tesoro y la aventura que te esperan en tu interior. Rápidamente entras en la oscuridad que te aguarda. Tira dos dados: si es de 2-6, pasa al 140; si es de 7-12, pasa al 105."
   }
 ]
