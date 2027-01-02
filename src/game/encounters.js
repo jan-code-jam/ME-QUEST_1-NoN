@@ -275,6 +275,8 @@ export function createEncounterController({
         if (!option.destino || option.destino === "mapa") returnToMap();
         else if (option.destino === "movimiento_aleatorio") {
           return moveRandomly("Huyes y avanzas en una dirección aleatoria.");
+        } else if (option.destino.startsWith("movimiento_adyacente_")) {
+          return moveAdjacentTo(option.destino.slice("movimiento_adyacente_".length));
         } else return showEncounter(option.destino);
       });
     }
@@ -290,6 +292,14 @@ export function createEncounterController({
     panel.clearOptions();
     addEncounterOptions(encounter);
     panel.updateHud();
+  }
+  async function moveAdjacentTo(targetCoord) {
+    const from = coordTexto(state.col, state.row);
+    const destination = chooseRandomAdjacentCoordinate(targetCoord, random);
+    await onRandomMove(destination, {
+      from,
+      reason: "Tom te guía hasta un espacio adyacente a " + targetCoord + ".",
+    });
   }
   async function moveRandomly(reason) {
     const from = coordTexto(state.col, state.row);
