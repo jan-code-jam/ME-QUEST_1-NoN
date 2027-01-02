@@ -378,7 +378,7 @@ export function createEncounterController({
         `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
       );
       if (range.destino === "mapa") returnToMap();
-      else showEncounter(range.destino);
+      else await showEncounter(range.destino);
       return;
     }
 
@@ -433,7 +433,7 @@ export function createEncounterController({
     );
   }
 
-  function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
+  async function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
     const result = resolveCombatRound(state, enemy);
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
@@ -445,18 +445,18 @@ export function createEncounterController({
         addCombatOption(encounter, enemyIndex + 1);
       } else {
         completeEncounter(encounter);
-        showCombatResult(destinations.destino_victoria, result.message);
+        await showCombatResult(destinations.destino_victoria, result.message);
       }
     } else if (result.outcome === "defeat") {
-      showCombatResult(destinations.destino_derrota, result.message);
+      await showCombatResult(destinations.destino_derrota, result.message);
     } else if (result.outcome === "escape") {
       returnToMap(result.message);
     }
   }
 
-  function showCombatResult(destination, message) {
+  async function showCombatResult(destination, message) {
     if (destination && destination !== "mapa") {
-      showEncounter(destination);
+      await showEncounter(destination);
       panel.appendNarrative(message);
     } else {
       returnToMap(message);
