@@ -57,8 +57,10 @@ export function createEncounterController({
     const entryId = ++entrySequence;
     renderLocation(coord);
     const location = data.mapByCoord.get(coord);
-    if (!location?.evento_entrada) return;
-    await resolveAutomaticEntry(location, entryId);
+    if (!location?.encuentro_entrada) return;
+    const encounter = data.encountersById.get(location.encuentro_entrada);
+    if (!encounter) throw new Error(`La casilla ${coord} referencia un encuentro de entrada inexistente: "${location.encuentro_entrada}".`);
+    await resolveAutomaticEntry(location, encounter, entryId);
   }
 
   function renderLocation(coord) {
@@ -88,51 +90,48 @@ export function createEncounterController({
     }
   }
 
-  async function resolveAutomaticEntry(location, entryId) {
-    const event = location.evento_entrada;
-    if (event.tipo !== "tirada_encadenada") return;
+  async function resolveAutomaticEntry(location, encounter, entryId) {
+    if (encounter.tipo !== "tirada_encadenada") return;
 
-    const first = roll2d6(random);
-    const firstRange = event.tirada_inicial.rangos.find(
-      (range) => first.total >= range.min && first.total <= range.max,
-    );
-    panel.setNarrative(
-      location.nombre || location.coord,
-      `${location.texto}\n\nTirada automática al entrar: ${first.dice.join(" + ")} = ${first.total}.`,
-    );
+    async function resolveStep(stepName) {
+      const step = encounter[stepName];
+      if (!step || step.dados !== 2 || !Array.isArray(step.rangos)) {
+        throw new Error(`La tirada "${stepName}" del encuentro ${encounter.id} no es válida.`);
+      }
+      const roll = roll2d6(random);
+      const bonus = step.habilidad ? state.habilidades[step.habilidad]?.total || 0 : 0;
+      const total = roll.total + bonus;
+      const range = step.rangos.find(item => total >= item.min && total <= item.max);
+      const modifier = step.habilidad ? ` + ${bonus} (${step.habilidad})` : "";
+      panel.appendNarrative(`Tirada automática: ${roll.dice.join(" + ")}${modifier} = ${total}.`);
+      if (!range?.resultado) throw new Error(`La tirada "${stepName}" del encuentro ${encounter.id} no tiene un resultado válido.`);
 
-    if (firstRange?.destino) {
-      await showEncounter(firstRange.destino);
-      panel.appendNarrative(
-        `Resultado de la primera tirada al entrar en ${location.coord}: ${first.dice.join(" + ")} = ${first.total}.`,
-      );
-      return;
+      const result = range.resultado;
+      switch (result.tipo) {
+        case "ir_a_seccion":
+          await showEncounter(result.seccion);
+          return;
+        case "ejecutar_tirada":
+          await resolveStep(result.tirada);
+          return;
+        case "movimiento_aleatorio": {
+          const destination = chooseRandomAdjacentCoordinate(location.coord, random);
+          await onRandomMove(destination, {
+            from: location.coord,
+            reason: "Te pierdes y avanzas en una dirección aleatoria",
+            entryId,
+          });
+          return;
+        }
+        case "continuar":
+          return;
+        default:
+          throw new Error(`Tipo de resultado desconocido "${result.tipo}" en ${encounter.id}.`);
+      }
     }
 
-    if (firstRange?.siguiente !== "segunda_tirada") {
-      throw new Error(`La primera tirada automática de ${location.coord} no tiene una consecuencia válida.`);
-    }
-
-    const second = roll2d6(random);
-    const bonus = state.habilidades[event.segunda_tirada.habilidad]?.total || 0;
-    const total = second.total + bonus;
-    const secondRange = event.segunda_tirada.rangos.find(
-      (range) => total >= range.min && total <= range.max,
-    );
-    panel.appendNarrative(
-      `Segunda tirada: ${second.dice.join(" + ")} + ${bonus} (${event.segunda_tirada.habilidad}) = ${total}.`,
-    );
-
-    if (secondRange?.efecto === "movimiento_aleatorio") {
-      const destination = chooseRandomAdjacentCoordinate(location.coord, random);
-      await onRandomMove(destination, {
-        from: location.coord,
-        reason: "Te pierdes y avanzas en una dirección aleatoria",
-        entryId,
-      });
-    } else if (secondRange?.efecto !== "continuar") {
-      throw new Error(`La segunda tirada automática de ${location.coord} no tiene una consecuencia válida.`);
-    }
+    panel.setNarrative(location.nombre || location.coord, location.texto);
+    await resolveStep("tirada_inicial");
   }
 
   async function showEncounter(id) {
