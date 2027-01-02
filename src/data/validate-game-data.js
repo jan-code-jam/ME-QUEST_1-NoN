@@ -53,6 +53,7 @@ export function validateGameData(data) {
     );
     if (
       destination === "mapa" ||
+      destination === "movimiento_aleatorio" ||
       destination === "dialogue_trancos" ||
       destination === "dialogue_cebadilla" ||
       encountersById.has(destination) ||
