@@ -2212,7 +2212,7 @@
     "tipo": "tirada",
     "titulo": "Resistir la tentación de dormir",
     "tiempo": 5,
-    "habilidad": "Magica",
+    "habilidad": "Magia",
     "rangos": [
       {
         "min": 2,
@@ -3583,7 +3583,7 @@
       "exp": 1
     },
     "texto": "Cansado, te recuestas de espaldas al tronco fresco y liso de un gran sauce y te quedas dormido, las hojas grises y amarillas del árbol «cantan» una triste canción de cuna.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -3918,7 +3918,7 @@
     "titulo": "Buscar algo de interés en la posada",
     "tiempo": 30,
     "texto": "Las otras habitaciones de la posada están polvorientas y desiertas. Encuentras una botella corrompida de sidra de manzana pero nada de interés.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -5749,7 +5749,7 @@
     "titulo": "Persuadir de nuevo a Hamfast Gamyi",
     "tiempo": 0,
     "texto": "Intentas convencer a Hamfast Gamyi de que tu advertencia es cierta.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -6058,7 +6058,7 @@
       "exp": 0
     },
     "texto": "Intentas liberarte del sueño mágico que te mantiene atrapado.",
-    "habilidad": "Mágica",
+    "habilidad": "Magia",
     "rangos": [
       {
         "min": 2,
@@ -6380,7 +6380,7 @@
       "exp": 1
     },
     "texto": "Te diriges a un amable Hobbit que está cerca y le pides ayuda para advertir a Cepeda de la llegada de los Jinetes Negros.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -6407,7 +6407,7 @@
       "exp": 3
     },
     "texto": "Los Hobbits enfurecidos te dejan sin sentido. Cuando recuperas parcialmente la conciencia, tienes las manos atadas. Se apoderan de tus pertenencias y te llevan a un grupo de agujeros Hobbit. Mientras te empujan hacia la puerta de una gran vivienda subterránea, insistes en que estás en una misión urgente y adviertes de la llegada de los Jinetes Negros. El grupo se detiene a escucharte.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -6772,7 +6772,7 @@
       "exp": 0
     },
     "texto": "Una necesidad abrumadora de saquear una tumba cercana se apodera de ti. Te imaginas inmensamente rico, cubierto de joyas y sentado sobre un montón de piezas de oro. Intentas resistirte a ese impulso temerario.",
-    "habilidad": "Mágica",
+    "habilidad": "Magia",
     "rangos": [
       {
         "min": 2,
@@ -6898,7 +6898,7 @@
       "exp": 1
     },
     "texto": "Los fragantes prados de los Campos del Puente reaniman tu ánimo. Un Hobbit amable te invita a su hogar y te ofrece tocino y huevos. Le cuentas tu misión mientras comes; el brillo de sus ojos te hace pensar que podrías haber encontrado un aliado.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -7047,7 +7047,7 @@
     "titulo": "Resistir la compulsión de explorar la tumba",
     "tiempo": 15,
     "texto": "Oyes un gemido espeluznante y sientes una intensa compulsión por explorar una tumba cercana. Intentas resistirte al impulso.",
-    "habilidad": "Mágica",
+    "habilidad": "Magia",
     "rangos": [
       {
         "min": 2,
@@ -7199,7 +7199,7 @@
       "exp": 2
     },
     "texto": "Took te lleva a su casa y te ofrece tocino y huevos. Menciona que ha visto últimamente a personajes sospechosos por los alrededores.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -7248,7 +7248,7 @@
       "exp": 12
     },
     "texto": "Un letrero anuncia la entrada a Los Ranales, junto al camino. El Agua fluye al norte y puede cruzarse por pasarelas y vados. Preguntas por el Shirriff y descubres que es el molinero, Ways Grainfoot. Mientras le cuentas lo sucedido, sus ojos se abren cada vez más.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -7377,7 +7377,7 @@
     "titulo": "Pies Ligeros escucha tu advertencia",
     "tiempo": 15,
     "texto": "El representante de los Shirriffs en Delagua es un carpintero llamado Pies Ligeros. Escucha atentamente tu historia sobre la llegada de los Jinetes mientras fuma su pipa.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -7404,7 +7404,7 @@
       "exp": 2
     },
     "texto": "Un letrero anuncia la entrada a Los Ranales. El Agua fluye al norte y puede cruzarse por pasarelas y vados. Preguntas por el Shirriff y descubres que es el molinero, Ways Grainfoot. Le cuentas tu historia.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
@@ -7473,7 +7473,7 @@
       "exp": 1
     },
     "texto": "Un granjero Hobbit llamado Tock escucha atentamente tu historia y te ofrece agua fresca y comida. «No pareces ser un malhechor», comenta con entusiasmo.",
-    "habilidad": "Percepción",
+    "habilidad": "Percepcion",
     "rangos": [
       {
         "min": 2,
