@@ -33,10 +33,27 @@ export function evaluateCondition(condition, { state, data, completedEncounters 
 
     case "inventario": {
       const minimum = condition.cantidad_minima ?? 1;
-      return (state.mochila || []).some(
+      const inBag = (state.mochila || []).some(
         (item) => item.id === condition.objeto_id && (item.cantidad ?? 1) >= minimum,
       );
+      const itemName = data.itemsById?.get(condition.objeto_id)?.nombre;
+      const equipped = Object.values(state.equipado || {}).some(
+        (item) => item === condition.objeto_id || (itemName && item === itemName),
+      );
+      if (condition.ubicacion === "equipado") return equipped;
+      if (condition.ubicacion === "cualquiera") return inBag || equipped;
+      return inBag;
     }
+
+    case "grupo":
+      if (!Array.isArray(condition.condiciones)) return false;
+      if (condition.operador === "todas") {
+        return condition.condiciones.every((child) => evaluateCondition(child, { state, data, completedEncounters }));
+      }
+      if (condition.operador === "alguna") {
+        return condition.condiciones.some((child) => evaluateCondition(child, { state, data, completedEncounters }));
+      }
+      return false;
 
     case "combate_anterior": {
       const previous = state.ultimoCombate;
