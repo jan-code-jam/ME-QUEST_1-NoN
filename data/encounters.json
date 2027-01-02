@@ -666,32 +666,17 @@
   },
   {
     "id": "155",
-    "tipo": "tirada",
+    "tipo": "decision",
     "titulo": "El jarrón de oro de la torre",
     "tiempo": 30,
     "recompensa": {
       "exp": 0
     },
     "texto": "Entras con cuidado en las ruinas de la torre de vigilancia, temeroso de las trampas. El vestíbulo está vacío y frío. En una sala de recepción ves muebles polvorientos cubiertos de telarañas y elegantes tapices. Entonces descubres un pequeño jarrón de oro reluciente sobre una mesa en medio de la sala.",
-    "habilidad": "General",
-    "rangos": [
-      {
-        "min": 2,
-        "max": 6,
-        "destino": "165",
-        "mensaje": "Al tomar el jarrón, activas una trampa."
-      },
-      {
-        "min": 7,
-        "max": 99,
-        "destino": "302",
-        "mensaje": "Consigues tomar el jarrón sin caer en la trampa."
-      }
-    ],
     "opciones": [
       {
         "texto": "🏺 Tomar el jarrón",
-        "destino": "tirada"
+        "destino": "tirada_155"
       }
     ],
     "instrucciones_originales": "Entras en las ruinas de la torre de vigilancia, con cuidado, temeroso de las trampas. El vestíbulo de entrada está vacío y frío. En una sala de recepción, puedes ver polvorientos muebles cubiertos de tela de araña y elegantes tapices, luego ves un pequeño jarrón de oro reluciente sobre una mesa en medio de la sala. Si tomas el jarrón, tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 165; si es de 7-12, pasa al 302. De lo contrario, sigue adelante."
@@ -1399,7 +1384,7 @@
       },
       {
         "min": 11,
-        "max": 12,
+        "max": 99,
         "destino": "204",
         "mensaje": "La corriente te lleva hacia el último desenlace."
       }
@@ -1942,7 +1927,7 @@
       },
       {
         "texto": "🏃 Huir con éxito",
-        "destino": "tirada_216_huida"
+        "destino": "movimiento_aleatorio"
       }
     ],
     "instrucciones_originales": "Los barrios de las afueras de Scary son toscos y escabrosos. La gente en la calle te mira sospechosamente. Al pasar por un callejón, te agarran por detrás y te giras para enfrentarte a dos hombres de aspecto rudo armados con afiladas dagas. «¡Danos tu dinero y armas!», te exigen. Realiza una acción: si quieres pelear, pasa al 156; si huyes con éxito, avanza en una dirección aleatoria."
@@ -7842,5 +7827,53 @@
       "reiniciar_partida": true
     },
     "instrucciones_originales": "No has logrado completar tu misión principal. Puede que hayas conseguido advertir a parte de la Comarca, pero la sombría mano del Señor Oscuro ya ha caído sobre la mayoría de sus habitantes. Ahora solo te queda lamentarte mientras piensas una y otra vez que podría haber pasado si hubieras sido un poco más rápido y hubieras tenido algo más de fortuna a la hora de tomar tus decisiones. Vuelve a intentarlo desde el principio."
+  },
+  {
+    "id": "tirada_155",
+    "tipo": "tirada",
+    "titulo": "Tomar el jarrón de oro",
+    "tiempo": 0,
+    "texto": "Intentas tomar el pequeño jarrón de oro sin caer en las trampas de la torre.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "165",
+        "mensaje": "Al tomar el jarrón, activas una trampa."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "302",
+        "mensaje": "Consigues tomar el jarrón sin caer en la trampa."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Si tomas el jarrón, tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 165; si es de 7-12, pasa al 302."
+  },
+  {
+    "id": "tirada_273",
+    "tipo": "tirada",
+    "titulo": "Intentar robar uno de los objetos",
+    "tiempo": 0,
+    "texto": "Intentas robar uno de los objetos de la habitación.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "281",
+        "mensaje": "No consigues robar ninguno de los objetos."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "314",
+        "mensaje": "Consigues robar uno de los objetos."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Si quieres robar alguno de los objetos, tira dos dados y añade tu bonificación de Pericia: menos de 10, pasa al 281; 10 o más, pasa al 314."
   }
 ]
