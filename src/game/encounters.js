@@ -52,6 +52,7 @@ export function createEncounterController({
 }) {
   const completedEncounters = new Set();
   const encounterTimeSteps = new Map();
+  const recoverySnapshots = new Map();
   let entrySequence = 0;
 
   async function enterLocation(coord) {
@@ -149,6 +150,10 @@ export function createEncounterController({
       return;
     }
 
+    if (encounter.recuperar_pertenencias && !recoverySnapshots.has(encounter.id)) {
+      prepareBelongingsRecovery(encounter);
+    }
+
     // Share one in-flight time step between repeated opens of the same encounter.
     // Keep the fulfilled promise so reopening it never charges time twice.
     if (!encounterTimeSteps.has(encounter.id)) {
@@ -175,6 +180,10 @@ export function createEncounterController({
       );
     } else if (encounter.tipo === "tirada_dano") {
       panel.addOption("🎲 Tirar 2d6 para determinar el daño", () => resolveDamageRoll(encounter));
+    } else if (encounter.tipo === "tirada_encadenada") {
+      panel.addOption("🎲 Tirar 2d6 para recuperar tus pertenencias", () =>
+        resolveManualChainedEncounter(encounter),
+      );
     } else if (encounter.tipo === "tiempo_limite") {
       panel.addOption("⏳ Comprobar el tiempo transcurrido", () =>
         resolveEncounterRoll(encounter),
@@ -203,6 +212,62 @@ export function createEncounterController({
     addEncounterOptions(encounter);
   }
 
+  function prepareBelongingsRecovery(encounter) {
+    const snapshot = {
+      mochila: structuredClone(state.mochila || []),
+      equipado: structuredClone(state.equipado || {}),
+      dinero: structuredClone(state.dinero || { plata: 0, cobre: 0 }),
+    };
+    recoverySnapshots.set(encounter.id, snapshot);
+    state.mochila = [];
+    state.dinero = { plata: 0, cobre: 0 };
+    state.equipado = { ...state.equipado, armadura: "Ninguna", capa: "Ninguna", daga: "Ninguna", bolsa: "Ninguna" };
+    onStateChange();
+  }
+
+  async function resolveManualChainedEncounter(encounter) {
+    const step = encounter.tirada_inicial;
+    const roll = roll2d6(random);
+    const range = step.rangos.find(item => roll.total >= item.min && roll.total <= item.max);
+    if (!range) throw new Error("La tirada inicial de " + encounter.id + " no tiene un resultado aplicable.");
+    logJournal(state, "Tirada de recuperación: " + roll.dice.join(" + ") + " = " + roll.total + ".");
+    logJournal(state, range.mensaje || "Recuperas parte de tus pertenencias.");
+    restoreBelongings(encounter, range.resultado);
+    completeEncounter(encounter);
+    panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || "Recuperas parte de tus pertenencias."));
+    panel.clearOptions();
+    panel.updateHud();
+    if (range.resultado.movimiento_aleatorio) {
+      await moveRandomly("Tras recuperar tus pertenencias, avanzas en una dirección aleatoria.");
+    }
+  }
+
+  function restoreBelongings(encounter, result) {
+    const snapshot = recoverySnapshots.get(encounter.id);
+    if (!snapshot) throw new Error("No existe una copia de las pertenencias para el encuentro " + encounter.id + ".");
+    if (result.todo) {
+      state.mochila = structuredClone(snapshot.mochila);
+      state.equipado = structuredClone(snapshot.equipado);
+      state.dinero = structuredClone(snapshot.dinero);
+      onStateChange();
+      return;
+    }
+    state.mochila = [];
+    state.dinero = { plata: 0, cobre: 0 };
+    state.equipado = { ...state.equipado, armadura: "Ninguna", capa: "Ninguna", daga: "Ninguna", bolsa: "Ninguna" };
+    if (result.bolsa) state.equipado.bolsa = snapshot.equipado.bolsa || "Ninguna";
+    if (result.daga) state.equipado.daga = snapshot.equipado.daga || "Ninguna";
+    const food = snapshot.mochila.find(item => item.tipo === "comida" || data.itemsById.get(item.id)?.efecto_uso === "comida");
+    if (food && result.comidas > 0) {
+      const quantity = Math.min(food.cantidad || 1, result.comidas);
+      state.mochila.push({ ...food, cantidad: quantity });
+    }
+    if (result.arma) {
+      const weapon = snapshot.mochila.find(item => data.itemsById.get(item.id)?.categoria === "arma");
+      if (weapon) state.mochila.push({ ...weapon, cantidad: 1 });
+    }
+    onStateChange();
+  }
   function addEncounterOptions(encounter) {
     for (const option of encounter.opciones || []) {
       panel.addOption(option.texto, () => {
