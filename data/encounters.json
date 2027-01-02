@@ -3996,7 +3996,75 @@
     "habilidad": null,
     "rangos": [],
     "opciones": [],
-    "instrucciones_originales": "Tira dos dados: si obtienes de 2-4, pasa al 277; si es de 5-9, añade 1 a tu Daño Sufrido y tira de nuevo; si es de 10-12, pasa al 128."
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-4, pasa al 277; si es de 5-9, añade 1 a tu Daño Sufrido y tira de nuevo; si es de 10-12, pasa al 128.",
+    "tirada_inicial": {
+      "dados": 2,
+      "habilidad": null,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "277"
+          },
+          "mensaje": "No consigues liberarte y te hundes aún más entre las raíces."
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_308",
+            "danio_sufrido_aumentar": 1
+          },
+          "mensaje": "Las raíces te aprietan y aumentas tu Daño Sufrido en 1. Debes tirar de nuevo."
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "128"
+          },
+          "mensaje": "Consigues liberarte de las raíces del Sauce."
+        }
+      ]
+    },
+    "repetir_308": {
+      "dados": 2,
+      "habilidad": null,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "277"
+          },
+          "mensaje": "No consigues liberarte y te hundes aún más entre las raíces."
+        },
+        {
+          "min": 5,
+          "max": 9,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "repetir_308",
+            "danio_sufrido_aumentar": 1
+          },
+          "mensaje": "Las raíces te aprietan y aumentas tu Daño Sufrido en 1. Debes tirar de nuevo."
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "128"
+          },
+          "mensaje": "Consigues liberarte de las raíces del Sauce."
+        }
+      ]
+    }
   },
   {
     "id": "309",
