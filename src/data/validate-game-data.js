@@ -163,6 +163,7 @@ export function validateGameData(data) {
           assertFinite(range.min, `${path}.min`);
           assertFinite(range.max, `${path}.max`);
           assert(range.max >= range.min, `${path} tiene un rango no válido.`);
+          if (range.mensaje !== undefined) assert(typeof range.mensaje === "string", `${path}.mensaje debe ser texto.`);
           assert(range.resultado && typeof range.resultado.tipo === "string", `${path}.resultado necesita un tipo.`);
           if (range.resultado.tipo === "ir_a_seccion") {
             validateDestination(range.resultado.seccion, `${path}.resultado.seccion`);
@@ -192,6 +193,7 @@ export function validateGameData(data) {
         assert(range.min === nextMin && range.max >= range.min,
           `Los rangos de ${encounter.id} deben estar en orden, sin huecos ni solapamientos.`);
         validateDestination(range.destino, `${path}.destino`);
+        if (range.mensaje !== undefined) assert(typeof range.mensaje === "string", `${path}.mensaje debe ser texto.`);
         nextMin = range.max + 1;
       }
       assert(encounter.rangos.at(-1).max >= 99,
