@@ -168,7 +168,9 @@ export function createEncounterController({
 
     if (encounter.tipo === "tirada") {
       panel.addOption(
-        `🎲 Tirar 2d6 + ${encounter.habilidad || "habilidad"}`,
+        encounter.habilidad
+          ? `🎲 Tirar 2d6 + ${encounter.habilidad}`
+          : "🎲 Tirar 2d6",
         () => resolveEncounterRoll(encounter),
       );
     } else if (encounter.tipo === "tiempo_limite") {
