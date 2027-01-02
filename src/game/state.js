@@ -49,6 +49,7 @@ export function createGameState() {
       (Si prefieres que sea un array serializable para guardar partida en JSON más adelante, usa visitados: [] y en map-scene.js lo conviertes o compruebas con .includes(coordinate)).
     */
     //visitados: new Set(["2D"]), // o la coordenada inicial donde empiece el jugador
+    ultimoCombate: null,
     visitados: ["1D"], // Nota: col: 26, row: 3 en coordTexto(26, 3) es "1D" (27 - 26 = 1, row 3 = "D")
   };
 }

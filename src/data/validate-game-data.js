@@ -78,7 +78,78 @@ export function validateGameData(data) {
       const optionPath = `${path}[${index}]`;
       assert(typeof option.texto === "string", `${optionPath}.texto debe ser texto.`);
       validateDestination(option.destino, `${optionPath}.destino`);
+      if (option.condicion !== undefined) {
+        if (typeof option.condicion === "string") {
+          assert(["huida_exitosa", "espacio_adyacente_con_agua"].includes(option.condicion),
+            `${optionPath}.condicion usa una condición heredada desconocida.`);
+        } else {
+          validateCondition(option.condicion, `${optionPath}.condicion`);
+        }
+      }
     });
+  }
+
+  const conditionStateFields = new Set([
+    "danoSufrido", "resistenciaMax", "minutosTotales", "minutosInicio", "col", "row",
+  ]);
+  const conditionOperators = new Set([
+    "igual", "distinto", "mayor_que", "mayor_o_igual", "menor_que", "menor_o_igual",
+  ]);
+
+  function validateCondition(condition, path) {
+    assert(condition && typeof condition === "object", `${path} debe ser un objeto.`);
+    if (!condition.tipo && condition.si === "tiene_hierba_curativa") {
+      validateDestination(condition.destino, `${path}.destino`);
+      return;
+    }
+    assert(typeof condition.tipo === "string", `${path}.tipo es obligatorio.`);
+    if (condition.destino !== undefined) validateDestination(condition.destino, `${path}.destino`);
+
+    if (condition.tipo === "comparacion_estado") {
+      assert(conditionStateFields.has(condition.campo), `${path} usa un campo de estado no permitido.`);
+      assert(conditionOperators.has(condition.operador), `${path} usa un operador desconocido.`);
+      assert(
+        Object.hasOwn(condition, "valor") || conditionStateFields.has(condition.valor_campo),
+        `${path} necesita valor o valor_campo válido.`,
+      );
+      if (Object.hasOwn(condition, "valor")) {
+        assert(["number", "boolean", "string"].includes(typeof condition.valor), `${path}.valor no es válido.`);
+      }
+    } else if (condition.tipo === "inventario") {
+      assert(itemsById.has(condition.objeto_id), `${path} referencia un objeto inexistente.`);
+      if (condition.cantidad_minima !== undefined) {
+        assert(Number.isInteger(condition.cantidad_minima) && condition.cantidad_minima > 0,
+          `${path}.cantidad_minima debe ser un entero positivo.`);
+      }
+      if (condition.ubicacion !== undefined) {
+        assert(["mochila", "equipado", "cualquiera"].includes(condition.ubicacion),
+          `${path}.ubicacion no es válida.`);
+      }
+    } else if (condition.tipo === "combate_anterior") {
+      assert(encountersById.has(condition.encuentro_id), `${path} referencia un encuentro inexistente.`);
+      assert(condition.campo === "dano_recibido", `${path}.campo debe ser dano_recibido.`);
+      assert(condition.operador === "igual" && typeof condition.valor === "boolean",
+        `${path} debe comparar dano_recibido con un booleano.`);
+    } else if (condition.tipo === "historial") {
+      assert(encountersById.has(condition.encuentro_id), `${path} referencia un encuentro inexistente.`);
+    } else if (condition.tipo === "tiempo") {
+      assert(conditionOperators.has(condition.operador), `${path} usa un operador desconocido.`);
+      assertFinite(condition.minutos, `${path}.minutos`);
+    } else if (condition.tipo === "ubicacion") {
+      assert(
+        (typeof condition.coord === "string" && mapByCoord.has(condition.coord)) ||
+        typeof condition.tipo_terreno === "string" ||
+        typeof condition.adyacente_tipo_terreno === "string",
+        `${path} necesita una coordenada existente o un tipo de terreno.`,
+      );
+    } else if (condition.tipo === "grupo") {
+      assert(["todas", "alguna"].includes(condition.operador), `${path} usa un operador de grupo desconocido.`);
+      assert(Array.isArray(condition.condiciones) && condition.condiciones.length > 0,
+        `${path}.condiciones debe contener al menos una condición.`);
+      condition.condiciones.forEach((child, index) => validateCondition(child, `${path}.condiciones[${index}]`));
+    } else {
+      assert(condition.tipo === "por_defecto", `${path} usa un tipo de condición desconocido.`);
+    }
   }
 
   for (const location of data.map) {
@@ -155,6 +226,16 @@ export function validateGameData(data) {
     assert(!Object.hasOwn(encounter, "exp"),
       `encounters[${encounter.id}] debe usar recompensa.exp en lugar del campo exp.`);
     validateOptions(encounter.opciones || [], `encounters[${encounter.id}].opciones`);
+    if (encounter.condiciones !== undefined) {
+      assert(Array.isArray(encounter.condiciones), `encounters[${encounter.id}].condiciones debe ser una lista.`);
+      let defaultCount = 0;
+      encounter.condiciones.forEach((condition, index) => {
+        validateCondition(condition, `encounters[${encounter.id}].condiciones[${index}]`);
+        if (condition.tipo === "por_defecto") defaultCount += 1;
+      });
+      assert(defaultCount <= 1, `encounters[${encounter.id}] no puede tener más de una condición por defecto.`);
+    }
+
 
     if (encounter.tipo === "tirada_encadenada") {
       const pending = ["tirada_inicial"];

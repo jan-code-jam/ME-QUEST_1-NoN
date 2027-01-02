@@ -108,21 +108,18 @@ A continuación se muestra un ejemplo completo de cómo estructurar cada caso re
     "exp": 1,
     "texto": "Si la serpiente te causó algún daño, pasa al 385; de lo contrario, sigue adelante.",
     "rangos": [],
-    "opciones": [
+    "opciones": [],
+    "condiciones": [
       {
-        "texto": "Continuar",
-        "condicion": {
-          "tipo": "dano_en_combate",
-          "valor": true
-        },
+        "tipo": "combate_anterior",
+        "encuentro_id": "318",
+        "campo": "dano_recibido",
+        "operador": "igual",
+        "valor": true,
         "destino": "385"
       },
       {
-        "texto": "Seguir adelante",
-        "condicion": {
-          "tipo": "dano_en_combate",
-          "valor": false
-        },
+        "tipo": "por_defecto",
         "destino": "mapa"
       }
     ],
@@ -138,17 +135,16 @@ A continuación se muestra un ejemplo completo de cómo estructurar cada caso re
     "exp": 0,
     "texto": "El primer Hobbit al que te encuentras en Cepeda te mira con cautela y hace un movimiento circular alrededor de su cabeza después de que le cuentas todo sobre tu misión.",
     "rangos": [],
-    "opciones": [
+    "opciones": [],
+    "condiciones": [
       {
-        "texto": "Mostrar la daga plateada de Trancos",
-        "condicion": {
-          "tipo": "tiene_item",
-          "item_id": "daga_plateada"
-        },
+        "tipo": "inventario",
+        "objeto_id": "daga_plateada",
+        "ubicacion": "cualquiera",
         "destino": "234"
       },
       {
-        "texto": "No mostrar la daga / No la tienes",
+        "tipo": "por_defecto",
         "destino": "241"
       }
     ],
@@ -204,3 +200,135 @@ A continuación se muestra un ejemplo completo de cómo estructurar cada caso re
 * **Nombres de habilidades sin tildes en la clave:** Usar siempre `PACC`, `PAP`, `PD`, `Huida`, `General`, `Pericia`, `Percepcion`, `Magia` para que coincidan directamente con las propiedades de `estado.habilidades` en `index.html`.
 * **IDs de objetos estandarizados:** Asegurar que los nombres de ítems usados en `condicion.item_id` y `efectos.ganar_items` coincidan con los del inventario del jugador (ej. `daga_plateada`, `lembas`, `hierba`, `espada`).
 * **Párrafos de combate con opción previa:** En encuentros como el `180` (*Oso*, donde puedes elegir *"Hacerte el muerto"* antes de luchar) o el `295` (*Nazgûl*, donde puedes huir saltando al agua), incluir la alternativa dentro del array `opciones` del propio nodo de combate para que el jugador pueda elegir antes de iniciar los asaltos.
+
+
+---
+
+## 4. Condiciones declarativas (implementación actual)
+
+Las condiciones de un encuentro se declaran en el array opcional `condiciones`. El motor las evalúa en orden cuando se abre el encuentro y utiliza la primera condición verdadera. Si ninguna condición normal se cumple, puede utilizarse una condición `por_defecto`. En las tiradas encadenadas, las condiciones también se pueden comprobar después de aplicar el daño declarado en el paso.
+
+Cada condición que redirige el flujo incluye un `destino`. Los destinos se validan con las mismas reglas que las opciones de encuentros.
+
+### Comparación de estado
+
+```json
+{
+  "tipo": "comparacion_estado",
+  "campo": "danoSufrido",
+  "operador": "mayor_que",
+  "valor_campo": "resistenciaMax",
+  "destino": "337"
+}
+```
+
+Campos de estado permitidos actualmente: `danoSufrido`, `resistenciaMax`, `minutosTotales`, `minutosInicio`, `col` y `row`. Operadores: `igual`, `distinto`, `mayor_que`, `mayor_o_igual`, `menor_que` y `menor_o_igual`. Se puede comparar contra `valor` o contra otro campo mediante `valor_campo`.
+
+### Inventario y equipo
+
+```json
+{
+  "tipo": "inventario",
+  "objeto_id": "daga_plateada",
+  "ubicacion": "cualquiera",
+  "cantidad_minima": 1,
+  "destino": "234"
+}
+```
+
+`ubicacion` admite `mochila` (valor predeterminado), `equipado` o `cualquiera`. La comprobación de equipo compara el identificador o el nombre del objeto con el valor guardado en el equipo del personaje.
+
+### Combate anterior e historial
+
+```json
+{
+  "tipo": "combate_anterior",
+  "encuentro_id": "318",
+  "campo": "dano_recibido",
+  "operador": "igual",
+  "valor": true,
+  "destino": "385"
+}
+```
+
+El motor registra si el jugador recibió daño durante cada combate. El tipo `historial` permite comprobar si un encuentro se ha completado durante la sesión:
+
+```json
+{
+  "tipo": "historial",
+  "encuentro_id": "304",
+  "destino": "283"
+}
+```
+
+### Tiempo y ubicación
+
+```json
+{
+  "tipo": "tiempo",
+  "operador": "mayor_o_igual",
+  "minutos": 1200,
+  "destino": "175"
+}
+```
+
+```json
+{
+  "tipo": "ubicacion",
+  "tipo_terreno": "rio",
+  "destino": "319"
+}
+```
+
+La condición de ubicación admite una coordenada concreta (`coord`), el tipo de terreno actual (`tipo_terreno`) o el tipo de terreno de un hex adyacente (`adyacente_tipo_terreno`). La evaluación de adyacencia ya está implementada; para usarla en el catálogo, las casillas fluviales deben estar clasificadas como `rio` en `map.json`.
+
+### Condiciones en opciones
+
+Una opción puede incluir `condicion`. El motor solo muestra esa opción si la condición se cumple; las opciones sin condición siguen visibles. Por ejemplo, la daga plateada solo se puede mostrar si está en la mochila o equipada:
+
+```json
+{
+  "texto": "Mostrar la daga plateada de Trancos",
+  "condicion": {
+    "tipo": "inventario",
+    "objeto_id": "daga_plateada",
+    "ubicacion": "cualquiera"
+  },
+  "destino": "234"
+}
+```
+
+Esta forma se utiliza en las opciones de 222 y 278. En 304, la opción de continuar solo aparece si el encuentro 283 ya se completó.
+
+### Condiciones compuestas y alternativa por defecto
+
+```json
+{
+  "tipo": "grupo",
+  "operador": "todas",
+  "condiciones": [
+    {
+      "tipo": "inventario",
+      "objeto_id": "daga_plateada"
+    },
+    {
+      "tipo": "comparacion_estado",
+      "campo": "danoSufrido",
+      "operador": "menor_que",
+      "valor": 10
+    }
+  ],
+  "destino": "234"
+}
+```
+
+`operador` puede ser `todas` (todas las condiciones deben cumplirse) o `alguna` (basta con una). Para declarar la ruta alternativa:
+
+```json
+{
+  "tipo": "por_defecto",
+  "destino": "mapa"
+}
+```
+
+**Estado y límites actuales:** el historial de encuentros se conserva en memoria durante la sesión; todavía no es un registro persistente de campaña. Las condiciones de 329, 357, 380 y 401 ya utilizan este esquema. Las opciones de 222, 278 y 304 ya usan condiciones declarativas. Las condiciones heredadas en texto `huida_exitosa` (161) y `espacio_adyacente_con_agua` (319) se conservan temporalmente y aún no se evalúan; requieren completar las reglas de combate y clasificar los hexes fluviales en `map.json`. La condición de hierba curativa de 385 permanece en el formato heredado hasta que se implemente el efecto de consumir la hierba y neutralizar el veneno.

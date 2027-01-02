@@ -2,6 +2,7 @@ import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
 import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
 import { logJournal } from "./journal.js";
+import { evaluateCondition, findMatchingCondition } from "./conditions.js";
 
 const legacySections = {
   sec_trancos: {
@@ -57,15 +58,15 @@ export function createEncounterController({
 
   async function enterLocation(coord) {
     const entryId = ++entrySequence;
-    renderLocation(coord);
     const location = data.mapByCoord.get(coord);
+    await renderLocation(coord, { showOptions: !location?.encuentro_entrada });
     if (!location?.encuentro_entrada) return;
     const encounter = data.encountersById.get(location.encuentro_entrada);
     if (!encounter) throw new Error(`La casilla ${coord} referencia un encuentro de entrada inexistente: "${location.encuentro_entrada}".`);
     await resolveAutomaticEntry(location, encounter, entryId);
   }
 
-  function renderLocation(coord) {
+  async function renderLocation(coord, { showOptions = true, message = "" } = {}) {
     const location = data.mapByCoord.get(coord) || {
       nombre: "Tierras Salvajes",
       tipo: "llanura",
@@ -75,21 +76,28 @@ export function createEncounterController({
     };
 
     panel.setCombatLog();
-    panel.setNarrative(location.nombre || location.coord || "Tierras Salvajes", location.texto);
+    panel.setNarrative(
+      location.nombre || location.coord || "Tierras Salvajes",
+      message ? `${location.texto}\\n\\n${message}` : location.texto,
+    );
     panel.clearOptions();
 
-    if (Array.isArray(location.opciones) && location.opciones.length > 0) {
-      for (const option of location.opciones) {
+    if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
+      const visibleOptions = location.opciones.filter((option) =>
+        !option.condicion || typeof option.condicion === "string" || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+      );
+      for (const option of visibleOptions) {
         panel.addOption(option.texto.split("(")[0], () => {
-          if (!option.destino || option.destino === "mapa") returnToMap();
-          else showEncounter(option.destino);
+          if (!option.destino || option.destino === "mapa") return;
+          return showEncounter(option.destino);
         });
       }
-    } else if (location.encuentro) {
+    } else if (showOptions && location.encuentro) {
       panel.addOption("🔍 Explorar evento en esta casilla", () =>
         showLegacySection(location.encuentro),
       );
     }
+    await panel.presentModal?.({ icon: "🧭" });
   }
 
   async function resolveAutomaticEntry(location, encounter, entryId) {
@@ -113,10 +121,9 @@ export function createEncounterController({
       switch (result.tipo) {
         case "ir_a_seccion":
           await showEncounter(result.seccion);
-          return;
+          return "routed";
         case "ejecutar_tirada":
-          await resolveStep(result.tirada);
-          return;
+          return resolveStep(result.tirada);
         case "movimiento_aleatorio": {
           const destination = chooseRandomAdjacentCoordinate(location.coord, random);
           await onRandomMove(destination, {
@@ -124,20 +131,21 @@ export function createEncounterController({
             reason: "Te pierdes y avanzas en una dirección aleatoria",
             entryId,
           });
-          return;
+          return "moved";
         }
         case "continuar":
-          return;
+          return "continue";
         default:
           throw new Error(`Tipo de resultado desconocido "${result.tipo}" en ${encounter.id}.`);
       }
     }
 
     panel.setNarrative(location.nombre || location.coord, location.texto);
-    await resolveStep("tirada_inicial");
+    const outcome = await resolveStep("tirada_inicial");
+    if (outcome === "continue") await renderLocation(location.coord);
   }
 
-  async function showEncounter(id) {
+  async function showEncounter(id, additionalText = "") {
     const dialogueUrl = getDialogueUrl(id);
     if (dialogueUrl) {
       navigateToDialogue(dialogueUrl);
@@ -146,7 +154,7 @@ export function createEncounterController({
 
     const encounter = data.encountersById.get(id);
     if (!encounter) {
-      showLegacySection(id);
+      await showLegacySection(id);
       return;
     }
 
@@ -168,7 +176,21 @@ export function createEncounterController({
       });
     }
     await encounterTimeSteps.get(encounter.id);
-    panel.setNarrative(encounter.titulo, encounter.texto);
+
+    const matchingCondition = findMatchingCondition(encounter.condiciones, { state, data, completedEncounters });
+    if (matchingCondition?.destino) {
+      completeEncounter(encounter);
+      const conditionMessage = matchingCondition.mensaje || additionalText;
+      if (matchingCondition.destino === "mapa") await returnToMap(conditionMessage);
+      else if (matchingCondition.destino !== encounter.id) await showEncounter(matchingCondition.destino, conditionMessage);
+      return;
+    }
+
+    panel.setCombatLog();
+    panel.setNarrative(
+      encounter.titulo,
+      additionalText ? `${encounter.texto}\\n\\n${additionalText}` : encounter.texto,
+    );
     panel.clearOptions();
 
     if (encounter.tipo === "tirada") {
@@ -191,12 +213,11 @@ export function createEncounterController({
     }
 
     if (encounter.tipo === "movimiento_aleatorio") {
-      await moveRandomly("Avanzas en una dirección aleatoria.");
-      return;
+      panel.addOption("Continuar", () => moveRandomly("Avanzas en una dirección aleatoria."));
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
-      addCombatOption(encounter, 0);
+      await addCombatOption(encounter, 0);
     }
 
     if (encounter.tipo === "tienda") {
@@ -210,6 +231,7 @@ export function createEncounterController({
     }
 
     addEncounterOptions(encounter);
+    await panel.presentModal?.({ icon: encounter.tipo === "combate" ? "⚔️" : "📜" });
   }
 
   function prepareBelongingsRecovery(encounter) {
@@ -232,8 +254,8 @@ export function createEncounterController({
         state.danoSufrido += step.danio_sufrido_aumentar;
         logJournal(state, "Aumenta tu Daño Sufrido en " + step.danio_sufrido_aumentar + ".");
         onStateChange();
-        const failedCondition = (encounter.condiciones || []).find(condition => condition.si === "danio_sufrido_supera_resistencia");
-        if (failedCondition && state.danoSufrido > state.resistenciaMax) {
+        const failedCondition = findMatchingCondition(encounter.condiciones, { state, data, completedEncounters });
+        if (failedCondition?.destino) {
           completeEncounter(encounter);
           panel.setNarrative(encounter.titulo, encounter.texto + "\\n\\nTu Daño Sufrido supera tu Resistencia.");
           panel.clearOptions();
@@ -261,7 +283,7 @@ export function createEncounterController({
         panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
         panel.clearOptions();
         panel.updateHud();
-        return showEncounter(result.seccion);
+        return showEncounter(result.seccion, range.mensaje || "");
       }
       if (result.tipo === "recuperar_pertenencias") {
         restoreBelongings(encounter, result);
@@ -286,6 +308,7 @@ export function createEncounterController({
         panel.clearOptions();
         addEncounterOptions(encounter);
         panel.updateHud();
+        await panel.presentModal?.({ icon: "🎲" });
         return;
       }
       if (result.tipo === "continuar") {
@@ -326,7 +349,10 @@ export function createEncounterController({
     onStateChange();
   }
   function addEncounterOptions(encounter) {
-    for (const option of encounter.opciones || []) {
+    const visibleOptions = (encounter.opciones || []).filter((option) =>
+      !option.condicion || typeof option.condicion === "string" || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+    );
+    for (const option of visibleOptions) {
       panel.addOption(option.texto, () => {
         completeEncounter(encounter);
         if (!option.destino || option.destino === "mapa") returnToMap();
@@ -339,7 +365,7 @@ export function createEncounterController({
     }
   }
 
-  function resolveDamageRoll(encounter) {
+  async function resolveDamageRoll(encounter) {
     const roll = roll2d6(random);
     const damage = roll.total;
     state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
@@ -349,6 +375,7 @@ export function createEncounterController({
     panel.clearOptions();
     addEncounterOptions(encounter);
     panel.updateHud();
+    await panel.presentModal?.({ icon: "🎲" });
   }
   async function moveAdjacentTo(targetCoord) {
     const from = coordTexto(state.col, state.row);
@@ -379,8 +406,9 @@ export function createEncounterController({
         encounter.titulo,
         `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
       );
-      if (range.destino === "mapa") returnToMap();
-      else await showEncounter(range.destino);
+      const timeMessage = `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`;
+      if (range.destino === "mapa") await returnToMap(timeMessage);
+      else await showEncounter(range.destino, timeMessage);
       return;
     }
 
@@ -400,24 +428,25 @@ export function createEncounterController({
 
     if (!range) {
       if (encounter.destino_si_sin_rango === "mapa") {
-        returnToMap(outcomeText);
+        await returnToMap(outcomeText);
       } else {
         panel.setNarrative(
           encounter.titulo,
           `${resultText} Ningún resultado coincide.`,
         );
+        await panel.presentModal?.({ icon: "🎲" });
       }
       return;
     }
 
     completeEncounter(encounter);
     panel.setNarrative(encounter.titulo, outcomeText);
-    if (range.destino === "mapa") returnToMap();
+    if (range.destino === "mapa") await returnToMap(outcomeText);
     else if (range.destino === "movimiento_aleatorio") await moveRandomly(outcomeText);
-    else await showEncounter(range.destino);
+    else await showEncounter(range.destino, outcomeText);
   }
 
-  function addCombatOption(encounter, enemyIndex) {
+  async function addCombatOption(encounter, enemyIndex) {
     const combat = encounter.combate;
     const enemyIds = combat.enemigos_ids || [combat.enemigo_id];
     const enemyTemplate = data.enemiesById.get(enemyIds[enemyIndex]);
@@ -426,7 +455,7 @@ export function createEncounterController({
     if (enemy.pr === 0) {
       if (enemyIndex + 1 < enemyIds.length) return addCombatOption(encounter, enemyIndex + 1);
       completeEncounter(encounter);
-      showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
+      await showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
       return;
     }
     const groupLabel = enemyIds.length > 1 ? ` (${enemyIndex + 1} de ${enemyIds.length})` : "";
@@ -436,7 +465,14 @@ export function createEncounterController({
   }
 
   async function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
+    const damageBefore = state.danoSufrido;
     const result = resolveCombatRound(state, enemy);
+    if (encounter?.id) {
+      const previous = state.ultimoCombate?.encuentro_id === encounter.id
+        ? state.ultimoCombate
+        : { encuentro_id: encounter.id, dano_recibido: false };
+      state.ultimoCombate = { ...previous, dano_recibido: previous.dano_recibido || state.danoSufrido > damageBefore };
+    }
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
 
@@ -444,24 +480,30 @@ export function createEncounterController({
       if (enemyIndex + 1 < enemyIds.length) {
         panel.appendNarrative(result.message);
         panel.clearOptions();
-        addCombatOption(encounter, enemyIndex + 1);
+        await addCombatOption(encounter, enemyIndex + 1);
+        await panel.presentModal?.({ icon: "⚔️" });
       } else {
         completeEncounter(encounter);
-        await showCombatResult(destinations.destino_victoria, result.message);
+        await showCombatResult(destinations.destino_victoria, `${result.log}\\n\\n${result.message}`);
       }
     } else if (result.outcome === "defeat") {
-      await showCombatResult(destinations.destino_derrota, result.message);
+      await showCombatResult(destinations.destino_derrota, `${result.log}\\n\\n${result.message}`);
+    } else if (result.outcome === "continue") {
+      panel.clearOptions();
+      panel.addOption(`⚔️ Continuar luchando contra ${enemy.nombre}`, () =>
+        resolveCombat(enemy, destinations, encounter, enemyIndex, enemyIds),
+      );
+      await panel.presentModal?.({ icon: "⚔️" });
     } else if (result.outcome === "escape") {
-      returnToMap(result.message);
+      await returnToMap(`${result.log}\\n\\n${result.message}`);
     }
   }
 
   async function showCombatResult(destination, message) {
     if (destination && destination !== "mapa") {
-      await showEncounter(destination);
-      panel.appendNarrative(message);
+      await showEncounter(destination, message);
     } else {
-      returnToMap(message);
+      await returnToMap(message);
     }
   }
 
@@ -502,7 +544,7 @@ export function createEncounterController({
     onStateChange();
   }
 
-  function showLegacySection(id) {
+  async function showLegacySection(id) {
     const section = legacySections[id];
     if (!section) {
       panel.setNarrative(
@@ -511,6 +553,7 @@ export function createEncounterController({
       );
       panel.clearOptions();
       panel.addOption("Volver al mapa", () => returnToMap());
+      await panel.presentModal?.({ icon: "📜" });
       return;
     }
 
@@ -546,12 +589,12 @@ export function createEncounterController({
       };
       panel.addOption(option.text, action);
     }
+    await panel.presentModal?.({ icon: "📜" });
   }
 
-  function returnToMap(message) {
+  async function returnToMap(message) {
     const coord = coordTexto(state.col, state.row);
-    renderLocation(coord);
-    if (message) panel.appendNarrative(message);
+    await renderLocation(coord, { message });
   }
 
   return { enterLocation, renderLocation, returnToMap, showEncounter };
