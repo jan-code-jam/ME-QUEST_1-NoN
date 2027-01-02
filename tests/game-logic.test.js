@@ -814,3 +814,28 @@ test("data validation rejects malformed declarative encounter conditions", async
   }];
   assert.throws(() => validateGameData(data), /campo de estado no permitido/);
 });
+
+
+test("combat stores whether the player received damage for later conditions", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  const originalRandom = Math.random;
+  const values = [0, 0];
+  try {
+    Math.random = () => values.shift() ?? 0;
+    await controller.showEncounter("318");
+    await panel.options[0].action();
+  } finally {
+    Math.random = originalRandom;
+  }
+
+  assert.equal(state.ultimoCombate.encuentro_id, "318");
+  assert.equal(state.ultimoCombate.dano_recibido, true);
+  assert(state.danoSufrido > 0);
+});
