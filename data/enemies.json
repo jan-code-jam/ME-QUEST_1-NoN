@@ -138,5 +138,25 @@
     "pr": 26,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_carro",
+    "nombre": "Hombre del carro",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_148",
+    "nombre": "Hombre corpulento",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 23,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
