@@ -1,5 +1,6 @@
 import { getCampaignTime } from "../game/time.js";
 import { renderJournal } from "../game/journal.js";
+import { showModal } from "./modal.js";
 
 export function createStoryPanel(state, characterSheet) {
   
@@ -12,6 +13,7 @@ export function createStoryPanel(state, characterSheet) {
   const narrative = document.getElementById("texto-narrativo");
   const options = document.getElementById("contenedor-opciones");
   const combatLog = document.getElementById("log-combate");
+  let optionActions = [];
 
   storyTab.addEventListener("click", () => setTab("historia"));
   characterTab.addEventListener("click", () => setTab("ficha"));
@@ -89,6 +91,7 @@ export function createStoryPanel(state, characterSheet) {
 
   function clearOptions() {
     options.replaceChildren();
+    optionActions = [];
   }
 
   function addOption(label, onClick) {
@@ -97,6 +100,21 @@ export function createStoryPanel(state, characterSheet) {
     button.textContent = label;
     button.addEventListener("click", onClick);
     options.appendChild(button);
+    optionActions.push({ label, onClick });
+  }
+
+  async function presentModal({ icon = "📜" } = {}) {
+    const choices = optionActions.length
+      ? optionActions.map((option, index) => ({ id: String(index), label: option.label }))
+      : [{ id: "continue", label: "Continuar" }];
+    const selected = await showModal({
+      title: title.textContent,
+      body: narrative.textContent,
+      icon,
+      choices,
+    });
+    const option = optionActions[Number(selected)];
+    if (option) await option.onClick();
   }
 
   function setCombatLog(text = "") {
@@ -114,6 +132,7 @@ export function createStoryPanel(state, characterSheet) {
     clearOptions,
     setCombatLog,
     setNarrative,
+    presentModal,
     setTab,
     updateHud,
   };
