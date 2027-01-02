@@ -476,3 +476,20 @@ test("skill-check encounter rolls and player-facing outcomes are recorded in the
   assert.match(state.diario[0].text, /Tirada: 4 \+ 4 \+ .*\(General\) = /);
   assert.match(state.diario[1].text, /Te pierdes entre la maleza|Encuentras el camino/);
 });
+
+
+test("automatic chained entry rolls and their outcomes are recorded in the journal", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert(state.diario.some(entry => /Tirada automática: 1 \+ 1 = 2/.test(entry.text)));
+  assert(state.diario.some(entry => /El resultado te lleva a la sección 304/.test(entry.text)));
+});
