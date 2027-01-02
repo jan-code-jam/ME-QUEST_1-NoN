@@ -133,6 +133,11 @@ export function validateGameData(data) {
         typeof condition.tipo_terreno === "string",
         `${path} necesita una coordenada existente o un tipo de terreno.`,
       );
+    } else if (condition.tipo === "grupo") {
+      assert(["todas", "alguna"].includes(condition.operador), `${path} usa un operador de grupo desconocido.`);
+      assert(Array.isArray(condition.condiciones) && condition.condiciones.length > 0,
+        `${path}.condiciones debe contener al menos una condición.`);
+      condition.condiciones.forEach((child, index) => validateCondition(child, `${path}.condiciones[${index}]`));
     } else {
       assert(condition.tipo === "por_defecto", `${path} usa un tipo de condición desconocido.`);
     }
