@@ -102,11 +102,21 @@
     "pacc": 6,
     "pd": 4,
     "pr": 45,
-    "exp": 45,
+    "exp": 0,
     "sprite": "assets/sprites/tumulario.png",
     "ambiente": "tumulos",
     "espectral": true,
     "intro": "¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.",
+    "variantes_2d6": []
+  },
+  {
+    "id": "wight_invisible_224",
+    "nombre": "Wight invisible",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 2,
+    "pr": 29,
+    "exp": 0,
     "variantes_2d6": []
   },
   {
