@@ -110,7 +110,7 @@
     "variantes_2d6": []
   },
   {
-    "id": "hombre_106",
+    "id": "hombre",
     "nombre": "Hombre",
     "tipo": "fijo",
     "pacc": 1,
