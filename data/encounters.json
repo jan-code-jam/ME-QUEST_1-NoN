@@ -2088,7 +2088,7 @@
     "rangos": [],
     "opciones": [],
     "combate": {
-      "enemigo_id": "tumulario_wight",
+      "enemigo_id": "wight_invisible_224",
       "sorprendido": false,
       "permite_huir": false,
       "destino_victoria": "110",
