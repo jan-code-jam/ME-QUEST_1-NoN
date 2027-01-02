@@ -17,6 +17,24 @@ permissions:
   pull-requests: write
 
 jobs:
+  lint:
+    name: JavaScript lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Check JavaScript for undeclared variables
+        run: npm run lint
+
   test:
     name: Automated game tests
     runs-on: ubuntu-latest
@@ -37,7 +55,7 @@ jobs:
           node --test --test-reporter=junit tests/game-logic.test.js > raw-test-results.xml
           test_status=$?
           set -e
-          node --input-type=module -e 'import { readFileSync, writeFileSync } from "node:fs"; const xml = readFileSync("raw-test-results.xml", "utf8"); const wrapped = xml.replace("<testsuites>", "<testsuites>\\n  <testsuite name=\"Game logic tests\">").replace("</testsuites>", "  </testsuite>\\n</testsuites>"); writeFileSync("test-results.xml", wrapped);'
+          node --input-type=module -e 'import { readFileSync, writeFileSync } from "node:fs"; const xml = readFileSync("raw-test-results.xml", "utf8"); const wrapped = xml.replace("<testsuites>", "<testsuites>\\n  <testsuite name=\\"Game logic tests\\">").replace("</testsuites>", "  </testsuite>\\n</testsuites>"); writeFileSync("test-results.xml", wrapped);'
           exit "$test_status"
 
       - name: Publish readable test report
