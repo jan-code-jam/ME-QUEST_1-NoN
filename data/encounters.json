@@ -3040,7 +3040,8 @@
     "instrucciones_originales": "Tira dos dados y aumenta tu Daño Sufrido en esa cantidad. Si sigues explorando el castillo, pasa al 112; de lo contrario, sigue adelante.",
     "recompensa": {
       "exp": 2
-    }
+    },
+    "dados": 2
   },
   {
     "id": "269",
@@ -3403,7 +3404,8 @@
     "instrucciones_originales": "Tira dos dados y aumenta tu Daño Sufrido en esa cantidad. Sigue adelante.",
     "recompensa": {
       "exp": 3
-    }
+    },
+    "dados": 2
   },
   {
     "id": "285",
