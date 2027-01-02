@@ -609,8 +609,16 @@ export function createEncounterController({
   }
 
   async function returnToMap(message) {
-    const coord = coordTexto(state.col, state.row);
-    await renderLocation(coord, { message });
+    // The modal that invoked this action has already closed. Re-rendering the
+    // current location here would reopen its entry text (and can retrigger an
+    // automatic encounter such as the one on 5F).
+    panel.clearOptions();
+    panel.setCombatLog();
+    panel.setNarrative(
+      "Mapa",
+      message || "Puedes continuar el viaje.",
+    );
+    panel.updateHud?.();
   }
 
   return { enterLocation, renderLocation, returnToMap, showEncounter };
