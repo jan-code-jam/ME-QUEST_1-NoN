@@ -78,6 +78,7 @@ export function validateGameData(data) {
       const optionPath = `${path}[${index}]`;
       assert(typeof option.texto === "string", `${optionPath}.texto debe ser texto.`);
       validateDestination(option.destino, `${optionPath}.destino`);
+      if (option.condicion !== undefined) validateCondition(option.condicion, `${optionPath}.condicion`);
     });
   }
 
@@ -130,7 +131,8 @@ export function validateGameData(data) {
     } else if (condition.tipo === "ubicacion") {
       assert(
         (typeof condition.coord === "string" && mapByCoord.has(condition.coord)) ||
-        typeof condition.tipo_terreno === "string",
+        typeof condition.tipo_terreno === "string" ||
+        typeof condition.adyacente_tipo_terreno === "string",
         `${path} necesita una coordenada existente o un tipo de terreno.`,
       );
     } else if (condition.tipo === "grupo") {
