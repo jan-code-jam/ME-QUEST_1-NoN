@@ -700,40 +700,7 @@
         "destino": "mapa"
       }
     ],
-    "evento_entrada": {
-      "tipo": "tirada_encadenada",
-      "tirada_inicial": {
-        "dados": 2,
-        "rangos": [
-          {
-            "min": 2,
-            "max": 4,
-            "destino": "304"
-          },
-          {
-            "min": 5,
-            "max": 12,
-            "siguiente": "segunda_tirada"
-          }
-        ]
-      },
-      "segunda_tirada": {
-        "dados": 2,
-        "habilidad": "General",
-        "rangos": [
-          {
-            "min": 2,
-            "max": 7,
-            "efecto": "movimiento_aleatorio"
-          },
-          {
-            "min": 8,
-            "max": 99,
-            "efecto": "continuar"
-          }
-        ]
-      }
-    }
+    "encuentro_entrada": "5H"
   },
   {
     "coord": "6A",
