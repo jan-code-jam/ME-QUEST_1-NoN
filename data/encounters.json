@@ -7746,5 +7746,101 @@
       "marcar_aviso_alforzada_fallido": true
     },
     "instrucciones_originales": "Una lágrima llega a tus ojos mientras contemplas las ruinas humeantes del pueblo y los árboles carbonizados a lo largo del borde del bosque circundante. Llegas muy tarde. Alforzada ha sentido la ira del Señor Oscuro. Sigue adelante."
+  },
+  {
+    "id": "451",
+    "tipo": "decision",
+    "titulo": "Registras el cuerpo del hombre y la habitación",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 15
+    },
+    "texto": "El hombre yace sangrando a tus pies. Rebuscas en su cuerpo y encuentras una pieza de plata y su cuchillo. Después registras la habitación y encuentras una lanza.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "pendiente": "Añadir 1 pieza de plata, 1 cuchillo y 1 lanza al inventario del jugador."
+    },
+    "instrucciones_originales": "El hombre yace sangrando y aún a tus pies. Rebuscas en su cuerpo y encuentras solo una pieza de plata y su cuchillo. Buscas en la habitación y no encuentras nada de interés excepto la lanza. Sigue adelante."
+  },
+  {
+    "id": "452",
+    "tipo": "decision",
+    "titulo": "Gildor te entrega Athelas",
+    "tiempo": 30,
+    "texto": "Gildor te guía silenciosa y rápidamente a través de los bosques y la espesura de los matorrales. Al llegar a un claro, se detiene y señala hacia el noroeste. «Hobbiton se encuentra a quince kilómetros en esa dirección», dice. Te entrega dos dosis de Athelas, una hierba curativa. Cuando le pides consejo, sacude su noble cabeza: «El consejo es una criatura peligrosa, joven. Demasiado es tan malo como lo es muy poco. Confía en ti mismo, ese es mi consejo». Después desaparece en el bosque. Ahora estás en el espacio 24F.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar desde 24F",
+        "destino": "24F"
+      }
+    ],
+    "efectos": {
+      "pendiente": "Añadir 2 dosis del objeto hierba_curativa (Athelas) al inventario y trasladar al jugador a 24F."
+    },
+    "instrucciones_originales": "Gildor te guía silenciosa y rápidamente a través de los bosques y la espesura de los matorrales. Cuando llegáis a un claro, él se detiene y señala al horizonte. “Hobbiton se encuentra a quince kilómetros en esa dirección”, dice, apuntando hacia el noroeste. “Ve ahora y toma esto contigo”. Te da dos dosis de una hierba curativa, Athelas. Le pides consejo, pero Gildor sacude su noble cabeza. “El consejo es una criatura peligrosa, joven. Demasiado es tan malo como lo es muy poco. Confía en ti mismo, ese es mi consejo”. Tras estas palabras él desaparece en el bosque en un abrir y cerrar de ojos. Ahora estás en el espacio 24F. Sigue adelante."
+  },
+  {
+    "id": "453",
+    "tipo": "decision",
+    "titulo": "Observas a cuatro Orcos con su botín",
+    "tiempo": 5,
+    "texto": "Observas a cuatro Orcos reunidos alrededor de un montón de botín, peleándose por unas baratijas. No se han percatado de tu presencia. Debes decidir cómo actuar.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra los Orcos",
+        "destino": "245"
+      },
+      {
+        "texto": "Burlar a los Orcos y robar su botín",
+        "destino": "213"
+      }
+    ],
+    "instrucciones_originales": "Observas a cuatro Orcos reunidos alrededor de un amontonado botín, peleando por baratijas. No se percatan de tu presencia. Realiza una acción: Si luchas contra los Orcos, pasa al 245. Si “burlas” a los Orcos, pasa al 213."
+  },
+  {
+    "id": "454",
+    "tipo": "decision",
+    "titulo": "Fallowfields acepta advertir a Alforzada",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 25
+    },
+    "texto": "Tu historia intriga a tus anfitriones y comienzan a agitarse. El posadero proclama en voz alta: «¡Fallowfields te ayudará a advertir a los ciudadanos de Alforzada!». Has conseguido que acepten transmitir la advertencia.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_alforzada": true
+    },
+    "instrucciones_originales": "Tu historia intriga a tus anfitriones y comienzan a agitarse. El posadero proclama a viva voz: “¡Fallowfields te ayudará a advertir a los ciudadanos de Alforzada!”. Anota en tu Tarjeta de Identificación del Personaje que advertiste con éxito a Alforzada y toma nota del tiempo. Sigue adelante."
+  },
+  {
+    "id": "455",
+    "tipo": "final",
+    "titulo": "No has completado la misión",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "No has logrado completar tu misión principal. Puede que hayas conseguido advertir a parte de la Comarca, pero la sombría mano del Señor Oscuro ya ha caído sobre la mayoría de sus habitantes. Solo te queda lamentarte y pensar qué podría haber pasado si hubieras sido un poco más rápido y hubieras tenido algo más de fortuna al tomar tus decisiones. Debes volver a intentarlo desde el principio.",
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "finalizar_mision": false,
+      "reiniciar_partida": true
+    },
+    "instrucciones_originales": "No has logrado completar tu misión principal. Puede que hayas conseguido advertir a parte de la Comarca, pero la sombría mano del Señor Oscuro ya ha caído sobre la mayoría de sus habitantes. Ahora solo te queda lamentarte mientras piensas una y otra vez que podría haber pasado si hubieras sido un poco más rápido y hubieras tenido algo más de fortuna a la hora de tomar tus decisiones. Vuelve a intentarlo desde el principio."
   }
 ]
