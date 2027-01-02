@@ -973,7 +973,10 @@
     "rangos": [],
     "opciones": [],
     "combate": {
-      "enemigo_id": "hombres_173",
+      "enemigos_ids": [
+        "hombre_173_1",
+        "hombre_173_2"
+      ],
       "sorprendido": false,
       "permite_huir": true,
       "destino_victoria": "164",
@@ -1466,7 +1469,7 @@
       "exp": 1
     },
     "texto": "Un impulso antinatural y abrumador de dormir te invade. Intentas luchar contra esta sensación.",
-    "habilidad": "Magica",
+    "habilidad": "Magia",
     "rangos": [
       {
         "min": 2,
@@ -2518,7 +2521,12 @@
     "texto": "Debes luchar contra los cuatro Orcos.",
     "opciones": [],
     "combate": {
-      "enemigo_id": "orcos_grupo_245",
+      "enemigos_ids": [
+        "orco_245_1",
+        "orco_245_2",
+        "orco_245_3",
+        "orco_245_4"
+      ],
       "sorprendido": false,
       "permite_huir": false,
       "destino_victoria": "194",
@@ -2829,8 +2837,10 @@
     "efectos": null,
     "combate": {
       "enemigo_id": "ermitaño",
-      "victoria": "138",
-      "derrota": "118"
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "138",
+      "destino_derrota": "118"
     },
     "tienda": null,
     "instrucciones_originales": "Ermitaño: PACC 3, PD 0, PR 32. Si ganas la pelea, pasa al 138; si pierdes, pasa al 118."
@@ -3118,10 +3128,15 @@
     "opciones": [],
     "efectos": null,
     "combate": {
-      "enemigo_id": "salteadores_duo",
-      "victoria": "182",
-      "derrota": "188",
-      "modificador_huida": -2
+      "enemigos_ids": [
+        "salteador_272_1",
+        "salteador_272_2"
+      ],
+      "sorprendido": false,
+      "permite_huir": true,
+      "modificador_huida": -2,
+      "destino_victoria": "182",
+      "destino_derrota": "188"
     },
     "tienda": null,
     "instrucciones_originales": "Resta 2 de cualquier intento de huida. Salteador #1: PACC 1, PD -1, PR 28. Salteador #2: PACC 0, PD 0, PR 24. Si ganas la pelea, pasa al 182; si pierdes la pelea, pasa al 188."
