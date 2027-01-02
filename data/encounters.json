@@ -2051,7 +2051,12 @@
       },
       {
         "texto": "🗡️ Mostrarle la daga plateada de Trancos",
-        "destino": "234"
+        "destino": "234",
+        "condicion": {
+          "tipo": "inventario",
+          "objeto_id": "daga_plateada",
+          "ubicacion": "cualquiera"
+        }
       }
     ],
     "instrucciones_originales": "El primer Hobbit al que te encuentras en Cepeda te mira con cautela y hace un movimiento circular alrededor de su cabeza después de que le cuentas todo sobre tu misión. Si no tienes la daga plateada que Trancos te entregó o si tienes la daga plateada y no quieres mostrársela al Hobbit, pasa al 241. Si tienes la daga plateada y se la enseñas al Hobbit, pasa al 234.",
@@ -3297,7 +3302,12 @@
     "opciones": [
       {
         "texto": "Si tienes la daga de Trancos, ir al comerciante",
-        "destino": "134"
+        "destino": "134",
+        "condicion": {
+          "tipo": "inventario",
+          "objeto_id": "daga_plateada",
+          "ubicacion": "cualquiera"
+        }
       },
       {
         "texto": "Continuar",
@@ -3905,7 +3915,11 @@
     "opciones": [
       {
         "texto": "Continuar, si ya conociste a Gildor y los Elfos",
-        "destino": "mapa"
+        "destino": "mapa",
+        "condicion": {
+          "tipo": "historial",
+          "encuentro_id": "283"
+        }
       },
       {
         "texto": "Acercarte a los cantores",
