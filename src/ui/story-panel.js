@@ -3,6 +3,7 @@ import { renderJournal } from "../game/journal.js";
 import { showModal } from "./modal.js";
 
 export function createStoryPanel(state, characterSheet) {
+  let optionActions = [];
   
 /*
   const storyView = document.getElementById("vista-historia");
