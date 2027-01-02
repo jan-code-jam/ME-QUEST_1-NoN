@@ -839,3 +839,25 @@ test("combat stores whether the player received damage for later conditions", as
   assert.equal(state.ultimoCombate.dano_recibido, true);
   assert(state.danoSufrido > 0);
 });
+
+
+test("automatic entry that continues reopens the location modal with its options", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.2, 0.7, 0.2, 0.7];
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(panel.modals.length, 2);
+  assert.equal(panel.modals[0].title, "5H");
+  assert.equal(panel.modals[1].title, "5H");
+  assert(panel.modals[1].options.length > 0);
+});
