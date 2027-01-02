@@ -280,7 +280,25 @@ El motor registra si el jugador recibió daño durante cada combate. El tipo `hi
 }
 ```
 
-La condición de ubicación admite una coordenada concreta (`coord`) o un tipo de terreno (`tipo_terreno`). La comprobación de adyacencia a un río y otras relaciones espaciales quedan pendientes.
+La condición de ubicación admite una coordenada concreta (`coord`), el tipo de terreno actual (`tipo_terreno`) o el tipo de terreno de un hex adyacente (`adyacente_tipo_terreno`). La evaluación de adyacencia ya está implementada; para usarla en el catálogo, las casillas fluviales deben estar clasificadas como `rio` en `map.json`.
+
+### Condiciones en opciones
+
+Una opción puede incluir `condicion`. El motor solo muestra esa opción si la condición se cumple; las opciones sin condición siguen visibles. Por ejemplo, la daga plateada solo se puede mostrar si está en la mochila o equipada:
+
+```json
+{
+  "texto": "Mostrar la daga plateada de Trancos",
+  "condicion": {
+    "tipo": "inventario",
+    "objeto_id": "daga_plateada",
+    "ubicacion": "cualquiera"
+  },
+  "destino": "234"
+}
+```
+
+Esta forma se utiliza en las opciones de 222 y 278. En 304, la opción de continuar solo aparece si el encuentro 283 ya se completó.
 
 ### Condiciones compuestas y alternativa por defecto
 
