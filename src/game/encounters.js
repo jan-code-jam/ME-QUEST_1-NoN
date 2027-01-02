@@ -226,20 +226,51 @@ export function createEncounterController({
   }
 
   async function resolveManualChainedEncounter(encounter) {
-    const step = encounter.tirada_inicial;
-    const roll = roll2d6(random);
-    const range = step.rangos.find(item => roll.total >= item.min && roll.total <= item.max);
-    if (!range) throw new Error("La tirada inicial de " + encounter.id + " no tiene un resultado aplicable.");
-    logJournal(state, "Tirada de recuperación: " + roll.dice.join(" + ") + " = " + roll.total + ".");
-    logJournal(state, range.mensaje || "Recuperas parte de tus pertenencias.");
-    restoreBelongings(encounter, range.resultado);
-    completeEncounter(encounter);
-    panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || "Recuperas parte de tus pertenencias."));
-    panel.clearOptions();
-    panel.updateHud();
-    if (range.resultado.movimiento_aleatorio) {
-      await moveRandomly("Tras recuperar tus pertenencias, avanzas en una dirección aleatoria.");
+    async function resolveStep(stepName) {
+      const step = encounter[stepName];
+      const roll = roll2d6(random);
+      const range = step.rangos.find(item => roll.total >= item.min && roll.total <= item.max);
+      if (!range) throw new Error("La tirada " + stepName + " de " + encounter.id + " no tiene un resultado aplicable.");
+      logJournal(state, "Tirada " + stepName + ": " + roll.dice.join(" + ") + " = " + roll.total + ".");
+      const result = range.resultado;
+      if (result.danio_sufrido_aumentar > 0) {
+        state.danoSufrido += result.danio_sufrido_aumentar;
+        logJournal(state, "Aumenta tu Daño Sufrido en " + result.danio_sufrido_aumentar + ".");
+        onStateChange();
+      }
+      if (range.mensaje) logJournal(state, range.mensaje);
+      if (result.tipo === "ejecutar_tirada") return resolveStep(result.tirada);
+      if (result.tipo === "ir_a_seccion") {
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
+        panel.clearOptions();
+        panel.updateHud();
+        return showEncounter(result.seccion);
+      }
+      if (result.tipo === "recuperar_pertenencias") {
+        restoreBelongings(encounter, result);
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || "Recuperas parte de tus pertenencias."));
+        panel.clearOptions();
+        panel.updateHud();
+        if (result.movimiento_aleatorio) {
+          return moveRandomly("Tras recuperar tus pertenencias, avanzas en una dirección aleatoria.");
+        }
+        return;
+      }
+      if (result.tipo === "movimiento_aleatorio") {
+        completeEncounter(encounter);
+        panel.clearOptions();
+        panel.updateHud();
+        return moveRandomly(range.mensaje || "Avanzas en una dirección aleatoria.");
+      }
+      if (result.tipo === "continuar") {
+        completeEncounter(encounter);
+        return returnToMap(range.mensaje || "Sigues adelante.");
+      }
+      throw new Error("Tipo de resultado desconocido en " + encounter.id + ": " + result.tipo);
     }
+    await resolveStep("tirada_inicial");
   }
 
   function restoreBelongings(encounter, result) {
