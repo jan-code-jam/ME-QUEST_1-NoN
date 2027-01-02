@@ -6970,8 +6970,40 @@
         "mensaje": "Resistes el impulso. Aún puedes decidir si exploras la tumba."
       }
     ],
-    "opciones": [],
-    "instrucciones_originales": "Una abrumadora necesidad de saquear una tumba cercana te golpea. Te imaginas inmensamente rico, colmado de joyas y sentado sobre un montón de piezas de oro. Intentas resistirte a este temerario impulso. Tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si obtienes de 8-12, si quieres, puedes explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la tumba",
+        "destino": "430"
+      },
+      {
+        "texto": "🧭 Resistir la tentación y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Una abrumadora necesidad de saquear una tumba cercana te golpea. Te imaginas inmensamente rico, colmado de joyas y sentado sobre un montón de piezas de oro. Intentas resistirte a este temerario impulso. Tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si obtienes de 8-12, si quieres, puedes explorar la tumba, pasa al 430; de lo contrario, sigue adelante.",
+    "tirada_inicial": {
+      "dados": 2,
+      "habilidad": "Magia",
+      "rangos": [
+        {
+          "min": 2,
+          "max": 7,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "430"
+          },
+          "mensaje": "Cedes a la compulsión y decides explorar la tumba."
+        },
+        {
+          "min": 8,
+          "max": 99,
+          "resultado": {
+            "tipo": "mostrar_opciones"
+          },
+          "mensaje": "Consigues resistirte al impulso. Aun así, puedes decidir explorar la tumba."
+        }
+      ]
+    }
   },
   {
     "id": "decision_408",
@@ -7245,8 +7277,40 @@
         "mensaje": "Resistes el impulso y puedes decidir qué hacer."
       }
     ],
-    "opciones": [],
-    "instrucciones_originales": "Escuchas un gemido espeluznante y sientes una intensa compulsión por explorar una tumba cercana. Intentas resistirte a este impulso, tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si es de 8-12, si deseas explorar la tumba, pasa al 430; de lo contrario, sigue adelante."
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la tumba",
+        "destino": "430"
+      },
+      {
+        "texto": "🧭 Resistir la tentación y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Escuchas un gemido espeluznante y sientes una intensa compulsión por explorar una tumba cercana. Intentas resistirte a este impulso, tira dos dados y añade tu bonificación de Magia: si obtienes de 2-7, cedes al impulso, pasa al 430; si es de 8-12, si deseas explorar la tumba, pasa al 430; de lo contrario, sigue adelante.",
+    "tirada_inicial": {
+      "dados": 2,
+      "habilidad": "Magia",
+      "rangos": [
+        {
+          "min": 2,
+          "max": 7,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "430"
+          },
+          "mensaje": "Cedes a la compulsión y decides explorar la tumba."
+        },
+        {
+          "min": 8,
+          "max": 99,
+          "resultado": {
+            "tipo": "mostrar_opciones"
+          },
+          "mensaje": "Consigues resistirte al impulso. Aun así, puedes decidir explorar la tumba."
+        }
+      ]
+    }
   },
   {
     "id": "decision_421",
