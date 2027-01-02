@@ -1046,35 +1046,12 @@
     "efectos": {
       "ganar_items": [
         {
-          "id": "comida",
+          "id": "lembas",
           "cantidad": 2
         }
       ]
     },
     "instrucciones_originales": "«Bueno, eres muy callado. Me rindo», bromea el hombre. «Que te vaya bien, jovencito. Cuidado con los bandidos y las criaturas del bosque. ¡Y toma estos alimentos!». Te arroja 2 comidas. Sigue adelante."
-  },
-  {
-    "id": "168",
-    "tipo": "decision",
-    "titulo": "Recuperar el equipo robado",
-    "tiempo": 15,
-    "recompensa": {
-      "exp": 2
-    },
-    "texto": "¡Estás libre! Sin embargo, los hombres no saben que has desatado tus ataduras y todavía tienen tu equipo.",
-    "habilidad": null,
-    "rangos": [],
-    "opciones": [
-      {
-        "texto": "🎒 Intentar recuperar tu equipo",
-        "destino": "tirada_pendiente"
-      },
-      {
-        "texto": "🧭 Seguir adelante sin recuperarlo",
-        "destino": "mapa"
-      }
-    ],
-    "instrucciones_originales": "¡Estás libre! Sin embargo, los hombres, que no saben que has desatado tus ataduras, tienen tu equipo. Si intentas recuperar tu equipo, tira dos dados y añade tu bonificación de Pericia: si es de 2-5, pasa al 158; si es de 6-12, pasa al 232. De lo contrario, sigue adelante."
   },
   {
     "id": "169",
