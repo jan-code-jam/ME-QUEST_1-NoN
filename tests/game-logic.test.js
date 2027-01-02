@@ -338,11 +338,20 @@ test("skill-check encounters use canonical skill IDs and cover boosted 2d6 total
 
   assert(checks.length > 0);
   for (const encounter of checks) {
-    assert.equal(typeof createGameState().habilidades[encounter.habilidad], "object",
-      `La habilidad ${encounter.habilidad} de ${encounter.id} debe existir en el estado.`);
-    assert(encounter.rangos.at(-1).max >= 99,
-      `La tirada ${encounter.id} debe contemplar resultados superiores a 12.`);
+    if (encounter.habilidad == null) {
+      assert.equal(encounter.rangos.at(-1).max, 12,
+        `La tirada simple ${encounter.id} debe cubrir los resultados de 2d6.`);
+    } else {
+      assert.equal(typeof createGameState().habilidades[encounter.habilidad], "object",
+        `La habilidad ${encounter.habilidad} de ${encounter.id} debe existir en el estado.`);
+      assert(encounter.rangos.at(-1).max >= 99,
+        `La tirada ${encounter.id} debe contemplar resultados superiores a 12.`);
+    }
   }
+  const simpleRoll = checks.find((encounter) => encounter.id === "189");
+  assert(simpleRoll, "La sección 189 debe estar catalogada.");
+  assert.equal(simpleRoll.habilidad, null);
+  assert.deepEqual(simpleRoll.rangos.map(({ min, max }) => [min, max]), [[2, 3], [4, 6], [7, 12]]);
 });
 
 test("data validation rejects unknown skill IDs and incomplete skill-check ranges", async () => {
