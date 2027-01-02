@@ -7288,5 +7288,463 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Cuando te acercas a la puerta abierta de la tumba, una súbita emoción te recorre la mente al pensar en el tesoro y la aventura que te esperan en tu interior. Rápidamente entras en la oscuridad que te aguarda. Tira dos dados: si es de 2-6, pasa al 140; si es de 7-12, pasa al 105."
+  },
+  {
+    "id": "431",
+    "tipo": "decision",
+    "titulo": "Cepeda ha sido evacuada",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "A medida que la luz baila sobre las aguas que salpican la campiña, entras en Cepeda. Un silencio extraño e inquietante se apodera del pueblo y pronto te das cuenta de que estás solo. El cielo parece volverse gris. Has llegado demasiado tarde: la gente de Cepeda ha huido ante la maldición del Señor Oscuro.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_cepeda_fallido": true
+    },
+    "instrucciones_originales": "A medida que la luz baila sobre las aguas que salpican la campiña, entras en la ciudad. Un silencio extraño e inquietante se apodera del pueblo y solo caminas media docena de metros antes de darte cuenta de que estás solo. ¿Es tu imaginación o el cielo de repente se ha vuelto gris? Llegas demasiado tarde, porque la gente de Cepeda ha huido ante la maldición del Señor Oscuro. Sigue adelante."
+  },
+  {
+    "id": "432",
+    "tipo": "decision",
+    "titulo": "Elegir entre el sendero y el bosque",
+    "tiempo": 5,
+    "texto": "Puedes continuar el viaje por el sendero o abrirte paso a través del bosque.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir por el sendero",
+        "destino": "mapa"
+      },
+      {
+        "texto": "Abrirte paso por el bosque",
+        "destino": "tirada_432"
+      }
+    ],
+    "instrucciones_originales": "Puedes continuar tu viaje utilizando el sendero o abriéndote paso a través del bosque. Si usas el sendero, sigue adelante. De lo contrario, tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "tirada_432",
+    "tipo": "tirada",
+    "titulo": "Perderse al atravesar el bosque",
+    "tiempo": 0,
+    "texto": "Te abres paso entre los árboles y tratas de encontrar de nuevo el rumbo.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "Te pierdes y avanzas en una dirección aleatoria."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues orientarte y continuar."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-7, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "433",
+    "tipo": "decision",
+    "titulo": "Llegada a Casa del Bosque",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un letrero anuncia la entrada a Casa del Bosque, un encantador pueblo Hobbit cercano al Bosque Cerrado. Se corre la voz de que has venido a advertir a la Comarca. Un Hobbit alto llamado Took pide silencio y te invita a seguirlo para hablar en privado.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar con Took",
+        "destino": "427"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDOS A CASA DEL BOSQUE, pone en el letrero a la entrada del pueblo. Ubicado cerca del Bosque Cerrado, este encantador pueblo de Hobbits te abre los brazos. Se corre la voz por la aldea de que has venido a advertir a la Comarca de una catástrofe inminente; algunos dicen que de otro largo invierno. De repente, un Hobbit alto (¡un metro de alto!) avanza hacia ti destacando de entre los demás — me apellido Took, te dice —, y les ruega a todos que se callen. “¡No hablemos más de esto a la intemperie!”, sígueme, te ordena. Pasa al 427."
+  },
+  {
+    "id": "434",
+    "tipo": "tirada",
+    "titulo": "Pies Ligeros escucha tu advertencia",
+    "tiempo": 15,
+    "texto": "El representante de los Shirriffs en Delagua es un carpintero llamado Pies Ligeros. Escucha atentamente tu historia sobre la llegada de los Jinetes mientras fuma su pipa.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "407",
+        "mensaje": "Pies Ligeros no te cree."
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "445",
+        "mensaje": "Pies Ligeros cree tu historia y acepta advertir a Delagua."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "El representante de los Shirriffs en Delagua es un carpintero llamado Pies Ligeros. Él escucha tu historia de la llegada de los Jinetes con gran atención, dando profundas bocanadas a su pipa. Tira dos dados y añade tu bonificación de Percepción: si es de 2-4, pasa al 407; si es de 5-12, pasa al 445."
+  },
+  {
+    "id": "435",
+    "tipo": "tirada",
+    "titulo": "Grainfoot escucha tu advertencia en Los Ranales",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un letrero anuncia la entrada a Los Ranales. El Agua fluye al norte y puede cruzarse por pasarelas y vados. Preguntas por el Shirriff y descubres que es el molinero, Ways Grainfoot. Le cuentas tu historia.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "440",
+        "mensaje": "Grainfoot no cree tu historia."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "406",
+        "mensaje": "Grainfoot te cree y acepta dar la alarma."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "BIENVENIDO A LOS RANALES, se lee en el letrero a la entrada del pueblo junto al camino. El Agua fluye al norte de la ciudad. La plácida corriente se puede cruzar fácilmente por numerosas pasarelas y vados. Preguntas por el Shirriff, que resulta ser el molinero, Ways Grainfoot. Mientras le cuentas tu historia, sus ojos se hacen más y más amplios. Tira dos dados y añade tu bonificación de Percepción: si es de 2-5, pasa al 440; si es de 6-12, pasa al 406."
+  },
+  {
+    "id": "436",
+    "tipo": "decision",
+    "titulo": "Surcos Blancos ha sido evacuada",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Tu fuerza de voluntad se debilita al recorrer las calles desiertas de Surcos Blancos. Un sonido inquietante en el viento te hiela la sangre y echas a correr. Has llegado demasiado tarde para advertir a sus habitantes, aunque quizá aún puedas salvar otra aldea.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_surcos_blancos_fallido": true
+    },
+    "instrucciones_originales": "Tu fuerza de voluntad se debilita mientras caminas y observas las calles desiertas de la ciudad. Un inquietante sonido en el viento, como si este fuera estrangulado por una mano fantasma, te hiela la sangre mientras te giras y corres. Llegas demasiado tarde para advertir a Surcos Blancos, pero tal vez puedas salvar otra aldea. Sigue adelante."
+  },
+  {
+    "id": "437",
+    "tipo": "decision",
+    "titulo": "Casa del Bosque ha sido evacuada",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Tu cólera crece al entrar en la tranquila ciudad de la ladera. Un olor horrible impregna el lugar y no queda rastro de sus habitantes. Las señales de su huida están por todas partes. Las fuerzas de la oscuridad ya han pasado por aquí.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_casa_del_bosque_fallido": true
+    },
+    "instrucciones_originales": "Tu cólera crece cuando entras en la tranquila ciudad de la ladera. Un horrible olor impregna el lugar por todas partes y no hay rastros de la gente del pueblo. Las señales de su huida están en todas partes. Las fuerzas de la oscuridad ya han estado aquí. Llegas demasiado tarde para advertir a Casa del Bosque. Sigue adelante."
+  },
+  {
+    "id": "438",
+    "tipo": "tirada",
+    "titulo": "Tock escucha tu advertencia en Marjala",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Un granjero Hobbit llamado Tock escucha atentamente tu historia y te ofrece agua fresca y comida. «No pareces ser un malhechor», comenta con entusiasmo.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "426",
+        "mensaje": "Tock rechaza tu advertencia."
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "419",
+        "mensaje": "Tock acepta advertir a Marjala."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Un suspicaz granjero Hobbit llamado Tock escucha tu historia atentamente y te ofrece un vaso de agua fresca de manantial y una comida. “No pareces ser un malhechor, para mí”, dice, entusiasta. Tira dos dados y añade tu bonificación de Percepción: si es de 2-4, pasa al 426; si es de 5-12, pasa al 419."
+  },
+  {
+    "id": "439",
+    "tipo": "decision",
+    "titulo": "Llegada a Cepeda",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un gran letrero anuncia «BIENVENIDO A CEPEDA». Debes advertir a los Hobbits cuanto antes. Aunque una corriente fresca y azul parece invitarte a descansar, buscas a alguien de confianza.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a los habitantes de Cepeda",
+        "destino": "222"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDO A CEPEDA, se lee en un gran letrero a la orilla del camino. ¡Debes advertir a los Hobbits de inmediato! Una fresca y azul corriente de agua parece tentarte a tomar un descanso, pero te apresuras a advertir a alguien digno de confianza. Si intentas advertir a los habitantes de Cepeda, pasa al 222; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "440",
+    "tipo": "decision",
+    "titulo": "Grainfoot rechaza tu advertencia",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Grainfoot se asusta ante tu relato. Te mira con incredulidad y se niega a difundir esos rumores. Se marcha para comer y te sugiere que hagas lo mismo. No has conseguido advertir a Los Ranales.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_los_ranales_fallido": true
+    },
+    "instrucciones_originales": "En tu estado de emoción, aparentemente asustas a Grainfoot. Después de girar bruscamente los ojos, te mira y dice: “señor, lo que usted cuenta es una locura. ¡No puede ser cierto! ¡No abrigaremos estos rumores aquí! Es hora de comer y me voy. ¡Te sugiero que hagas lo mismo!”. No has logrado advertir a Los Ranales. Sigue adelante."
+  },
+  {
+    "id": "441",
+    "tipo": "decision",
+    "titulo": "Encuentro con Pock, el trovador errante",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Un hombre con botas de cuero embarradas y capa gris se acerca. Lleva espada, arco y daga, y una lira a la espalda. Se presenta como Pock, un trovador errante, y te ofrece comida y bebida de su mochila.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "💬 Entablar conversación",
+        "destino": "218"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "166"
+      },
+      {
+        "texto": "⚔️ Luchar con él",
+        "destino": "321"
+      }
+    ],
+    "instrucciones_originales": "El hombre viste botas de cuero embarradas y una capa gris, porta una espada, un arco y una daga de plata a su lado. Se detiene mientras se acerca y grita de manera amistosa: “¡Hola! No tienes por qué temerme. Me llamo Pock. Solo soy un trovador errante”. Ves una lira atada a la espalda del hombre. Sus largas piernas y botas de cuero te llaman la atención; él te recuerda a Trancos. “Déjame ofrecerte comida y bebida”, dice. Observas cómo él mete la mano en su mochila y saca una botella y una barra de pan. “El pan no es más fresco que yo, me temo”, dice con una carcajada."
+  },
+  {
+    "id": "442",
+    "tipo": "decision",
+    "titulo": "Llegada a Scary",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un letrero feo y deteriorado anuncia Scary. Te preguntas qué fortuna te ha traído a esta ciudad extraña. Sus pocos habitantes te miran como si fueras un espía o un gusano con extremidades.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Advertir o explorar Scary",
+        "destino": "216"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "SCARY, puede leerse en un feo y estropeado letrero. Te preguntas qué fortuna —buena o mala—, te ha traído a esta sucia y extraña ciudad. Las pocas personas que te encuentras te miran fijamente como si fueras un espía o un gran gusano con extremidades. Si intentas advertir a sus habitantes o explorar la ciudad de Scary, pasa al 216; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "443",
+    "tipo": "decision",
+    "titulo": "Marjala ha sido evacuada",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Caminas por los senderos elevados sobre los diques y setos de Marjala. Al cabo de un tiempo descubres que estás solo en los campos. La zona parece desierta y has llegado demasiado tarde para advertir a sus habitantes.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_marjala_fallido": true
+    },
+    "instrucciones_originales": "Caminas por los senderos elevados sobre los diques formados por hileras de setos vegetales de Marjala, pero después de un tiempo te das cuenta de que estás solo en los campos. No hay nadie alrededor. ¡La zona de Marjala parece estar desierta! Aprietas los dientes, sabiendo que es demasiado tarde para advertir a sus habitantes. Sigue adelante."
+  },
+  {
+    "id": "444",
+    "tipo": "decision",
+    "titulo": "Llegada a Casa del Bosque",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un letrero anuncia la entrada a Casa del Bosque, un encantador pueblo Hobbit cercano al Bosque Cerrado. Se corre la voz de que has venido a advertir a la Comarca. Un Hobbit alto llamado Took pide silencio y te invita a seguirlo para hablar en privado.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar con Took",
+        "destino": "427"
+      }
+    ],
+    "instrucciones_originales": "BIENVENIDOS A CASA DEL BOSQUE, pone en el letrero a la entrada del pueblo. Ubicado cerca del Bosque Cerrado, este encantador pueblo de Hobbits te abre los brazos. Se corre la voz por la aldea de que has venido a advertir a la Comarca de una catástrofe inminente; algunos dicen que de otro largo invierno. De repente, un Hobbit alto (¡un metro de alto!) avanza hacia ti destacando de entre los demás — me apellido Took, te dice —, y les ruega a todos que se callen. “¡No hablemos más de esto a la intemperie!”, sígueme, te ordena. Pasa al 427."
+  },
+  {
+    "id": "445",
+    "tipo": "decision",
+    "titulo": "Pies Ligeros acepta advertir a Delagua",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 20
+    },
+    "texto": "Los ojos de Pies Ligeros se abren de par en par. Se compromete a avisar al Shirriff y al pueblo del peligro. Te ofrece cerveza dulce y una hogaza de pan, y te desea suerte. ¡Has advertido a Delagua! Puedes entrar en Hobbiton o seguir adelante.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🏘️ Entrar en Hobbiton",
+        "destino": "151"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_delagua": true
+    },
+    "instrucciones_originales": "Los ojos de Pies Ligeros se abren de par en par y proclama: “¡Al Shirriff se le debe contar esta terrible historia! ¡Me iré a advertirle a él y a nuestra aldea de los peligros que has visto!”. Desliza una pinta de cerveza dulce y una hogaza de pan delante de ti y dice: “¡Tomad esto amable señor, y buena suerte en vuestro intento por ayudar a nuestros hermanos!”. Enhorabuena, ¡has advertido a Delagua! Para entrar en Hobbiton, pasa al 151; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "447",
+    "tipo": "decision",
+    "titulo": "Elegir entre el sendero y el bosque",
+    "tiempo": 5,
+    "texto": "Puedes continuar viajando por el camino o abrirte paso por el bosque.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir por el sendero",
+        "destino": "mapa"
+      },
+      {
+        "texto": "Abrirte paso por el bosque",
+        "destino": "tirada_447"
+      }
+    ],
+    "instrucciones_originales": "Puedes continuar viajando por el camino o abriéndote paso por el bosque. Si usas el sendero, sigue adelante. De lo contrario, tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "tirada_447",
+    "tipo": "tirada",
+    "titulo": "Perderse al atravesar el bosque",
+    "tiempo": 0,
+    "texto": "Te abres paso entre los árboles y tratas de encontrar de nuevo el rumbo.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "Te pierdes y avanzas en una dirección aleatoria."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues orientarte y continuar."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-8, estás perdido, avanza en una dirección aleatoria; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "448",
+    "tipo": "decision",
+    "titulo": "No consigues advertir a los Campos del Puente",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Tu anfitrión está consternado por tus malos modales en la mesa y tu conversación estridente. Te mete prisa, cierra la puerta y echa el cerrojo. No has conseguido advertir a la región de los Campos del Puente.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_campos_del_puente_fallido": true
+    },
+    "instrucciones_originales": "Tu anfitrión está consternado por tus malos modales en la mesa y tu estridente conversación. Te mete prisa, cierra la puerta y echa el cerrojo. ¡No logras avisar al área de los Campos del Puente! Sigue adelante."
+  },
+  {
+    "id": "449",
+    "tipo": "final",
+    "titulo": "La Comarca ha sido advertida",
+    "tiempo": 480,
+    "recompensa": {
+      "exp": 25
+    },
+    "texto": "Más tarde, esa misma noche, mientras te acuestas en la pequeña cama Hobbit, te preguntas si habrá otra misión que puedas emprender. Nunca te habías sentido tan vivo e importante. ¡Tu misión ha sido completada: la Comarca ha sido advertida de la llegada de los Nazgûl! Te sumes en un sueño profundo y reparador, pensando en las aventuras y desafíos venideros.",
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "completar_mision": true
+    },
+    "instrucciones_originales": "Más tarde, esa misma noche, mientras te acuestas en la pequeña cama Hobbit tratando de conciliar el sueño, te preguntas: “¿habrá otra misión que puedas emprender? Nunca me he sentido tan vivo e importante, declaras a las estrellas. ¡Lo haré de nuevo! ¡Tengo que hacerlo!”. ¡Tu misión ha sido completada, la Comarca ha sido advertida de la llegada de los Nazgûl! Te sumes en un profundo y reparador sueño, pensando en las aventuras venideras y en desafíos aún mayores. - FIN -"
+  },
+  {
+    "id": "450",
+    "tipo": "decision",
+    "titulo": "Alforzada ha sido arrasada",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Una lágrima llega a tus ojos al contemplar las ruinas humeantes del pueblo y los árboles carbonizados en el borde del bosque. Has llegado demasiado tarde. Alforzada ha sentido la ira del Señor Oscuro.",
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "marcar_aviso_alforzada_fallido": true
+    },
+    "instrucciones_originales": "Una lágrima llega a tus ojos mientras contemplas las ruinas humeantes del pueblo y los árboles carbonizados a lo largo del borde del bosque circundante. Llegas muy tarde. Alforzada ha sentido la ira del Señor Oscuro. Sigue adelante."
   }
 ]
