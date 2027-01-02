@@ -85,8 +85,8 @@ export function createEncounterController({
     if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
       for (const option of location.opciones) {
         panel.addOption(option.texto.split("(")[0], () => {
-          if (!option.destino || option.destino === "mapa") returnToMap();
-          else showEncounter(option.destino);
+          if (!option.destino || option.destino === "mapa") return;
+          return showEncounter(option.destino);
         });
       }
     } else if (showOptions && location.encuentro) {
@@ -213,7 +213,7 @@ export function createEncounterController({
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
-      addCombatOption(encounter, 0);
+      await addCombatOption(encounter, 0);
     }
 
     if (encounter.tipo === "tienda") {
@@ -439,7 +439,7 @@ export function createEncounterController({
     else await showEncounter(range.destino, outcomeText);
   }
 
-  function addCombatOption(encounter, enemyIndex) {
+  async function addCombatOption(encounter, enemyIndex) {
     const combat = encounter.combate;
     const enemyIds = combat.enemigos_ids || [combat.enemigo_id];
     const enemyTemplate = data.enemiesById.get(enemyIds[enemyIndex]);
@@ -448,7 +448,7 @@ export function createEncounterController({
     if (enemy.pr === 0) {
       if (enemyIndex + 1 < enemyIds.length) return addCombatOption(encounter, enemyIndex + 1);
       completeEncounter(encounter);
-      showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
+      await showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
       return;
     }
     const groupLabel = enemyIds.length > 1 ? ` (${enemyIndex + 1} de ${enemyIds.length})` : "";
@@ -473,7 +473,7 @@ export function createEncounterController({
       if (enemyIndex + 1 < enemyIds.length) {
         panel.appendNarrative(result.message);
         panel.clearOptions();
-        addCombatOption(encounter, enemyIndex + 1);
+        await addCombatOption(encounter, enemyIndex + 1);
         await panel.presentModal?.({ icon: "⚔️" });
       } else {
         completeEncounter(encounter);
@@ -481,6 +481,12 @@ export function createEncounterController({
       }
     } else if (result.outcome === "defeat") {
       await showCombatResult(destinations.destino_derrota, result.message);
+    } else if (result.outcome === "continue") {
+      panel.clearOptions();
+      panel.addOption(`⚔️ Continuar luchando contra ${enemy.nombre}`, () =>
+        resolveCombat(enemy, destinations, encounter, enemyIndex, enemyIds),
+      );
+      await panel.presentModal?.({ icon: "⚔️" });
     } else if (result.outcome === "escape") {
       await returnToMap(result.message);
     }
