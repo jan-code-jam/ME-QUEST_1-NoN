@@ -2076,6 +2076,433 @@
     "instrucciones_originales": "Luchas contra la corriente; maniobrar el bote de fondo plano es mucho más difícil de lo que pensabas. Agotado pero seco, llegas a tierra a la vista del Puente, en el espacio del mapa 14D. Pasa al 14D y lee su correspondiente Texto de Ubicación."
   },
   {
+    "id": "221",
+    "tipo": "decision",
+    "titulo": "El orco desaparece en la cueva",
+    "tiempo": 10,
+    "texto": "El Orco no te descubre y desaparece en la cueva.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la caverna",
+        "destino": "238"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El Orco no te descubre y desaparece en la cueva. Si exploras la caverna, pasa al 238; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "222",
+    "tipo": "decision",
+    "titulo": "El Hobbit de Cepeda sospecha de ti",
+    "tiempo": 15,
+    "texto": "El primer Hobbit al que encuentras en Cepeda te mira con cautela y hace un movimiento circular alrededor de su cabeza después de que le cuentas todo sobre tu misión.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ No mostrar la daga plateada",
+        "destino": "241"
+      },
+      {
+        "texto": "🗡️ Mostrarle la daga plateada de Trancos",
+        "destino": "234"
+      }
+    ],
+    "instrucciones_originales": "El primer Hobbit al que te encuentras en Cepeda te mira con cautela y hace un movimiento circular alrededor de su cabeza después de que le cuentas todo sobre tu misión. Si no tienes la daga plateada que Trancos te entregó o si tienes la daga plateada y no quieres mostrársela al Hobbit, pasa al 241. Si tienes la daga plateada y se la enseñas al Hobbit, pasa al 234.",
+    "efectos": {
+      "pendiente": "La segunda opción solo está disponible si el inventario contiene la daga plateada."
+    }
+  },
+  {
+    "id": "223",
+    "tipo": "final",
+    "titulo": "La misión termina trágicamente",
+    "tiempo": 5,
+    "texto": "Estás muerto. ¡Tu misión ha terminado trágicamente!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Estás muerto. ¡Tu misión ha terminado trágicamente!"
+  },
+  {
+    "id": "224",
+    "tipo": "combate",
+    "titulo": "El Wight invisible en la tumba",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Dentro de la oscuridad de la tumba, comprendes que no puedes ver nada sin una antorcha o alguna luz mágica. La chirriante puerta y el silbido del viento te ponen nervioso. En la negrura, una mano helada te agarra y te arrastra a las profundidades de la oscuridad. ¡Debes luchar por tu vida contra un Wight invisible!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "tumulario_wight",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "110",
+      "destino_derrota": "141"
+    },
+    "instrucciones_originales": "Dentro de la oscuridad de la tumba, resuelves que no puedes ver nada sin una antorcha o alguna luz mágica. La chirriante puerta y el silbido del viento te ponen nervioso. En la negrura, una mano helada te agarra y te arrastra a las profundidades de la oscuridad. ¡Debes luchar por tu vida contra un Wight invisible! (WIGHT: PACC: 2 PD: 2 PR: 29). Si ganas el combate, pasa al 110. Si pierdes el combate, pasa al 141."
+  },
+  {
+    "id": "225",
+    "tipo": "decision",
+    "titulo": "Un orco sale de la cueva",
+    "tiempo": 10,
+    "texto": "Observas a un Orco emerger de las profundas sombras de una cueva, olisqueando alrededor antes de alejarse.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar la cueva del Orco",
+        "destino": "238"
+      },
+      {
+        "texto": "👁️ Permanecer oculto y observar",
+        "destino": "211"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Observas a un Orco emerger de las profundas sombras de una cueva, olisqueando alrededor antes de alejarse. Si exploras la cueva del Orco, pasa al 238. Si permaneces oculto y observas, pasa al 211. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "226",
+    "tipo": "decision",
+    "titulo": "Hablas con Hursoot en Scary",
+    "tiempo": 30,
+    "texto": "Los Hobbits y los hombres de Scary te miran con recelo, pero al preguntar por la figura del Shirriff, te llevan ante un amable herrero llamado Hursoot. Le cuentas tu historia mientras sus ojos se ensanchan a medida que se desarrolla.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "➡️ Continuar con la conversación",
+        "destino": "tirada_226"
+      }
+    ],
+    "instrucciones_originales": "Los hobbits y los hombres de Scary te miran con recelo, pero al preguntar por la figura del Shirriff, te llevan ante un amable herrero llamado Hursoot. Le cuentas tu historia, mientras sus ojos se ensanchan a medida que se desarrolla.",
+    "efectos": {
+      "pendiente": "Falta recuperar la continuación literal de la sección 226; no completar la conversación ni sus opciones por inferencia."
+    }
+  },
+  {
+    "id": "227",
+    "tipo": "decision",
+    "titulo": "El Hobbit se burla de tu historia",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "El Hobbit se burla y se aleja de ti.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Intentar encontrar a alguien con quien hablar",
+        "destino": "391"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El Hobbit se burla y se aleja de ti. Si intentas encontrar a alguien con quien hablar, pasa al 391. De lo contrario, no logras advertir a la población de Cepeda, sigue adelante."
+  },
+  {
+    "id": "228",
+    "tipo": "decision",
+    "titulo": "Te pierdes en el bosque",
+    "tiempo": 30,
+    "texto": "Caminas por el bosque con poco sentido del rumbo. Tu sensación inicial de estar cerca de la cabaña del ermitaño se desvanece con cada paso. Un búho ulula, un sonido extraño que envía escalofríos a través de ti.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Avanzar en una dirección aleatoria",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Caminas por el bosque con poco sentido del rumbo. Tu sensación inicial de estar cerca de la cabaña del ermitaño se desvanece con cada paso. Un búho ulula, un sonido extraño que envía escalofríos a través de ti. Avanza en una dirección aleatoria."
+  },
+  {
+    "id": "229",
+    "tipo": "decision",
+    "titulo": "El ferry llega a la orilla norte",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "El ferry se desplaza a la deriva y gira más de lo que quisieras, pero logras empujarlo hacia la otra orilla, justo al norte del Puente.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📍 Desembarcar en 15C",
+        "destino": "15C"
+      }
+    ],
+    "instrucciones_originales": "El ferry se desplaza a la deriva y gira más de lo que quisieras, pero logras empujarlo hacia la otra orilla, justo al norte del Puente, hasta el espacio del mapa 15C. Pasa al 15C y lee el Texto de Ubicación de ese espacio (hex.)."
+  },
+  {
+    "id": "230",
+    "tipo": "decision",
+    "titulo": "Cuatro orcos descubren tu presencia",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Cuatro orcos se reúnen alrededor de un círculo de armas y otro botín, discutiendo y peleando por una baratija. Uno se gira de repente y te ve.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Cuatro orcos se reúnen alrededor de un círculo de armas y otro botín, discutiendo y peleando por una baratija. Uno se gira de repente y te ve.",
+    "efectos": {
+      "pendiente": "Recuperar la continuación de la sección 230, que contiene las reacciones/opciones posteriores."
+    }
+  },
+  {
+    "id": "231",
+    "tipo": "tirada",
+    "titulo": "Resistir la tentación de dormir",
+    "tiempo": 5,
+    "habilidad": "Magica",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "292",
+        "mensaje": "No consigues resistir la somnolencia y caes bajo el hechizo."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Resistes la tentación de dormir y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Te sientes somnoliento y experimentas la tentación de acostarte. Tira dos dados y añade tu bonificación Mágica: si es menos de 8, pasa al 292; si obtienes 8 o más, sigue adelante."
+  },
+  {
+    "id": "232",
+    "tipo": "decision",
+    "titulo": "Recuperas todo tu equipo",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Moviéndote silenciosamente como un Elfo, recuperas todo tu equipo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Avanzar en una dirección aleatoria",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Moviéndote silenciosamente como un Elfo, recuperas todo tu equipo. Avanza en una dirección aleatoria.",
+    "efectos": {
+      "pendiente": "Restaurar el inventario/equipo perdido previamente y ejecutar movimiento aleatorio."
+    }
+  },
+  {
+    "id": "233",
+    "tipo": "tirada",
+    "titulo": "Bienvenido a Alforzada",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Un cartel pintado a mano da la bienvenida a Alforzada. Varios comerciantes Hobbit te saludan con cautela. Preguntas rápidamente por el Shirriff o su ayudante. Te dirigen a la posada del pueblo, donde su propietario, un gran Hobbit llamado Fallowfields, escucha con gran atención tu historia sobre la llegada de los Jinetes Negros.",
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "247",
+        "mensaje": "Fallowfields no acepta tu historia."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "454",
+        "mensaje": "Fallowfields se interesa por tu historia y decide ayudarte."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "BIENVENIDO A ALFORZADA: se puede leer en el cartel pintado a mano a las afueras de la ciudad. Varios comerciantes Hobbit te saludan con cautela. Rápidamente les preguntas por el Shirriff o su ayudante. Te dirigen a la Posada del poblado, allí te encuentras con su propietario, un gran hobbit llamado Fallowfields, que escucha tu historia de la llegada de los Jinetes Negros con gran atención. Tira dos dados y añade tu bonificación de Percepción: si es de 2-5, pasa al 247; si es de 6-12, pasa al 454."
+  },
+  {
+    "id": "234",
+    "tipo": "decision",
+    "titulo": "Muestras la daga plateada de Trancos",
+    "tiempo": 5,
+    "texto": "Le muestras al Hobbit la daga plateada que Trancos te dio. «¡Te llevaré ante el ayudante del Shirriff de inmediato!», dice.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🚶 Seguir al Hobbit",
+        "destino": "341"
+      },
+      {
+        "texto": "🧭 No seguirlo",
+        "destino": "391"
+      }
+    ],
+    "instrucciones_originales": "Le muestras al Hobbit la daga plateada que Trancos te dio. «¡Te llevaré ante el ayudante del Shirriff de inmediato!», dice. Si sigues al Hobbit, pasa al 341. De lo contrario, pasa al 391.",
+    "efectos": {
+      "pendiente": "La sección requiere comprobar que el jugador posee la daga plateada."
+    }
+  },
+  {
+    "id": "235",
+    "tipo": "decision",
+    "titulo": "Un carro en el Camino del Norte",
+    "tiempo": 10,
+    "texto": "Ves ante ti el ancho sendero de hierba del rocoso Camino del Norte, que se extiende hacia el norte y hacia el sur como una áspera cinta. A lo lejos aparece un carro con heno dorado apilado. El conductor parece ser un viejo granjero.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Saludar al anciano",
+        "destino": "153"
+      },
+      {
+        "texto": "👁️ Esconderte y observar el camino",
+        "destino": "244"
+      }
+    ],
+    "instrucciones_originales": "Ves el ancho sendero de hierba del rocoso Camino del Norte ante ti, que se extiende hacia el norte y hacia el sur como un áspero listón. En la distancia, aparece un carro, con dorado heno apilado sobre él. El conductor parece ser un viejo granjero. Si saludas al anciano, pasa al 153. Si te escondes y observas el camino por un tiempo más, pasa al 244."
+  },
+  {
+    "id": "236",
+    "tipo": "tirada",
+    "titulo": "Huyes del hombre del carro",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Corres tan rápido como tus piernas te llevan, impulsado por el miedo y la sangre que bombea por tus venas. Después de unos cien metros, el hombre todavía está detrás de ti, gritando: «¡Tenemos espías en todas partes! ¡Nunca llegarás a la Comarca!».",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "133",
+        "mensaje": "El hombre continúa persiguiéndote."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "Consigues escapar y te desvías en una dirección aleatoria."
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "⚔️ Detenerte y luchar contra el hombre",
+        "destino": "148"
+      }
+    ],
+    "instrucciones_originales": "Corres tan rápido como tus piernas te llevan, impulsado por el miedo y la sangre bombeada que corre por tus venas. Después de unos cien metros, el hombre todavía está detrás de ti, gritando: «¡Tenemos espías en todas partes! ¡Nunca llegarás a la Comarca!». Si te detienes y peleas con el hombre, pasa al 148. Si continúas corriendo, tira dos dados y añade tu bonificación de Huida: si el total es de 2-7, pasa al 133; si es de 8-12, avanza en una dirección aleatoria."
+  },
+  {
+    "id": "237",
+    "tipo": "decision",
+    "titulo": "Registras a los hombres derrotados",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 20
+    },
+    "texto": "Los hombres yacen a tus pies. Al registrar sus cuerpos encuentras cinco piezas de plata, tres piezas de cobre, una espada, una maza y dos dagas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📣 Intentar advertir a Scary",
+        "destino": "226"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Los hombres yacen a tus pies. Al registrar sus cuerpos encuentras cinco piezas de plata, tres piezas de cobre, una espada, una maza y dos dagas. Si intentas advertir a la ciudad de Scary, pasa al 226. De lo contrario, sigue adelante.",
+    "efectos": {
+      "pendiente": "Añadir 5 piezas de plata, 3 piezas de cobre, 1 espada, 1 maza y 2 dagas."
+    }
+  },
+  {
+    "id": "238",
+    "tipo": "decision",
+    "titulo": "Exploras la cueva de los orcos",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Dentro de la cueva del Orco, el repugnante olor de la descomposición y la basura, junto con el aire sofocante, casi te dejan inconsciente. Escuchas a más Orcos adentro discutiendo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar más la cueva",
+        "destino": "tirada_238"
+      },
+      {
+        "texto": "🚶 Salir de la cueva y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Dentro de la cueva del Orco, el repugnante olor de la descomposición y la basura y el aire sofocante casi te dejan inconsciente. Escuchas a más Orcos adentro discutiendo. Si deseas explorar más la cueva, tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 230; si es de 7-12, pasa al 453. De lo contrario, sal de la cueva y sigue adelante."
+  },
+  {
+    "id": "239",
+    "tipo": "tirada",
+    "titulo": "Despiertas perdido y sin pertenencias",
+    "tiempo": 90,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "Un fuerte palpitar en tu cabeza te devuelve el conocimiento. Tu visión está nublada y tus extremidades están tan cansadas que apenas puedes levantarte. Con un sobresalto, te das cuenta de que has sido golpeado, robado y dejado por muerto. No te queda más que tu ropa y tu ingenio. A tu alrededor crecen altos árboles que bloquean tu salida. Nada parece familiar. Estás perdido.",
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "No consigues orientarte y avanzas en una dirección aleatoria."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues orientarte y seguir adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Un fuerte palpitar en tu cabeza te devuelve el conocimiento. Tu visión está nublada, tus extremidades están tan cansadas que apenas puedes levantarte. Con un sobresalto, te das cuenta de que has sido golpeado, robado y dejado por muerto. No te queda más que tu ropa y tu ingenio. A tu alrededor crecen altos árboles que bloquean tu salida. Nada parece familiar. Estás perdido. Para ver si puedes reorientarte, tira dos dados y añade tu bonificación de Percepción: si es de 2-8, avanza en una dirección aleatoria; si es de 9-12, sigue adelante."
+  },
+  {
+    "id": "240",
+    "tipo": "final",
+    "titulo": "Los captores te ejecutan",
+    "tiempo": 30,
+    "texto": "Al amanecer, un hombre llega cabalgando hasta el campamento. Desmonta y habla con tus captores durante un tiempo. Después se acerca a ti y saca su daga: «No has tenido demasiada suerte. ¡Nuestras órdenes son matarte!». Cuando cae su cuchillo, te das cuenta de que tu misión ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Al amanecer, un hombre llega cabalgando hasta el campamento. Desmonta y habla con tus captores por un tiempo. Después de un rato, él se acerca a ti y saca su daga: «No has tenido demasiada suerte. ¡Nuestras órdenes son matarte!». Cuando su cuchillo cae, ¡te das cuenta de que tu misión ha terminado!"
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
@@ -2249,5 +2676,51 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 10, pasa al 173; si es 10 o más, pasa al 192."
+  },
+  {
+    "id": "tirada_226",
+    "tipo": "tirada",
+    "titulo": "Hursoot evalúa tu historia",
+    "tiempo": 0,
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "163",
+        "mensaje": "Hursoot no te cree."
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "208",
+        "mensaje": "Hursoot promete advertir a Scary."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 5, pasa al 163; si es 5 o más, pasa al 208."
+  },
+  {
+    "id": "tirada_238",
+    "tipo": "tirada",
+    "titulo": "Decides explorar más la cueva",
+    "tiempo": 0,
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "230",
+        "mensaje": "Te adentras más en la cueva."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "453",
+        "mensaje": "Descubres a los orcos reunidos con su botín."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 230; si es de 7-12, pasa al 453."
   }
 ]
