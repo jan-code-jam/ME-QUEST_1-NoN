@@ -228,6 +228,19 @@ export function createEncounterController({
   async function resolveManualChainedEncounter(encounter) {
     async function resolveStep(stepName) {
       const step = encounter[stepName];
+      if (step.danio_sufrido_aumentar > 0) {
+        state.danoSufrido += step.danio_sufrido_aumentar;
+        logJournal(state, "Aumenta tu Daño Sufrido en " + step.danio_sufrido_aumentar + ".");
+        onStateChange();
+        const failedCondition = (encounter.condiciones || []).find(condition => condition.si === "danio_sufrido_supera_resistencia");
+        if (failedCondition && state.danoSufrido > state.resistenciaMax) {
+          completeEncounter(encounter);
+          panel.setNarrative(encounter.titulo, encounter.texto + "\\n\\nTu Daño Sufrido supera tu Resistencia.");
+          panel.clearOptions();
+          panel.updateHud();
+          return showEncounter(failedCondition.destino);
+        }
+      }
       const roll = roll2d6(random);
       const range = step.rangos.find(item => roll.total >= item.min && roll.total <= item.max);
       if (!range) throw new Error("La tirada " + stepName + " de " + encounter.id + " no tiene un resultado aplicable.");
