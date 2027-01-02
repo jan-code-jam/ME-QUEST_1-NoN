@@ -228,5 +228,15 @@
     "pr": 36,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_366",
+    "nombre": "Hombre de la posada",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
