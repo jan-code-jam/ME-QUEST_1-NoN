@@ -3995,7 +3995,10 @@
     "habilidad": null,
     "rangos": [],
     "opciones": [],
-    "instrucciones_originales": "Pasas a un estado de confusa y fría conciencia por un momento, entrando a un rígido y frígido mundo de hielo y oscuridad antes de morir. Tu misión ha terminado de manera cruel."
+    "instrucciones_originales": "Pasas a un estado de confusa y fría conciencia por un momento, entrando a un rígido y frígido mundo de hielo y oscuridad antes de morir. Tu misión ha terminado de manera cruel.",
+    "efectos": {
+      "terminar_mision": true
+    }
   },
   {
     "id": "312",
@@ -4294,8 +4297,7 @@
       }
     ],
     "efectos": {
-      "curar_dano": 9999,
-      "danio_sufrido": 0
+      "curar_dano_completo": true
     },
     "instrucciones_originales": "Reduce tu Daño Sufrido a cero. Pasa al 218."
   },
