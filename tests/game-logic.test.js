@@ -332,6 +332,59 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("decision options reuse linked roll encounters and random movement actions", async () => {
+  const data = await loadRepositoryGameData();
+  const byId = new Map(data.encounters.map((encounter) => [encounter.id, encounter]));
+
+  const vase = byId.get("155");
+  assert.equal(vase.tipo, "decision");
+  assert.equal(vase.opciones[0].destino, "tirada_155");
+  assert.equal(byId.get("tirada_155").tipo, "tirada");
+  assert.deepEqual(byId.get("tirada_155").rangos.map(({ min, max, destino }) => [min, max, destino]),
+    [[2, 6, "165"], [7, 99, "302"]]);
+
+  const theft = byId.get("273");
+  assert.equal(theft.opciones[1].destino, "tirada_273");
+  assert.equal(byId.get("tirada_273").tipo, "tirada");
+  assert.deepEqual(byId.get("tirada_273").rangos.map(({ min, max, destino }) => [min, max, destino]),
+    [[2, 9, "281"], [10, 99, "314"]]);
+
+  assert.equal(byId.get("192").rangos.at(-1).max, 99);
+  assert.equal(byId.get("216").opciones[1].destino, "movimiento_aleatorio");
+
+  for (const encounter of data.encounters) {
+    for (const option of encounter.opciones || []) {
+      if (!option.destino.startsWith("tirada_")) continue;
+      assert(["tirada", "tirada_encadenada"].includes(byId.get(option.destino)?.tipo),
+        `La opción de ${encounter.id} debe apuntar a una tirada auxiliar existente.`);
+    }
+  }
+});
+
+test("decision options can trigger random movement without rolling dice", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.col = 13;
+  state.row = 3;
+  const panel = createPanelSpy();
+  const moves = [];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => 0,
+    onRandomMove: async (destination, details) => moves.push({ destination, details }),
+    onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("216");
+  await panel.options[1].action();
+
+  assert.equal(moves.length, 1);
+  assert.equal(moves[0].details.from, "14D");
+  assert.equal(moves[0].details.reason, "Huyes y avanzas en una dirección aleatoria.");
+  assert(indexes.mapByCoord.has(moves[0].destination));
+});
+
 test("skill-check encounters use canonical skill IDs and cover boosted 2d6 totals", async () => {
   const data = await loadRepositoryGameData();
   const checks = data.encounters.filter((encounter) => encounter.tipo === "tirada");
