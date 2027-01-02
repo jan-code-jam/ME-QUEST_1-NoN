@@ -312,7 +312,7 @@
     "rangos": [],
     "opciones": [],
     "combate": {
-      "enemigo_id": "hombre_106",
+      "enemigo_id": "hombre",
       "sorprendido": false,
       "permite_huir": false,
       "destino_victoria": "286",
@@ -346,5 +346,103 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Tira dos dados y agrega tu bonificación de Pericia: si es de 2-8, sigue adelante; si es de 9-12, pasa al 140."
+  },
+  {
+    "id": "109",
+    "tipo": "tirada",
+    "titulo": "Escapar del agarre del hombre",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Pisas fuertemente el pie del hombre. Él relaja su agarre sobre ti, y tú intentas escapar.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "115",
+        "mensaje": "No consigues escapar y debes luchar contra el hombre."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues zafarte y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Huida: si es menor de 10, debes luchar. Pasa al 115. Si es de 10-12, sigue adelante."
+  },
+  {
+    "id": "111",
+    "tipo": "tirada",
+    "titulo": "Huir del Wight",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te giras y corres hacia la puerta, con el inquietante canto del Wight en tus oídos.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "135",
+        "mensaje": "El Wight te alcanza antes de que consigas escapar."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues escapar del Wight y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y agrega tu bonificación General: si el número es de 2-9, pasa al 135; si es de 10-12, sigue adelante."
+  },
+  {
+    "id": "112",
+    "tipo": "decision",
+    "titulo": "Explorar el castillo",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Abres la puerta y entras de puntillas en el gran salón vacío, con el techo ahora abierto hacia el cielo. A la izquierda se encuentra la biblioteca, con sus libros desmoronados dispersos por el suelo. A la derecha, un polvoriento salón de baile. En línea recta, el corredor conduce hacia los cuartos de los sirvientes, la cocina y los jardines, ahora invadidos por la maleza. Las escaleras de caracol que conducen al segundo piso contienen huecos tan grandes que podrías caerte al sótano si te descuidas. De repente oyes los sonidos de pasos arriba.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar el segundo piso",
+        "destino": "279"
+      },
+      {
+        "texto": "🧭 Abandonar el castillo y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si exploras el segundo piso del castillo, pasa al 279. De lo contrario, abandona el castillo y sigue adelante."
+  },
+  {
+    "id": "113",
+    "tipo": "combate",
+    "titulo": "Emboscada tras la cortina",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Te agachas detrás de un bloque de piedra caído y observas al hombre, que lleva su lanza, bajando las escaleras con cuidado. Lo sigues en silencio. Una vez abajo, descubres que ha desaparecido. Luego, desde detrás de una gruesa cortina, se lanza, sorprendiéndote con su cuchillo desenvainado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "125",
+      "destino_derrota": "124"
+    },
+    "instrucciones_originales": "(HOMBRE: PACC: 1 PD: 0 PR: 29). Si ganas la pelea, pasa al 125. Si pierdes la pelea, pasa al 124."
   }
 ]
