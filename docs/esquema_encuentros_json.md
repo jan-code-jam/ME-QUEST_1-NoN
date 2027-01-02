@@ -331,4 +331,4 @@ Esta forma se utiliza en las opciones de 222 y 278. En 304, la opción de contin
 }
 ```
 
-**Estado y límites actuales:** el historial de encuentros se conserva en memoria durante la sesión; todavía no es un registro persistente de campaña. Las condiciones de 329, 357, 380 y 401 ya utilizan este esquema. La condición de hierba curativa de 385 permanece en el formato heredado hasta que se implemente el efecto de consumir la hierba y neutralizar el veneno.
+**Estado y límites actuales:** el historial de encuentros se conserva en memoria durante la sesión; todavía no es un registro persistente de campaña. Las condiciones de 329, 357, 380 y 401 ya utilizan este esquema. Las opciones de 222, 278 y 304 ya usan condiciones declarativas. Las condiciones heredadas en texto `huida_exitosa` (161) y `espacio_adyacente_con_agua` (319) se conservan temporalmente y aún no se evalúan; requieren completar las reglas de combate y clasificar los hexes fluviales en `map.json`. La condición de hierba curativa de 385 permanece en el formato heredado hasta que se implemente el efecto de consumir la hierba y neutralizar el veneno.
