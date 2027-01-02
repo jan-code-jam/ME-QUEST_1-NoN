@@ -919,3 +919,23 @@ test("location conditions can check an adjacent river hex", async () => {
     tipo: "ubicacion", adyacente_tipo_terreno: "rio",
   }, context), true);
 });
+
+
+test("returning to the map closes the encounter flow without reopening the current location", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5F");
+  const modalCountBeforeReturn = panel.modals.length;
+  await controller.returnToMap("Has resistido la compulsión.");
+
+  assert.equal(panel.modals.length, modalCountBeforeReturn);
+  assert.equal(panel.title, "Mapa");
+  assert.equal(panel.narrative, "Has resistido la compulsión.");
+  assert.equal(panel.options.length, 0);
+});
