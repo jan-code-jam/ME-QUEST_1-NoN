@@ -3878,5 +3878,486 @@
     "rangos": [],
     "opciones": [],
     "instrucciones_originales": "Te ahogas. Tu búsqueda ha terminado."
+  },
+  {
+    "id": "291",
+    "tipo": "decision",
+    "titulo": "El hombre exige todo tu dinero",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Metes la mano en el bolsillo para pagarle al hombre las dos piezas de plata. «¡Dame todo lo que tienes!», te exige, levantando un puño carnoso delante de tu cara. «Después de todo, ¡te salvé la vida!».",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "💰 Darle al hombre todo lo que tienes",
+        "destino": "101"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "109"
+      },
+      {
+        "texto": "⚔️ Pelear con el hombre",
+        "destino": "115"
+      }
+    ],
+    "instrucciones_originales": "Si le das al hombre todo lo que tienes, pasa al 101. Si huyes, pasa al 109. Si peleas con el hombre, pasa al 115."
+  },
+  {
+    "id": "292",
+    "tipo": "tirada",
+    "titulo": "Dormir bajo el Viejo Sauce",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Cansado, te recuestas de espaldas al tronco fresco y liso de un gran sauce y te quedas dormido, las hojas grises y amarillas del árbol «cantan» una triste canción de cuna.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "269",
+        "mensaje": "No percibes el peligro y caes en un sueño inquietante."
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "255",
+        "mensaje": "Percibes algo extraño en el sueño."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 6, pasa al 269; si es 6 o más, pasa al 255."
+  },
+  {
+    "id": "293",
+    "tipo": "decision",
+    "titulo": "Hamfast cree tu advertencia",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 100
+    },
+    "texto": "«Te creo», dice, horripilado y conmocionado por tus noticias. «Veo el fuego de la verdad en tus ojos. Ten la seguridad de que advertiré a Hobbiton, Delagua y Alforzada, si aún no lo has hecho. ¡La Comarca sabrá de esta monstruosa trama! Cavada Grande también se enterará de la llegada de los Jinetes Negros, te lo prometo. Tú nos has prestado un gran servicio, tanto para nosotros los Hobbits como para todos los seres que se alegran con la luz del día». Te palmea la espalda y te ofrece su pipa. «¡Descansa aquí todo el tiempo que quieras y guarda tu dinero!» ¡Has tenido éxito donde muchos podrían haber fallado! ¡La Comarca es más segura debido a tus acciones y valor!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Celebrar el éxito de tu misión",
+        "destino": "449"
+      }
+    ],
+    "instrucciones_originales": "Pasa al 449."
+  },
+  {
+    "id": "294",
+    "tipo": "combate",
+    "titulo": "Combate contra Gildor",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Levantas la espada para golpear a Gildor, pero esta tiembla en tu mano, reacia a golpear a un Elfo. Dejas caer la espada élfica y sacas tu propia arma cuando Gildor se acerca, con su espada desenvainada. Has sido sorprendido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "gildor_294",
+      "sorprendido": true,
+      "permite_huir": false,
+      "destino_victoria": "303",
+      "destino_derrota": "310"
+    },
+    "instrucciones_originales": "GILDOR: PACC 10, PD 13, PR 54. Has sido sorprendido. Si ganas el combate, pasa al 303. Si pierdes el combate, pasa al 310."
+  },
+  {
+    "id": "295",
+    "tipo": "combate",
+    "titulo": "Combate contra el Jinete Negro",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "El jinete resopla con desdén hacia ti, extendiéndose para golpearte con su espada. Esquivas y repeles su ataque; ¡nunca habías visto un golpe tan rápido con una espada tan grande! Balanceándote con orgullo y poder, mantienes tu posición y golpeas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "nazgul_295",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "257",
+      "destino_derrota": "300",
+      "destino_huida": "290"
+    },
+    "instrucciones_originales": "NAZGÛL: PACC 15, PD 12, PR 68. Si ganas la lucha, pasa al 257. Si pierdes la lucha, pasa al 300. Si huyes con éxito, saltas a la cercana corriente de agua; pasa al 290."
+  },
+  {
+    "id": "296",
+    "tipo": "tirada",
+    "titulo": "Caer bajo el golpe del hombre",
+    "tiempo": 0,
+    "texto": "Caes bajo la cuchillada lanzada por el hombre.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "final_296",
+        "mensaje": "La herida es mortal. Tu misión ha terminado."
+      },
+      {
+        "min": 6,
+        "max": 12,
+        "destino": "259",
+        "mensaje": "Sobrevives al golpe y recuperas el conocimiento."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados: si sacas de 2-5, estás muerto. Tu misión ha terminado. Si es de 6-12, pasa al 259."
+  },
+  {
+    "id": "297",
+    "tipo": "decision",
+    "titulo": "Seguir a Gildor y los Elfos",
+    "tiempo": 15,
+    "texto": "Te esfuerzas por mantener el silencioso, de largas zancadas y rápido paso de los Elfos mientras se apresuran por una vereda cubierta de hierba en el bosque. El camino desciende entre dos colinas onduladas, los avellanos abarrotan sus laderas a ambos lados. Más adelante, los Elfos abandonan el camino y atraviesan y cortan matorrales que rasgan tu piel y tu ropa, pero ellos parecen no estar dañados ni molestos. Jadeas y te quedas sin aliento mientras suben por las laderas hasta la cima de una colina sobre el valle del río. De repente, los árboles se abren a un lado y te paras en un área amplia y cubierta de hierba; hacia el este, el terreno cae bruscamente y se ven tierras bajas y, a lo lejos, un pequeño pueblo tranquilo como una maqueta de juguete. Los Elfos se reúnen para hablar, sentados cómodamente en la hierba, con sus armas en el suelo detrás de ellos. Estás en el espacio 22G.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗡️ Robar un arma a los Elfos",
+        "destino": "261"
+      },
+      {
+        "texto": "No robar nada y continuar",
+        "destino": "263"
+      }
+    ],
+    "instrucciones_originales": "Estás en el espacio 22G. Si quieres robarles un arma, pasa al 261. De lo contrario, pasa al 263."
+  },
+  {
+    "id": "298",
+    "tipo": "decision",
+    "titulo": "Despedida de Tom y Baya de Oro",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Descansado, alimentado y lleno de energía, le das las gracias a Baya de Oro y le mandas un cálido adiós desde la puerta de entrada. Tom te conduce por el camino y te adentra en la profunda niebla del bosque, saltando delante de ti. Estás en el espacio hex. 10G. Antes de partir, Tom se ofrece a guiarte otros cinco kilómetros más antes de regresar a casa.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Aceptar que Tom te guíe cinco kilómetros",
+        "destino": "movimiento_adyacente_10G"
+      },
+      {
+        "texto": "Rechazar su oferta y continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Estás en el espacio hex. 10G. Si aceptas su oferta, continúa desde cualquier espacio adyacente a 10G. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "299",
+    "tipo": "decision",
+    "titulo": "Alforzada ha sido arrasada",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Una lágrima llega a tus ojos mientras contemplas las ruinas humeantes del pueblo y los árboles carbonizados a lo largo del borde del bosque circundante. Llegas muy tarde. Alforzada ha sentido la ira del Señor Oscuro.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Sigue adelante."
+  },
+  {
+    "id": "300",
+    "tipo": "tirada",
+    "titulo": "El Jinete Negro te interroga",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 5
+    },
+    "texto": "Recobras tus sentidos, aturdido, maltratado y sangrando. El jinete sin rostro y con ojos de fuego se cierne sobre ti, con su espada helada en tu garganta, solo sus guantes y sus botas son visibles bajo sus negras vestiduras. «¡Habla ahora o muere! ¿Dónde está Bolsón? ¿Dónde está el hobbit con el anillo?», exige con una voz que carece del calor de la vida. Agotado y temblando de miedo y frío, con el ruido de tus dientes traqueteando y resonando en tu cabeza, sientes su fuerza de voluntad abrumando a la tuya. Como si desde una gran distancia se tratase, escuchas una voz —¿puede esta ser la tuya?— contándole todo lo que sabes. El jinete levanta su espada, amenazando con el golpe final; te desmayas, la afilada hoja levantada es lo último que ves.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "311",
+        "mensaje": "El Jinete te ejecuta."
+      },
+      {
+        "min": 7,
+        "max": 12,
+        "destino": "264",
+        "mensaje": "El Jinete te deja con vida, pero pierdes tus pertenencias."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados: si es de 2-6, pasa al 311; si es de 7-12, pasa al 264."
+  },
+  {
+    "id": "301",
+    "tipo": "decision",
+    "titulo": "Tom Bombadil libera al Sauce",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 7
+    },
+    "texto": "Una enérgica y mágica canción te llega como desde una gran distancia; casi al instante, el Sauce tiembla y se sacude, vencido por el poder de la melodía. Sientes una libertad en tu respiración. Ante ti está Tom Bombadil, cantando una alegre canción y amonestando al malvado Sauce.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir a Tom Bombadil",
+        "destino": "139"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Si sigues a Tom Bombadil, pasa al 139. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "302",
+    "tipo": "decision",
+    "titulo": "El jarrón de oro",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Justo cuando agarras el jarrón y saltas a un lado, una trampa de pozo se abre en el suelo, como un enorme bostezo, junto a ti. ¡Estás a salvo, por los pelos! Suspiras y examinas el jarrón de oro más de cerca. Este luce letras élficas que no puedes descifrar. Parece valioso, así que lo añades a tus pertenencias. Manteniéndote atento a las dificultades, sales corriendo de la habitación, caminas por el pasillo y sales por la puerta.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "ganar_items": [
+        {
+          "id": "jarron_oro",
+          "cantidad": 1
+        }
+      ]
+    },
+    "instrucciones_originales": "Añade el jarrón de oro a tus pertenencias. Sigue adelante."
+  },
+  {
+    "id": "303",
+    "tipo": "decision",
+    "titulo": "La victoria sobre Gildor",
+    "tiempo": 0,
+    "recompensa": {
+      "exp": 50
+    },
+    "texto": "Has derrotado a uno de los Elfos más poderosos, Gildor. ¡Salve, gran guerrero! Parece casi imposible, pero serás una leyenda y tu hazaña se contará en la letra de una canción, como pasó con otros asesinos de seres famosos. Recoges la espada de Gildor y te pavoneas mientras continúas tu camino por el bosque. ¡Lo que has logrado es casi imposible!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "ganar_items": [
+        {
+          "id": "espada_gildor",
+          "cantidad": 1
+        }
+      ]
+    },
+    "instrucciones_originales": "Recoges la espada de Gildor. Sigue adelante."
+  },
+  {
+    "id": "304",
+    "tipo": "decision",
+    "titulo": "Los cantos en el bosque",
+    "tiempo": 5,
+    "texto": "Una mezcla entre cánticos y risas —extraños sonidos pero bienvenidos en cualquier bosque— llega a tus agudos oídos; te esfuerzas por escuchar mejor.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar, si ya conociste a Gildor y los Elfos",
+        "destino": "mapa"
+      },
+      {
+        "texto": "Acercarte a los cantores",
+        "destino": "283"
+      }
+    ],
+    "instrucciones_originales": "Si ya conociste a Gildor y a los Elfos, sigue adelante. De lo contrario, pasa al 283."
+  },
+  {
+    "id": "305",
+    "tipo": "decision",
+    "titulo": "La casa de Tom Bombadil",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Aturdido, sigues un camino bordeado de piedras sobre una loma y ves una casa de dos pisos construida bajo el saliente rocoso de una colina; una cascada burbujeante cae a su lado. Estás en el hex. 10G. Te sientes renovado y ansioso por llegar. El canto de Tom Bombadil, que mágicamente te ha llevado hasta aquí, continúa. Una voz, la de una mujer, dulce y clara como el agua del arroyo pero antigua como las colinas responde con un canto armonioso.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Entrar en la casa de Tom Bombadil",
+        "destino": "273"
+      },
+      {
+        "texto": "No entrar y avanzar en una dirección aleatoria",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Si quieres entrar a la casa de Tom Bombadil, pasa al 273. De lo contrario, avanza en una dirección aleatoria."
+  },
+  {
+    "id": "306",
+    "tipo": "decision",
+    "titulo": "Gamyi rechaza tu historia",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Gamyi sacude su redonda y rizada cabeza enfáticamente. «¡Es absurdo! ¡No puedo creerte! ¡Sal de aquí! ¡Fuera, estás loco!». Él y sus amigos te echan a empujones por la puerta de la posada.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Darte por vencido con Gamyi",
+        "destino": "455"
+      },
+      {
+        "texto": "Intentar persuadir a Gamyi un poco más",
+        "destino": "tirada_306"
+      }
+    ],
+    "instrucciones_originales": "Si te das por vencido con Gamyi, pasa al 455. Si deseas intentar persuadir a Gamyi un poco más, tira dos dados y añade tu bonificación de Percepción: si es menos de 5, pasa al 455; si es 5 o más, pasa al 293."
+  },
+  {
+    "id": "307",
+    "tipo": "tirada",
+    "titulo": "Buscar algo de interés en la posada",
+    "tiempo": 30,
+    "texto": "Las otras habitaciones de la posada están polvorientas y desiertas. Encuentras una botella corrompida de sidra de manzana pero nada de interés.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "146",
+        "mensaje": "Encuentras algo que merece la pena investigar."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "No encuentras nada más de interés."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y agrega tu bonificación de Percepción. Si es de 2-7, pasa al 146; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "308",
+    "tipo": "tirada_encadenada",
+    "titulo": "Atrapado por las raíces del Sauce",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Te estás ahogando, estrangulado por las retorcidas raíces del sauce. Luchas por alcanzar tu arma pero no puedes liberar tus brazos. Todo lo que puedes hacer es gritar: «¡Ayuda! ¡Ayuda!»",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados: si obtienes de 2-4, pasa al 277; si es de 5-9, añade 1 a tu Daño Sufrido y tira de nuevo; si es de 10-12, pasa al 128."
+  },
+  {
+    "id": "309",
+    "tipo": "decision",
+    "titulo": "Cruzar el Puente arrastrándote",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 8
+    },
+    "texto": "Te arrastras y te retuerces a través del puente, rasgándote y sangrando por los codos y las rodillas. Pero para evitar al jinete, ¡seguramente ha valido la pena despellejarse un poco! Centímetro a centímetro, te esfuerzas hasta que finalmente logras cruzar las poderosas aguas del Brandivino. Llegas al espacio 14D.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Llegas al espacio 14D. Sigue adelante."
+  },
+  {
+    "id": "310",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Gildor te derrota y te deja marchar",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Te despiertas a los pies de Gildor, con un fuerte palpitar en tu cabeza y una fea brecha en tu costado. «¡Cura tus heridas con esto, ladrón, y vete!», sisea Gildor, arrojándote un pañuelo. Después se marcha llevándose a su compañía de Elfos en silencio a través de los matorrales. Te quedas aturdido y débil.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "reducir_danio_sufrido": 10
+    },
+    "instrucciones_originales": "Disminuye tu Daño Sufrido en 10 y avanza en una dirección aleatoria."
+  },
+  {
+    "id": "tirada_306",
+    "tipo": "tirada",
+    "titulo": "Persuadir de nuevo a Hamfast Gamyi",
+    "tiempo": 0,
+    "texto": "Intentas convencer a Hamfast Gamyi de que tu advertencia es cierta.",
+    "habilidad": "Percepción",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "455",
+        "mensaje": "No consigues convencer a Gamyi."
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "293",
+        "mensaje": "Consigues convencer a Gamyi."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 5, pasa al 455; si es 5 o más, pasa al 293."
+  },
+  {
+    "id": "final_296",
+    "tipo": "final",
+    "titulo": "Muerte por la cuchillada",
+    "tiempo": 0,
+    "texto": "La cuchillada resulta mortal. Tu misión ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "instrucciones_originales": "Tu misión ha terminado."
   }
 ]
