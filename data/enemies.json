@@ -48,11 +48,51 @@
     "pr": null,
     "exp": null,
     "variantes_2d6": [
-      { "min": 2, "max": 3, "nombre": "Orco #1", "pacc": 2, "pd": 1, "pr": 28, "exp": 28 },
-      { "min": 4, "max": 5, "nombre": "Orco #2", "pacc": 1, "pd": 1, "pr": 25, "exp": 25 },
-      { "min": 6, "max": 9, "nombre": "Orco #3", "pacc": 1, "pd": -1, "pr": 19, "exp": 19 },
-      { "min": 10, "max": 11, "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20, "exp": 20 },
-      { "min": 12, "max": 12, "nombre": "Orco (Tropieza y cae inconsciente)", "pacc": 0, "pd": 0, "pr": 0, "exp": 0 }
+      {
+        "min": 2,
+        "max": 3,
+        "nombre": "Orco #1",
+        "pacc": 2,
+        "pd": 1,
+        "pr": 28,
+        "exp": 28
+      },
+      {
+        "min": 4,
+        "max": 5,
+        "nombre": "Orco #2",
+        "pacc": 1,
+        "pd": 1,
+        "pr": 25,
+        "exp": 25
+      },
+      {
+        "min": 6,
+        "max": 9,
+        "nombre": "Orco #3",
+        "pacc": 1,
+        "pd": -1,
+        "pr": 19,
+        "exp": 19
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "nombre": "Orco #4",
+        "pacc": 0,
+        "pd": -1,
+        "pr": 20,
+        "exp": 20
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "nombre": "Orco (Tropieza y cae inconsciente)",
+        "pacc": 0,
+        "pd": 0,
+        "pr": 0,
+        "exp": 0
+      }
     ]
   },
   {
@@ -68,6 +108,15 @@
     "espectral": true,
     "intro": "¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.",
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_106",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 29,
+    "exp": 0,
+    "variantes_2d6": []
   }
-
 ]
