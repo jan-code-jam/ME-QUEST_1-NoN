@@ -2705,6 +2705,48 @@
     "instrucciones_originales": "Tira dos dados: con 2-4 recuperas dos comidas, tu bolsa y la daga; con 5-8 recuperas tres comidas, tu bolsa, la daga y otra arma; con 9-12 recuperas todas tus pertenencias. Avanza en una dirección aleatoria.",
     "recompensa": {
       "exp": 4
+    },
+    "recuperar_pertenencias": true,
+    "tirada_inicial": {
+      "dados": 2,
+      "habilidade": null,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "recuperar_pertenencias",
+            "comidas": 2,
+            "bolsa": true,
+            "daga": true,
+            "movimiento_aleatorio": true
+          },
+          "mensaje": "Recuperas dos comidas, tu bolsa y la daga."
+        },
+        {
+          "min": 5,
+          "max": 8,
+          "resultado": {
+            "tipo": "recuperar_pertenencias",
+            "comidas": 3,
+            "bolsa": true,
+            "daga": true,
+            "arma": true,
+            "movimiento_aleatorio": true
+          },
+          "mensaje": "Recuperas tres comidas, tu bolsa, la daga y otra arma."
+        },
+        {
+          "min": 9,
+          "max": 12,
+          "resultado": {
+            "tipo": "recuperar_pertenencias",
+            "todo": true,
+            "movimiento_aleatorio": true
+          },
+          "mensaje": "Consigues recuperar todas tus pertenencias."
+        }
+      ]
     }
   },
   {
