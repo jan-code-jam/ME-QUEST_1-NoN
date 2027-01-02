@@ -1,6 +1,7 @@
 let modalOverlay = null;
 
 let openModalCount = 0;
+let modalQueue = Promise.resolve();
 
 export function isModalOpen() {
   return openModalCount > 0;
@@ -109,25 +110,39 @@ export function showModal({
   icon = "📜",
   choices = [{ id: "ok", label: "Continuar" }],
 }) {
-  const overlay = ensureModalDom();
-  document.getElementById("meqModalIcon").textContent = icon;
-  document.getElementById("meqModalTitle").textContent = title;
-  document.getElementById("meqModalBody").textContent = body;
-
-  const actionsEl = document.getElementById("meqModalActions");
-  actionsEl.innerHTML = "";
   openModalCount += 1;
-  overlay.style.display = "flex";
-  requestAnimationFrame(() => overlay.classList.add("visible"));
+  const queued = modalQueue.then(async () => {
+    const overlay = ensureModalDom();
+    document.getElementById("meqModalIcon").textContent = icon;
+    document.getElementById("meqModalTitle").textContent = title;
+    document.getElementById("meqModalBody").textContent = body;
 
+    const actionsEl = document.getElementById("meqModalActions");
+    actionsEl.innerHTML = "";
+    overlay.style.display = "flex";
+    requestAnimationFrame(() => overlay.classList.add("visible"));
+    return openModal(overlay, actionsEl, choices);
+  });
+  modalQueue = queued.catch(() => undefined);
+  return queued.finally(() => {
+    openModalCount = Math.max(0, openModalCount - 1);
+  });
+}
+
+function openModal(overlay, actionsEl, choices) {
   return new Promise((resolve) => {
+    let settled = false;
     choices.forEach((choice) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `meq-modal-btn ${choice.secondary ? "secondary" : ""}`;
       btn.textContent = choice.label;
       btn.addEventListener("click", () => {
-        openModalCount = Math.max(0, openModalCount - 1);
+        if (settled) return;
+        settled = true;
+        actionsEl.querySelectorAll("button").forEach((button) => {
+          button.disabled = true;
+        });
         overlay.classList.remove("visible");
         setTimeout(() => {
           overlay.style.display = "none";
