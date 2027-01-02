@@ -1650,6 +1650,432 @@
     "instrucciones_originales": "El Orco capta tu olor y grita dando la alarma mientras carga hacia ti, otros gritos truenan detrás de él. Tira dos dados y añade tu bonificación de Huida: si obtienes 6 o más, sigue adelante; si es menor que 6, pasa al 197."
   },
   {
+    "id": "201",
+    "tipo": "decision",
+    "titulo": "Surcos Blancos ha sido advertido",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 20
+    },
+    "texto": "Surcos Blancos es un espectáculo para la vista. En La Cerveza Hogareña encuentras al representante de los Shirriffs, un Hobbit amigable llamado Pipewise. Hablas con él; promete ayudarte y te da comida y bebida. ¡Has advertido con éxito a Surcos Blancos!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🛒 Comprar provisiones",
+        "destino": "416"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Surcos Blancos es un espectáculo para la vista. En La Cerveza Hogareña, encuentras al representante de los Shirriffs, un amigable hobbit llamado Pipewise. Allí, hablas con el Hobbit, quien promete ayudarte y te da comida y bebida. ¡Has advertido con éxito a Surcos Blancos! Si quieres comprar provisiones, pasa al 416. Si no, sigue adelante.",
+    "efectos": {
+      "pendiente": "Entregar comida y bebida a determinar según inventario/objetos del juego."
+    }
+  },
+  {
+    "id": "202",
+    "tipo": "decision",
+    "titulo": "Los rufianes vigilan la orilla",
+    "tiempo": 15,
+    "texto": "Los hombres esperan y observan, como si sospecharan que estás cerca.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⛴️ Robar el ferry y burlar a los hombres",
+        "destino": "184"
+      },
+      {
+        "texto": "🏊 Cruzar el río a nado",
+        "destino": "339"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Los hombres esperan y observan, como si sospecharan que estás cerca. Si quieres robar el ferry y «burlar» a los hombres, pasa al 184. Si quieres cruzar a nado, pasa al 339. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "203",
+    "tipo": "decision",
+    "titulo": "Un cuervo sobrevuela el camino",
+    "tiempo": 15,
+    "texto": "El cuervo te ignora al principio, pero sigue dando vueltas por encima de ti, acechando y graznando. ¿Será un mensajero de Sauron?",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El cuervo te ignora al principio, pero sigue dando vueltas por encima de ti, acechando y graznando. ¿Será un mensajero de Sauron? Sigue adelante."
+  },
+  {
+    "id": "204",
+    "tipo": "decision",
+    "titulo": "Atraviesas el Brandivino en ferry",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "Desde el mismo momento en que subes a bordo, sabes que podrías haber sido timonel del ferry. Rápidamente compensas la fuerte corriente y diriges el rumbo hacia el lado oeste del ancho río. Dolorido pero triunfante, atracas en la plataforma occidental del transbordador.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📍 Desembarcar en 15A",
+        "destino": "15A"
+      }
+    ],
+    "instrucciones_originales": "Desde el mismo momento en que subes a bordo, sabes que podrías haber sido timonel del ferry. Rápidamente te las arreglas para compensar la rápida corriente y dirigir un rumbo hacia el lado oeste del ancho río. Dolorido pero triunfante, atracas en la plataforma occidental del transbordador, en el espacio 15A. Pasa al 15A y lee su correspondiente Texto de Ubicación."
+  },
+  {
+    "id": "205",
+    "tipo": "tirada",
+    "titulo": "Buscar un vado en el Brandivino",
+    "tiempo": 15,
+    "texto": "Has encontrado un camino natural que podría ayudarte a cruzar el río Brandivino. Sin embargo, el caudal es más ancho y violento de lo que habías imaginado. Debes decidir cómo y por dónde cruzar.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "339",
+        "mensaje": "No encuentras un paso seguro y debes intentar cruzar a nado."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues vadear el río por un recorrido cercano a la isla, donde el agua es menos profunda y la corriente más débil."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Has encontrado un camino natural que podría ayudarte a cruzar el río Brandivino. Aunque el caudal del agua es más ancho y violento de lo que habías imaginado. ¿Cómo y por dónde vas cruzar? Tira dos dados y añade tu bonificación General: si sacas de 2-7, pasa al 339; si el resultado es un 8 o más, logras vadearlo siguiendo un recorrido cercano a la isla donde es menos profundo y la corriente parece ser menos fuerte, sigue adelante."
+  },
+  {
+    "id": "206",
+    "tipo": "decision",
+    "titulo": "Robas provisiones del saco del orco",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te escondes detrás del Orco y haces un agujero en el saco sin que se percate. Logras robar una pieza de plata y dos comidas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Te escondes detrás del Orco y haces un agujero en el saco sin que se percate. Logras robar 1 pieza de plata y 2 comidas. Sigue adelante.",
+    "efectos": {
+      "pendiente": "Añadir 1 pieza de plata y 2 comidas."
+    }
+  },
+  {
+    "id": "207",
+    "tipo": "decision",
+    "titulo": "Sobrevives haciéndote el muerto",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "El oso te huele y te golpea con sus zarpas delanteras, balanceándote de un lado a otro. Lo escuchas sorber toda tu comida y luego oyes cómo se aleja. ¡Has sobrevivido haciéndote el muerto!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El oso te huele y te patea con sus zarpas delanteras, balanceándote de un lado a otro progresivamente. Lo escuchas sorber toda tu comida y luego oyes al oso alejarse. ¡Has sobrevivido haciéndote el muerto! Sigue adelante.",
+    "efectos": {
+      "pendiente": "Retirar toda la comida del inventario."
+    }
+  },
+  {
+    "id": "208",
+    "tipo": "decision",
+    "titulo": "Hursoot promete advertir a Scary",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 13
+    },
+    "texto": "Hursoot levanta su martillo de un cercano yunque. Con voz enérgica, dice: «¡Esta gente oscura no dañará a Scary... ni cruzará por nuestras colinas! ¡Pasaré la advertencia! ¡Puedes contar conmigo!». Has logrado advertir a Scary con éxito.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Hursoot levanta su martillo de un cercano yunque. Con un enérgico tono de voz, dice: «Esta gente oscura no dañará a Scary... ni cruzará por nuestras colinas! ¡Pasaré la advertencia! ¡Puedes contar conmigo!». Has logrado advertir a Scary con éxito. Ahora, sigue adelante."
+  },
+  {
+    "id": "209",
+    "tipo": "decision",
+    "titulo": "El hombre armado junto al ferry",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Algo va mal. ¿Dónde está el barquero? Decides arriesgarte y correr hacia el ferry. Detrás del tronco de un árbol, a medio camino, emerge un hombre con un garrote. «¡Alto, ladrón!», grita. «No soy un ladrón», respondes. Te detienes y empuñas tu arma.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra el hombre",
+        "destino": "394"
+      },
+      {
+        "texto": "🗣️ Intentar hablar con él",
+        "destino": "219"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Algo va mal. ¿Dónde está el barquero? Decides arriesgarte y correr hacia el ferry. Detrás del tronco de un árbol, a medio camino, emerge un hombre con un garrote. «¡Alto, ladrón!», grita. «No soy un ladrón», respondes. Te detienes y empuñas tu arma. Si luchas contra el hombre, pasa al 394. Si intentas hablar con él, pasa al 219. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "210",
+    "tipo": "decision",
+    "titulo": "Te preparas para luchar contra los salteadores",
+    "tiempo": 5,
+    "texto": "Te mantienes firme en tu posición, listo para luchar contra los salteadores de caminos.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Hablar con los asaltantes",
+        "destino": "402"
+      },
+      {
+        "texto": "⚔️ Luchar",
+        "destino": "272"
+      }
+    ],
+    "instrucciones_originales": "Te mantienes firme en tu posición, listo para luchar contra los salteadores de caminos. Si hablas con los asaltantes, pasa al 402. Si luchas, pasa al 272."
+  },
+  {
+    "id": "211",
+    "tipo": "tirada",
+    "titulo": "Otro orco sale de la cueva",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Otro orco emerge de la boca de la cueva. Olfatea el aire sospechosamente.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "200",
+        "mensaje": "El orco te descubre y da la alarma."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "221",
+        "mensaje": "El orco no te descubre y desaparece en la cueva."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Otro orco emerge de la boca de la cueva. Olfatea el aire sospechosamente. Tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 200; si es de 7-12, pasa al 221."
+  },
+  {
+    "id": "212",
+    "tipo": "decision",
+    "titulo": "Alcanzas la orilla oeste del río",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Después de un tiempo, consigues maniobrar el bote de fondo plano y diriges la proa hacia la orilla oeste del río. Dolorido pero seco, tocas tierra al norte del Puente y de la Calzada del Este.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📍 Desembarcar en 14B",
+        "destino": "14B"
+      }
+    ],
+    "instrucciones_originales": "Después de un tiempo, te pones a maniobrar el bote de fondo plano y te encaras hacia la orilla oeste del río. Dolorido pero seco, tocas tierra al norte del Puente y de la Calzada del Este, justo en el espacio del mapa 14B. Pasa al 14B y lee su correspondiente Texto de Ubicación."
+  },
+  {
+    "id": "213",
+    "tipo": "decision",
+    "titulo": "Robas el botín de los orcos",
+    "tiempo": 15,
+    "texto": "Te deslizas sigilosamente detrás de los Orcos y tomas tres piezas de plata, cuatro comidas, un garrote, una daga y un martillo de guerra.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "➡️ Continuar en la sección 230",
+        "destino": "230"
+      }
+    ],
+    "instrucciones_originales": "Te deslizas sigilosamente detrás de los Orcos y tomas 3 piezas de plata, 4 comidas, 1 garrote, una daga y un martillo de guerra. Pasa al 230.",
+    "efectos": {
+      "pendiente": "Añadir 3 piezas de plata, 4 comidas, 1 garrote, 1 daga y 1 martillo de guerra."
+    }
+  },
+  {
+    "id": "214",
+    "tipo": "decision",
+    "titulo": "Los jinetes exigen tu dinero",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Dos hombres de aspecto rudo, montados a caballo, se acercan y te amenazan mostrando sus armas. Exigen todo tu dinero: «¡Ya!».",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra los hombres",
+        "destino": "210"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "191"
+      }
+    ],
+    "instrucciones_originales": "Dos hombres de rudo aspecto y montando a caballo se acercan y te amenazan, mostrando sus armas. Exigen todo tu dinero, «¡Ya!». Si luchas contra los hombres, pasa al 210. Si huyes, pasa al 191."
+  },
+  {
+    "id": "215",
+    "tipo": "decision",
+    "titulo": "Un carro conducido por un monje",
+    "tiempo": 15,
+    "texto": "Un traqueteante carro aparece a la vista en la calzada. El hombre que sostiene las riendas viste la túnica suelta de un monje.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Llamar al conductor",
+        "destino": "161"
+      },
+      {
+        "texto": "🧭 Esperar a que pase y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Un traqueteante carro aparece a la vista en la calzada. El hombre que sostiene las riendas viste la túnica suelta de un monje. Si llamas al conductor, pasa al 161. De lo contrario, espera hasta que pase el carro y sigue adelante."
+  },
+  {
+    "id": "216",
+    "tipo": "decision",
+    "titulo": "Una emboscada en las calles de Scary",
+    "tiempo": 15,
+    "texto": "Los barrios de las afueras de Scary son toscos y escabrosos. La gente en la calle te mira con sospecha. Al pasar por un callejón, te agarran por detrás. Te giras para enfrentarte a dos hombres de aspecto rudo armados con dagas afiladas. «¡Danos tu dinero y armas!», te exigen.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar",
+        "destino": "156"
+      },
+      {
+        "texto": "🏃 Huir con éxito",
+        "destino": "tirada_216_huida"
+      }
+    ],
+    "instrucciones_originales": "Los barrios de las afueras de Scary son toscos y escabrosos. La gente en la calle te mira sospechosamente. Al pasar por un callejón, te agarran por detrás y te giras para enfrentarte a dos hombres de aspecto rudo armados con afiladas dagas. «¡Danos tu dinero y armas!», te exigen. Realiza una acción: si quieres pelear, pasa al 156; si huyes con éxito, avanza en una dirección aleatoria."
+  },
+  {
+    "id": "217",
+    "tipo": "combate",
+    "titulo": "Combate contra el monje en el carro",
+    "tiempo": 5,
+    "texto": "Empuñas tu arma mientras el Monje saca una daga de debajo del asiento. Combatir en el carro en movimiento será una prueba de tu agilidad.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "monje_217",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "243",
+      "destino_derrota": "118"
+    },
+    "instrucciones_originales": "Empuñas tu arma mientras el Monje saca una daga de debajo del asiento. Combatir en el carro en movimiento va a ser toda una prueba para demostrar tu agilidad. (MONJE: PACC: 1 PD: 1 PR: 31). Si ganas el combate, pasa al 243. Si pierdes el combate, pasa al 118."
+  },
+  {
+    "id": "218",
+    "tipo": "decision",
+    "titulo": "El vino de Dorwinion",
+    "tiempo": 15,
+    "texto": "Te quedas de pie, observando cuidadosamente cada movimiento del hombre. Te ofrece la botella que sostiene. «Es un buen vino de Dorwinion», dice con una sonrisa. «Adelante, es inofensivo. Bebe mientras te toco una canción». Saca su lira y toca una alegre melodía, esperando a que bebas. Luego canta una canción sobre un peligro pasado y un montaraz.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🍷 Confiar en el hombre y beber el vino",
+        "destino": "172"
+      },
+      {
+        "texto": "🛡️ No confiar en el hombre",
+        "destino": "174"
+      }
+    ],
+    "instrucciones_originales": "Te quedas de pie, observando cuidadosamente cada movimiento del hombre. Te ofrece la botella que sostiene. «Es un buen vino de Dorwinion», dice con una sonrisa. «Adelante, es inofensivo. Bebe mientras te toco una canción». Saca su lira y toca una alegre melodía, esperando a que bebas. Luego canta: «Oh, una vez estuve en peligro y llamé a un montaraz, quien es menos que familia pero más que un extraño...». Si confías en el hombre y quieres beber el vino, pasa al 172. Si no confías en el hombre, pasa al 174."
+  },
+  {
+    "id": "219",
+    "tipo": "decision",
+    "titulo": "El barquero negocia el precio del ferry",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El barquero dice: «¡Últimamente me han robado demasiadas veces!». Tú replicas: «¡No por mí!». Después de calmarse, negocias un precio justo con él: cincuenta piezas de cobre. Cruzas el Brandivino en el ferry de Balsadera y desembarcas en la otra orilla.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📍 Cruzar y desembarcar en 15G",
+        "destino": "15G"
+      }
+    ],
+    "instrucciones_originales": "El barquero dice: «¡Últimamente me han robado demasiadas veces!». Tú replicas: «¡No por mí!». Después de calmarse, negocias un precio justo con él — 50 piezas de cobre — y cruzas el Brandivino en el ferry de Balsadera. Desembarcas en el espacio 15G. Pasa al 15G y lee el texto de ubicación.",
+    "efectos": {
+      "pendiente": "Descontar 50 piezas de cobre."
+    }
+  },
+  {
+    "id": "220",
+    "tipo": "decision",
+    "titulo": "Llegas a tierra cerca del Puente",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Luchas contra la corriente; maniobrar el bote de fondo plano es mucho más difícil de lo que pensabas. Agotado pero seco, llegas a tierra a la vista del Puente.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "📍 Desembarcar en 14D",
+        "destino": "14D"
+      }
+    ],
+    "instrucciones_originales": "Luchas contra la corriente; maniobrar el bote de fondo plano es mucho más difícil de lo que pensabas. Agotado pero seco, llegas a tierra a la vista del Puente, en el espacio del mapa 14D. Pasa al 14D y lee su correspondiente Texto de Ubicación."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
