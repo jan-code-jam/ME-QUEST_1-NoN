@@ -3182,11 +3182,20 @@
     "texto": "Después de otra canción que te relaja y te adormece, un Elfo te pide que te unas a ellos para comer. Bajo las ramas de los altos árboles, entras en el improvisado comedor al aire libre y te unes a la pequeña fiesta de los Elfos, que disfrutan de la comida y la bebida. Te sirven un pan ligero y nutritivo, bayas que te vigorizan y una copa llena de un líquido frío y dorado. Descansas brevemente y te agitas al poco tiempo, sorprendido de encontrar a Gildor parado sobre ti. «Incluso los apacibles animales de estos bosques han despertado su inquietud por el mal que nos rodea. Ven, debes partir de inmediato», dice, guiándote hacia el camino.",
     "habilidad": null,
     "rangos": [],
-    "opciones": [],
+    "opciones": [
+      {
+        "texto": "Seguir a Gildor",
+        "destino": "452"
+      },
+      {
+        "texto": "Despedirte de Gildor y continuar solo",
+        "destino": "mapa"
+      }
+    ],
     "efectos": null,
     "combate": null,
     "tienda": null,
-    "instrucciones_originales": "Gildor reduce tu Daño Sufrido a 0 y cura cualquier enfermedad o lesión especial. Te entrega 5 comidas (lembas) y, si no tienes arma, también te da una daga. Estás en el espacio 22G. Si sigues a Gildor, pasa al 452.",
+    "instrucciones_originales": "Disminuye tu Daño Sufrido a 0 y cura cualquier enfermedad o lesión especial. Recibes 5 comidas (lembas) y, si no tienes arma, una daga. Estás en 22G. Si sigues a Gildor, pasa al 452; si decides irte tú solo, despídete de Gildor y sigue adelante.",
     "recompensa": {
       "exp": 1
     },
@@ -3235,5 +3244,108 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": "Si te acercas sigilosamente al conductor del carro, pasa al 131; si saludas al hombre, pasa al 187; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "264",
+    "tipo": "efecto",
+    "titulo": "Arrastrado río abajo por el Jinete",
+    "tiempo": 90,
+    "texto": "Te despiertas congelado, sin tus armas ni equipo. El Jinete debe haberte arrojado al río para ahogarte. Agotado, mojado y derrotado, te encuentras en el mismo lado del río desde el que empezaste, un espacio aguas más abajo. Has perdido todo tu equipo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Has perdido todo tu equipo. Dirígete al texto correspondiente a tu nuevo espacio.",
+    "recompensa": {
+      "exp": 5
+    }
+  },
+  {
+    "id": "267",
+    "tipo": "decision",
+    "titulo": "Interrogarse con el Jinete Negro",
+    "tiempo": 5,
+    "texto": "«¡Hola, jinete!», llamas a la figura vestida de negro. El jinete se detiene y se inclina hacia adelante en la silla, olisqueándote. «¿Dónde está Bolsón?», exige con una misteriosa e incorpórea voz que te hace estremecer. Estás perplejo y encogido de hombros. «¿Dónde está el Hobbit, con el anillo?». «No lo sé», respondes sinceramente, helado por el aliento del jinete. «¡Mentiroso! ¡Necio!», sisea, gritando. En un instante saca su espada y salta del caballo hacia ti.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra el Jinete",
+        "destino": "295"
+      },
+      {
+        "texto": "Huir",
+        "destino": "397"
+      },
+      {
+        "texto": "Intentar escapar saltando al río",
+        "destino": "tirada_267"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si luchas contra el Jinete, pasa al 295; si huyes, pasa al 397; si intentas escapar saltando al río, tira dos dados y añade tu bonificación General: con 2-8 debes luchar y pasar al 295; con 9-12 saltas al río y pasas al 290.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "268",
+    "tipo": "tirada",
+    "titulo": "Herido por un dardo en el castillo",
+    "tiempo": 5,
+    "texto": "Un dardo de acero te golpea en el cuello. Lo agarras; el torrente de sangre bombea a través de tus dedos. ¡Debes detener el flujo! Te rasgas la túnica y envuelves un pedazo alrededor de la herida.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Seguir explorando el castillo",
+        "destino": "112"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y aumenta tu Daño Sufrido en esa cantidad. Si sigues explorando el castillo, pasa al 112; de lo contrario, sigue adelante.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "269",
+    "tipo": "tirada",
+    "titulo": "La pesadilla bajo el sauce",
+    "tiempo": 60,
+    "texto": "Tu sueño es profundo y oscuro y sin imágenes, aunque sientes un apretón mortal de ti mismo y una sofocación de tu alma.",
+    "habilidad": "Magia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "308",
+        "mensaje": "No consigues resistir la pesadilla."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "128",
+        "mensaje": "Consigues resistir la pesadilla."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación Mágica: si es menor que 9, pasa al 308; si es 9 o más, pasa al 128.",
+    "recompensa": {
+      "exp": 2
+    }
   }
 ]
