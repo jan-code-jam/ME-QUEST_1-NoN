@@ -2503,6 +2503,136 @@
     "instrucciones_originales": "Al amanecer, un hombre llega cabalgando hasta el campamento. Desmonta y habla con tus captores por un tiempo. Después de un rato, él se acerca a ti y saca su daga: «No has tenido demasiada suerte. ¡Nuestras órdenes son matarte!». Cuando su cuchillo cae, ¡te das cuenta de que tu misión ha terminado!"
   },
   {
+    "id": "241",
+    "tipo": "tirada",
+    "titulo": "El Hobbit examina tu historia",
+    "tiempo": 5,
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "227"
+      },
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "341"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "El Hobbit te mira sospechosamente, tira dos dados y añade tu bonificación de Percepción: si es menos de 6, pasa al 227; si es 6 o más, pasa al 341."
+  },
+  {
+    "id": "242",
+    "tipo": "decision",
+    "titulo": "El ave espía se aleja",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El ave gira en círculos, descendiendo bastante, y llama a sus compañeros cercanos, que también giran alrededor. Te tiras al suelo para cubrirte. ¿Es un espía de Sauron? Aguantas la respiración y permaneces inmóvil. Finalmente, se va volando, aunque no sabes si llegó a verte.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El ave gira en círculos, descendiendo bastante, y llama a sus compañeros cercanos que giran alrededor; te tiras al suelo para cubrirte ¿Es un espía de Sauron? Aguantas la respiración y permaneces inmóvil. Finalmente, se va volando, ¿pero llegó a verte? Sigue adelante."
+  },
+  {
+    "id": "243",
+    "tipo": "decision",
+    "titulo": "El botín del monje",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 12
+    },
+    "texto": "Del cuerpo del monje caído encuentras su daga, dos piezas de plata y el amuleto, que tiene estampada una mano blanca. Al soltar la cadena, el amuleto se ilumina con un rojo rubí; luego se ennegrece y se desmenuza, convirtiéndose en cenizas en tu mano.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Del cuerpo del monje caído, encuentras su daga, 2 piezas de plata y el amuleto, que tiene una mano blanca estampada. Al soltar la cadena, en el amuleto se ilumina un rojo rubí, luego se ennegrece y se desmenuza convirtiéndose en cenizas en tu mano. Sigue adelante.",
+    "efectos": {
+      "pendiente": "Añadir una daga y 2 piezas de plata."
+    }
+  },
+  {
+    "id": "244",
+    "tipo": "decision",
+    "titulo": "Esperas junto al camino",
+    "tiempo": 50,
+    "texto": "Esperas cuarenta minutos en la calzada. No viene nadie más. Tienes calor y hambre. Un grillo estridula sus alas y emite su característico canto.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Esperas 40 minutos en la calzada. No viene nadie más. Tienes calor y hambre. Un grillo estridula sus alas emitiendo su característico grillar hacia ti. Sigue adelante."
+  },
+  {
+    "id": "245",
+    "tipo": "combate",
+    "titulo": "Luchas contra los cuatro orcos",
+    "tiempo": 5,
+    "texto": "Debes luchar contra los cuatro Orcos.",
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "orcos_grupo_245",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "194",
+      "destino_derrota": "239"
+    },
+    "instrucciones_originales": "Debes luchar contra los cuatro Orcos. Orco #1 (PACC: 2 PD: 1 PR: 28); Orco #2 (PACC: 1 PD: 1 PR: 25); Orco #3 (PACC: 1 PD: -1 PR: 19); Orco #4 (PACC: 0 PD: -1 PR: 20). Si ganas el combate, pasa al 194. Si pierdes el combate, pasa al 239."
+  },
+  {
+    "id": "246",
+    "tipo": "tirada",
+    "titulo": "El Jinete Negro olfatea tu rastro",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Un jinete alto y robusto, ataviado con una simple capa negra con capucha, se aproxima a lomos de un caballo negro y enorme. Se detiene para olfatear el aire en busca de un rastro: ¡tu olor! Te sientes frío y sudoroso por el miedo.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "319"
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "256"
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Un jinete alto y robusto, ataviado con una simple capa negra con capucha, se aproxima a lomos del caballo más negro y grande que jamás hayas visto. Se detiene, inclinándose hacia el suelo para olfatear el aire en busca de un rastro: ¡tu olor! Te sientes frío y sudoroso por el miedo. Tira dos dados y añade tu bonificación de Pericia: si es menos de 8, pasa al 319; si es 8 o más, pasa al 256."
+  },
+  {
+    "id": "247",
+    "tipo": "decision",
+    "titulo": "Fallowfields rechaza tu advertencia",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Fallowfields parece asustado, pero su miedo pronto se convierte en sospecha e ira. Murmura: «No escucharé más... ¡márchate!». Con un cuchillo de cocina desenvainado, el posadero te señala hacia la salida. ¡Has fallado en advertir a Alforzada!",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Fallowfields parece asustado, pero su miedo pronto se convierte en sospecha e ira. Murmura: «No escucharé más... ¡márchate!». Con un cuchillo de cocina desenvainado, el posadero te señala hacia la salida. ¡Has fallado en advertir a Alforzada! Sigue adelante."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
