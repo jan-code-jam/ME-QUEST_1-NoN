@@ -248,5 +248,103 @@
         }
       ]
     }
+  },
+  {
+    "id": "103",
+    "tipo": "tirada",
+    "titulo": "La puerta del túmulo",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "La puerta del túmulo es de pesado roble y acero y está cerrada con llave (dificultad media para abrirla).",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "mapa",
+        "mensaje": "No consigues abrir la puerta y sigues adelante."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "105",
+        "mensaje": "Consigues abrir la puerta del túmulo."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y agrega tu bonificación de Pericia: si es 8 o más, pasa al 105, de lo contrario, sigue adelante."
+  },
+  {
+    "id": "105",
+    "tipo": "decision",
+    "titulo": "La cámara del Wight",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Entras a una oscura antecámara de dos metros por dos metros que conduce a una bóveda circular de cuatro metros y medio de diámetro, con tres puertas idénticas que parten de ella. ¿Habrá algún tesoro detrás de las tres puertas? Empiezas a caminar hacia la puerta más cercana cuando escuchas el lento comienzo del canto fúnebre de un espíritu encantado: ¡el canto de un Wight!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra el Wight",
+        "destino": "135"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "111"
+      }
+    ],
+    "instrucciones_originales": "Si luchas contra el Wight, pasa al 135. De lo contrario, pasa al 111."
+  },
+  {
+    "id": "106",
+    "tipo": "combate",
+    "titulo": "Enfrentamiento con el hombre de la habitación",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Te apresuras hacia el hombre, gritando «¡Alto!». Se gira y se agacha, alcanzando su cuchillo. «Bien, chico, ¡ven a intentarlo!», dice, mientras sus ojos se iluminan con jubiloso y maníaco entusiasmo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_106",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "286",
+      "destino_derrota": "124"
+    },
+    "instrucciones_originales": "Te apresuras hacia el hombre, gritando «¡Alto!». Se gira y se agacha, alcanzando su cuchillo. «Bien, chico, ¡ven a intentarlo!», dice, mientras sus ojos se iluminan con jubiloso y maníaco entusiasmo. (HOMBRE: PACC: 1 PD: 0 PR: 29). Si ganas el combate, pasa al 286. Si pierdes el combate, pasa al 124."
+  },
+  {
+    "id": "107",
+    "tipo": "tirada",
+    "titulo": "Abrir la puerta del túmulo",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "La puerta de madera y acero del túmulo tiene una cerradura de dificultad media.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 8,
+        "destino": "mapa",
+        "mensaje": "No consigues abrir la puerta y sigues adelante."
+      },
+      {
+        "min": 9,
+        "max": 99,
+        "destino": "140",
+        "mensaje": "Consigues abrir la puerta del túmulo."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y agrega tu bonificación de Pericia: si es de 2-8, sigue adelante; si es de 9-12, pasa al 140."
   }
 ]
