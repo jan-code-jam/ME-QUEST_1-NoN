@@ -356,7 +356,7 @@ test("skill-check encounters use canonical skill IDs and cover boosted 2d6 total
 
 test("data validation rejects unknown skill IDs and incomplete skill-check ranges", async () => {
   const data = await loadRepositoryGameData();
-  const check = data.encounters.find((encounter) => encounter.tipo === "tirada" && encounter.rangos.length > 1);
+  const check = data.encounters.find((encounter) => encounter.tipo === "tirada" && encounter.habilidad != null && encounter.rangos.length > 1);
 
   const originalSkill = check.habilidad;
   check.habilidad = "Percepción";
