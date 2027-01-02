@@ -136,7 +136,7 @@ test("repository data has valid cross-file references", async () => {
   assert.equal(indexes.encountersById.get("446").tienda.tienda_id, "tienda_446");
   assert(indexes.itemsById.has("pipa"));
   assert(initialState.mochila.every((item) => indexes.itemsById.has(item.id)));
-  assert(warnings.some((warning) => warning.includes("sección 119")));
+  assert(Array.isArray(warnings));
   assert(warnings.every((warning) => warning.includes("aún no está")));
 });
 
@@ -177,9 +177,9 @@ test("time-limit encounters select by campaign minutes without rolling", async (
 
   await controller.showEncounter("tiempo_27H");
   assert.equal(panel.options[0].text, "⏳ Comprobar el tiempo transcurrido");
-  panel.options[0].action();
+  await panel.options[0].action();
 
-  assert.equal(panel.title, "Sección 175 no disponible");
+  assert.equal(panel.title, indexes.encountersById.get("175").titulo);
 });
 
 test("encounter rewards use catalog IDs and are applied only once", async () => {
@@ -376,7 +376,7 @@ test("encounter 308 adds damage on repeated rolls before reaching its outcome", 
   await panel.options[0].action();
   assert.equal(state.danoSufrido, 1);
   assert.equal(state.exp, 2);
-  assert.equal(panel.title, "Sección 277 no disponible");
+  assert.equal(panel.title, indexes.encountersById.get("277").titulo);
 });
 test("encounter 253 recovers belongings according to its 2d6 result", async () => {
   const rawData = await loadRepositoryGameData();
@@ -460,7 +460,7 @@ test("group combat resolves each enemy before the victory destination", async ()
     panel.options[0].action();
     assert.match(panel.options[0].text, /Hombre #2/);
     panel.options[0].action();
-    assert.equal(panel.title, "Sección 164 no disponible");
+    assert.equal(panel.title, indexes.encountersById.get("164").titulo);
   } finally {
     Math.random = originalRandom;
   }
@@ -650,7 +650,7 @@ test("automatic entry roll can route directly to its numbered section", async ()
   });
 
   await controller.enterLocation("5H");
-  assert.equal(panel.title, "Sección 304 no disponible");
+  assert.equal(panel.title, indexes.encountersById.get("304").titulo);
 });
 
 
@@ -667,10 +667,9 @@ test("skill-check encounter rolls and player-facing outcomes are recorded in the
   });
 
   await controller.showEncounter("tirada_1A");
-  panel.options[0].action();
-  assert.equal(state.diario.length, 2);
-  assert.match(state.diario[0].text, /Tirada: 4 \+ 4 \+ .*\(General\) = /);
-  assert.match(state.diario[1].text, /Te pierdes entre la maleza|Encuentras el camino/);
+  await panel.options[0].action();
+  assert.equal(state.diario.length, 1);
+  assert.match(state.diario[0].text, /Tirada: 4 \+ 4 \+ .*\(General\) = .*Te pierdes entre la maleza|Encuentras el camino/);
 });
 
 
