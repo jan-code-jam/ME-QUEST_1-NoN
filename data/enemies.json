@@ -358,5 +358,101 @@
     "pr": 24,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "wight_129",
+    "nombre": "Wight",
+    "tipo": "aleatorio_2d6",
+    "pacc": null,
+    "pd": null,
+    "pr": null,
+    "exp": null,
+    "variantes_2d6": [
+      {
+        "min": 2,
+        "max": 3,
+        "nombre": "Wight #1",
+        "pacc": 3,
+        "pd": 1,
+        "pr": 42,
+        "exp": 0
+      },
+      {
+        "min": 4,
+        "max": 7,
+        "nombre": "Wight #2",
+        "pacc": 2,
+        "pd": 2,
+        "pr": 34,
+        "exp": 0
+      },
+      {
+        "min": 8,
+        "max": 11,
+        "nombre": "Wight #3",
+        "pacc": 1,
+        "pd": 3,
+        "pr": 23,
+        "exp": 0
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "nombre": "Wight",
+        "pacc": 0,
+        "pd": 0,
+        "pr": 0,
+        "exp": 0,
+        "mensaje_sin_combate": "El Wight huye repentinamente."
+      }
+    ]
+  },
+  {
+    "id": "wight_135",
+    "nombre": "Wight",
+    "tipo": "aleatorio_2d6",
+    "pacc": null,
+    "pd": null,
+    "pr": null,
+    "exp": null,
+    "variantes_2d6": [
+      {
+        "min": 2,
+        "max": 4,
+        "nombre": "Wight #1",
+        "pacc": 4,
+        "pd": 0,
+        "pr": 38,
+        "exp": 0
+      },
+      {
+        "min": 5,
+        "max": 8,
+        "nombre": "Wight #2",
+        "pacc": 3,
+        "pd": 1,
+        "pr": 33,
+        "exp": 0
+      },
+      {
+        "min": 9,
+        "max": 11,
+        "nombre": "Wight #3",
+        "pacc": 2,
+        "pd": 1,
+        "pr": 29,
+        "exp": 0
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "nombre": "Wight",
+        "pacc": 0,
+        "pd": 0,
+        "pr": 0,
+        "exp": 0,
+        "mensaje_sin_combate": "El Wight no aparece."
+      }
+    ]
   }
 ]
