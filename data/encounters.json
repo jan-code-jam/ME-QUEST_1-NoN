@@ -1075,5 +1075,35 @@
       }
     ],
     "instrucciones_originales": "Dentro de la antigua posada, las telarañas y el polvo cubren las desvencijadas mesas y sillas. Una gran cantidad de botellas de vino rotas se encuentran esparcidas por el suelo. El piso de madera cruje con cada uno de tus pasos y te da escalofríos. El viento silba y gime a través de las grietas en la pared. Si exploras el edificio, pasa al 307; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "170",
+    "tipo": "tirada_encadenada",
+    "titulo": "El silbido en el Bosque de Chet",
+    "tiempo": 30,
+    "texto": "Entras en el bosque con la esperanza de encontrarte con un Montaraz, un ermitaño servicial o un leñador. De niño escuchaste historias sobre un sabio usuario de la magia que vivía en el Bosque de Chet. Tal vez podría ayudarte a encontrar un caballo o enviarte a un Montaraz. El suave y alegre silbido de un hombre te alerta de que hay alguien cerca.",
+    "habilidad": null,
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 8,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "199"
+          }
+        },
+        {
+          "min": 9,
+          "max": 12,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "228"
+          }
+        }
+      ]
+    },
+    "instrucciones_originales": "Entras en el bosque con la esperanza de encontrarte con un Montaraz o un servicial ermitaño o leñador. (Cuando eras niño, escuchaste las historias de un sabio usuario de la magia que vivía en el Bosque de Chet. Tal vez podría ayudarte a encontrar un caballo o enviarte a un Montaraz). El suave y alegre silbido de un hombre te alerta sobre la presencia de alguien cercano. Tira dos dados: si el resultado es 2-8, pasa al 199; de lo contrario, pasa al 228."
   }
 ]
