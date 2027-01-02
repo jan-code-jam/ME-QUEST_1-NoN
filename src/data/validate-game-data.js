@@ -178,6 +178,17 @@ export function validateGameData(data) {
             assert(typeof range.resultado.tirada === "string" && encounter[range.resultado.tirada],
               `${path} referencia una tirada inexistente.`);
             if (!pending.includes(range.resultado.tirada)) pending.push(range.resultado.tirada);
+          } else if (range.resultado.tipo === "recuperar_pertenencias") {
+            assert(range.resultado.todo === true || Number.isInteger(range.resultado.comidas),
+              `${path} debe indicar las comidas recuperadas o todo: true.`);
+            if (range.resultado.comidas !== undefined) {
+              assert(range.resultado.comidas >= 0, `${path}.comidas no puede ser negativo.`);
+            }
+            for (const key of ["bolsa", "daga", "arma", "movimiento_aleatorio", "todo"]) {
+              if (range.resultado[key] !== undefined) {
+                assert(typeof range.resultado[key] === "boolean", `${path}.${key} debe ser booleano.`);
+              }
+            }
           } else {
             assert(["movimiento_aleatorio", "continuar"].includes(range.resultado.tipo),
               `${path} usa un tipo de resultado desconocido.`);
