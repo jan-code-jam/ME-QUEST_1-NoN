@@ -1025,10 +1025,7 @@
         "destino": "mapa"
       }
     ],
-    "instrucciones_originales": "Bebes el vino ofrecido por el hombre que crees que es un Montaraz y te sientes inmediatamente renovado. «Cuidado con los bandidos en este camino, están cerca y al acecho», te dice. «Vigila también el bosque, porque los orcos están por todas partes. Descansa fuera del camino y en casas abandonadas y sitios similares, pero primero obsérvalas cuidadosamente». Si tienes 1 o 2 comidas, el hombre te da 4 comidas; si no tienes arma, te da una daga. Le das las gracias encarecidamente y sigues adelante.",
-    "efectos": {
-      "pendiente": "Entregar 4 comidas si el jugador tiene 1 o 2; entregar una daga si no tiene arma."
-    }
+    "instrucciones_originales": "Bebes el vino ofrecido por el hombre que crees que es un Montaraz y te sientes inmediatamente renovado. «Cuidado con los bandidos en este camino, están cerca y al acecho», te dice. «Vigila también el bosque, porque los orcos están por todas partes. Descansa fuera del camino y en casas abandonadas y sitios similares, pero primero obsérvalas cuidadosamente». Si tienes 1 o 2 comidas, el hombre te da 4 comidas; si no tienes arma, te da una daga. Le das las gracias encarecidamente y sigues adelante."
   },
   {
     "id": "173",
@@ -1062,14 +1059,6 @@
         "destino": "mapa"
       }
     ],
-    "efectos": {
-      "ganar_items": [
-        {
-          "id": "lembas",
-          "cantidad": 2
-        }
-      ]
-    },
     "instrucciones_originales": "«¿Qué puedo hacer para que confíes en mí?», pregunta el Montaraz. Entonces te muestra un llamativo broche de plata, una estrella de seis puntas, en el hombro izquierdo de su capa gris. Tras esto, y algo avergonzado por tu error, comprendes que puedes confiar en él. «¡Cuidado con los bosques y los caminos!», te advierte, mientras te entrega 2 comidas. Sigue adelante."
   },
   {
@@ -1533,5 +1522,28 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246."
+  },
+  {
+    "id": "tirada_184",
+    "tipo": "tirada",
+    "titulo": "Esquivar a los rufianes y robar el ferry",
+    "tiempo": 0,
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 9,
+        "destino": "173",
+        "mensaje": "Los rufianes te descubren y debes luchar contra ellos."
+      },
+      {
+        "min": 10,
+        "max": 99,
+        "destino": "192",
+        "mensaje": "Consigues esquivar a los rufianes y llegar al ferry."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es menos de 10, pasa al 173; si es 10 o más, pasa al 192."
   }
 ]
