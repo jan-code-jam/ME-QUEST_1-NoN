@@ -332,6 +332,20 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("damage-roll encounters apply 2d6 damage before showing their choices", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, random: () => 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("268");
+  panel.options[0].action();
+  assert.equal(state.danoSufrido, 2);
+  assert.match(panel.narrative, /Recibes 2 puntos de daño/);
+  assert.equal(panel.options.length, 2);
+});
 test("group combat resolves each enemy before the victory destination", async () => {
   const rawData = await loadRepositoryGameData();
   const { indexes } = validateGameData(rawData);
