@@ -188,5 +188,54 @@
     "tienda": {
       "tienda_id": "tienda_416"
     }
+  },
+  {
+    "id": "5H",
+    "tipo": "tirada_encadenada",
+    "titulo": "5H — Tirada automática de entrada",
+    "tiempo": 0,
+    "texto": "Tirada automática al entrar en la casilla 5H.",
+    "habilidad": null,
+    "tirada_inicial": {
+      "dados": 2,
+      "rangos": [
+        {
+          "min": 2,
+          "max": 4,
+          "resultado": {
+            "tipo": "ir_a_seccion",
+            "seccion": "304"
+          }
+        },
+        {
+          "min": 5,
+          "max": 12,
+          "resultado": {
+            "tipo": "ejecutar_tirada",
+            "tirada": "segunda_tirada"
+          }
+        }
+      ]
+    },
+    "segunda_tirada": {
+      "dados": 2,
+      "habilidad": "General",
+      "rangos": [
+        {
+          "min": 2,
+          "max": 7,
+          "resultado": {
+            "tipo": "movimiento_aleatorio"
+          }
+        },
+        {
+          "min": 8,
+          "max": 99,
+          "resultado": {
+            "tipo": "continuar"
+          }
+        }
+      ]
+    }
   }
 ]
