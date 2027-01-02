@@ -108,21 +108,18 @@ A continuación se muestra un ejemplo completo de cómo estructurar cada caso re
     "exp": 1,
     "texto": "Si la serpiente te causó algún daño, pasa al 385; de lo contrario, sigue adelante.",
     "rangos": [],
-    "opciones": [
+    "opciones": [],
+    "condiciones": [
       {
-        "texto": "Continuar",
-        "condicion": {
-          "tipo": "dano_en_combate",
-          "valor": true
-        },
+        "tipo": "combate_anterior",
+        "encuentro_id": "318",
+        "campo": "dano_recibido",
+        "operador": "igual",
+        "valor": true,
         "destino": "385"
       },
       {
-        "texto": "Seguir adelante",
-        "condicion": {
-          "tipo": "dano_en_combate",
-          "valor": false
-        },
+        "tipo": "por_defecto",
         "destino": "mapa"
       }
     ],
@@ -138,17 +135,16 @@ A continuación se muestra un ejemplo completo de cómo estructurar cada caso re
     "exp": 0,
     "texto": "El primer Hobbit al que te encuentras en Cepeda te mira con cautela y hace un movimiento circular alrededor de su cabeza después de que le cuentas todo sobre tu misión.",
     "rangos": [],
-    "opciones": [
+    "opciones": [],
+    "condiciones": [
       {
-        "texto": "Mostrar la daga plateada de Trancos",
-        "condicion": {
-          "tipo": "tiene_item",
-          "item_id": "daga_plateada"
-        },
+        "tipo": "inventario",
+        "objeto_id": "daga_plateada",
+        "ubicacion": "cualquiera",
         "destino": "234"
       },
       {
-        "texto": "No mostrar la daga / No la tienes",
+        "tipo": "por_defecto",
         "destino": "241"
       }
     ],
