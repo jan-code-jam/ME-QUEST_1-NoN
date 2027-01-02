@@ -171,5 +171,22 @@
     "tienda": {
       "tienda_id": "tienda_446"
     }
+  },
+  {
+    "id": "416",
+    "tipo": "tienda",
+    "titulo": "416 — Tienda General de Surcos Blancos",
+    "tiempo": 45,
+    "texto": "La pequeña tienda general, propiedad de unos Hobbits y atendida por ellos, tiene de todo, desde tabaco para pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nada sobre tu apariencia o intenciones.",
+    "instrucciones_originales": "El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
+    "opciones": [
+      {
+        "texto": "🧭 Salir de la tienda y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "tienda": {
+      "tienda_id": "tienda_416"
+    }
   }
 ]
