@@ -3374,5 +3374,27 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": "Tira dos dados y añade tu bonificación General: si es de 2-8, debes luchar, pasa al 295; si es de 9-12, saltas al río, pasa al 290."
+  },
+  {
+    "id": "265",
+    "tipo": "narrativo",
+    "titulo": "El regalo de Baya de Oro",
+    "tiempo": 0,
+    "texto": "De vuelta en la mesa, comes con ganas y les cuentas a Tom y Baya de Oro tus aventuras hasta el momento. Parecen impresionados e interesados, sin mostrar sorpresa por nada de lo que tienes que decir. Después de la comida, rechazas su oferta de quedarte más tiempo. Todo tu Daño Sufrido, enfermedad o cualquier otro problema se cura mágicamente. «Debo apurarme», explicas. «El tiempo está trabajando en mi contra y a favor de mis enemigos». Baya de Oro se va por un momento y regresa con uno de los artículos que viste en la otra habitación: el pequeño y simple tazón de madera. «Esto es para ti», dice ella, con sus alegres ojos bailando emotivamente. Parece divertida por tu indecisión. «Nunca pasarás hambre si llevas este cuenco, ya que proporciona una comida al día, todos los días», explica.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Aceptar el cuenco y continuar",
+        "destino": "298"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "recompensa": {
+      "exp": 2
+    },
+    "instrucciones_originales": "Todo tu Daño Sufrido, enfermedad o cualquier otro problema se cura mágicamente. Baya de Oro te entrega el pequeño y simple tazón de madera, que proporciona una comida al día, todos los días. Pasa al 298."
   }
 ]
