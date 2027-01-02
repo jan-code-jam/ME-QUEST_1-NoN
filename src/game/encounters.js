@@ -399,8 +399,9 @@ export function createEncounterController({
         encounter.titulo,
         `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
       );
-      if (range.destino === "mapa") await returnToMap();
-      else await showEncounter(range.destino);
+      const timeMessage = `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`;
+      if (range.destino === "mapa") await returnToMap(timeMessage);
+      else await showEncounter(range.destino, timeMessage);
       return;
     }
 
@@ -420,7 +421,7 @@ export function createEncounterController({
 
     if (!range) {
       if (encounter.destino_si_sin_rango === "mapa") {
-        returnToMap(outcomeText);
+        await returnToMap(outcomeText);
       } else {
         panel.setNarrative(
           encounter.titulo,
