@@ -7298,7 +7298,7 @@
       },
       {
         "min": 7,
-        "max": 99,
+        "max": 12,
         "destino": "105",
         "mensaje": "Te adentras en la tumba."
       }
@@ -7907,5 +7907,29 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Si quieres robar alguno de los objetos, tira dos dados y añade tu bonificación de Pericia: menos de 10, pasa al 281; 10 o más, pasa al 314."
+  },
+  {
+    "id": "tirada_197_derrota",
+    "tipo": "tirada",
+    "titulo": "Destino tras la derrota ante el orco",
+    "tiempo": 0,
+    "texto": "",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "223",
+        "mensaje": "La derrota resulta fatal y tu misión termina."
+      },
+      {
+        "min": 7,
+        "max": 12,
+        "destino": "239",
+        "mensaje": "Sobrevives a la derrota y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Si eres derrotado, tira dos dados: si es de 2-6, pasa al 223; si es de 7-12, pasa al 239."
   }
 ]
