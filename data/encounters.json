@@ -590,5 +590,74 @@
       }
     ],
     "instrucciones_originales": "Después de tres horas de cautiverio, el sonido de las botas que se aproximan golpea el piso de arriba. “¡Eey! ¿Qué tenemos aquí?” — Grita una voz ronca. Miras hacia arriba a la cabeza grande y peluda de un hombre que duplica tu tamaño. “¿Quién eres?”, grita a viva voz. “¿Qué quieres?” Te inventas un nombre y se lo das. Le dices: “Soy solo un viajero sin trabajo ni hogar. Me perdí y mi codicia por el oro me llevó a esta trampa”. “¿Tienes dinero?”, grita. Tú asientes. “¿Cuánto?” “Sólo dos piezas de plata”, mientes. El hombre se rasca sus bigotes, considerando el trato. “Está bien. Te sacaré. Arrójame la plata”. Sacudes la cabeza. “Tú me sacas primero. Entonces te pagaré”. El hombre gruñe pero cede, tirando una cuerda. Te preguntas si así es como se gana la vida. Agarras la cuerda y te izas. “¡Ahora paga!”. Exige, agarrándote por los hombros. Parece desarmado. Si pagas el dinero pactado, pasa al 291. Si peleas con el hombre, pasa al 115. Si huyes, pasa al 109."
+  },
+  {
+    "id": "127",
+    "tipo": "decision",
+    "titulo": "Bill Tobbas, el vendedor ambulante",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Oyes unos pasos débiles que se acercan y te preparas para lo peor. Entonces ves la pequeña cabeza redonda y de pelo rizado de un hombre de mediana edad que te mira. «¡Hola! ¡En menudo lío estás metido! ¡Aquí, toma!». Sin que se lo pidas, te arroja una cuerda. Trepas y ayudas al hombre —que se llama Bill Tobbas— a soltar el otro extremo. Viaja por el Camino Verde vendiendo sus productos y lleva un carro lleno de ollas, sartenes y otros utensilios. Le explicas que necesitas llegar a la Comarca lo antes posible. Bill se disculpa: no se atreve a llevarte por la Quebrada de los Túmulos, aunque sea el camino más rápido. Te aconseja que tengas más cuidado, sube a su carro y se marcha. Te orientas y reanudas la marcha.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Oyes los débiles sonidos de unos pasos que se acercan. Te preparas para lo peor. Luego ves la pequeña cabeza redonda de pelo rizado de un hombre de mediana edad que te mira. “¡Hola!”, grita. “¡En menudo lío estás metido, vaya problema! ¡Aquí, toma!” Sin que lo pidas, él te arroja una cuerda. Te izas y ayudas al hombre — que se llama Bill Tobbas — a desatar el otro extremo de la cuerda. “Viajo por el Camino Verde, vendiendo mis productos”, dice con orgullo. “Soy un viejo loco, incapaz de cambiar mi vida y mi forma de ser. ¡Sin embargo, puedo reparar ollas!” Te lleva a su carro, que está lleno de ollas, sartenes y otros útiles. “Soy un vendedor ambulante. ¿Qué hacías?”. Le explicas que necesitas ir a la Comarca a toda la prisa. “Bueno, lo siento, pero no puedo llevarte a través de la Quebrada de los Túmulos”, te explica. “Soy demasiado cobarde para eso, aunque es la forma más rápida. Pero puedo ofrecerte un consejo: ¡ten más cuidado!” Dicho esto, sube a bordo del destartalado carro y se marcha. Te orientas y te pones en marcha. Sigue adelante."
+  },
+  {
+    "id": "130",
+    "tipo": "decision",
+    "titulo": "El hombre en la habitación",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Abres la puerta lo suficiente para mirar dentro y ves a un hombre rechoncho, vestido de cuero, revolviendo la habitación. Ha dejado su lanza junto a la puerta, a tu alcance, y solo lleva un cuchillo en el cinturón.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Atacar al hombre",
+        "destino": "106"
+      },
+      {
+        "texto": "👁️ Esconderte y observar",
+        "destino": "132"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Abres la puerta lo suficiente como para mirar dentro y ver a un rechoncho hombre vestido de cuero destrozando la habitación. Ha dejado su lanza junto a la puerta, a tu alcance, y solo lleva un cuchillo en el cinturón. Si atacas al hombre, pasa al 106. Si te escondes y observas más al hombre, pasa al 132. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "132",
+    "tipo": "decision",
+    "titulo": "Observar al hombre y su botín",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Observas al hombre mientras revuelve grandes pilas de papeles. Finalmente, toma un pergamino y lo lee con avidez. Sin darse cuenta de tu presencia, camina hacia el rincón más alejado de la habitación y comienza a excavar en una piedra de la pared, a un metro del suelo. Golpea el mortero polvoriento y suelta la piedra, que cae al suelo con un ruido sordo. De la pared saca un pequeño cofre cerrado y lo coloca delante de él. Rompe la cerradura, abre la tapa y grita de placer. Lo ves manipular joyas, un collar, dos dagas relucientes con piedras preciosas y una docena de piezas de plata. Luego se pone de pie, llena la bolsa que lleva en la cintura con el botín y camina hacia una puerta oculta detrás de él.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Atacar al hombre",
+        "destino": "117"
+      },
+      {
+        "texto": "👁️ Permanecer oculto y observar más",
+        "destino": "113"
+      }
+    ],
+    "instrucciones_originales": "Observas mientras el hombre revuelve grandes pilas de papeles. Finalmente, toma un pergamino y lo lee con avidez. Sin darse cuenta de tu presencia, camina hacia el rincón más alejado de la habitación y comienza a excavar en una piedra en la pared a un metro del suelo. Observas cómo golpea el mortero polvoriento y suelta la piedra, que cae al suelo con un ruido sordo. De la pared saca un pequeño cofre cerrado y lo coloca en el suelo delante de él. Rompe la cerradura, abre la tapa y grita de placer. Lo ves hacer malabares con joyas, un collar, dos dagas relucientes con piedras preciosas y una docena de piezas de plata. Luego se pone de pie, llena la bolsa que lleva en la cintura con el botín y camina hacia la puerta que se oculta detrás de él. Si atacas al hombre, pasa al 117. Si permaneces oculto y lo observas más, pasa al 113."
   }
 ]
