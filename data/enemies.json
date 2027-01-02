@@ -178,5 +178,45 @@
     "pr": 54,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "serpiente_318",
+    "nombre": "Serpiente",
+    "tipo": "fijo",
+    "pacc": -1,
+    "pd": 3,
+    "pr": 8,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_1_328",
+    "nombre": "Troll #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_2_328",
+    "nombre": "Troll #2",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_3_328",
+    "nombre": "Troll #3",
+    "tipo": "fijo",
+    "pacc": 4,
+    "pd": -2,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
