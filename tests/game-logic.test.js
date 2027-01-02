@@ -780,3 +780,40 @@ test("location and encounter narrative are presented through the modal interface
   assert.equal(panel.modals[0].title, "1D");
   assert.equal(panel.modals[1].title, indexes.encountersById.get("134").titulo);
 });
+
+
+test("encounter conditions support compound groups and equipped objects", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const context = { state, data: { ...rawData, ...indexes }, completedEncounters: new Set() };
+
+  assert.equal(evaluateCondition({
+    tipo: "grupo",
+    operador: "todas",
+    condiciones: [
+      { tipo: "inventario", objeto_id: "hierba_curativa", cantidad_minima: 2 },
+      { tipo: "comparacion_estado", campo: "danoSufrido", operador: "igual", valor: 0 },
+    ],
+  }, context), true);
+
+  assert.equal(evaluateCondition({
+    tipo: "inventario", objeto_id: "daga_plateada", ubicacion: "equipado",
+  }, context), false);
+  assert.equal(evaluateCondition({
+    tipo: "inventario", objeto_id: "daga", ubicacion: "equipado",
+  }, context), false);
+});
+
+test("data validation rejects malformed declarative encounter conditions", async () => {
+  const data = await loadRepositoryGameData();
+  const encounter = data.encounters.find((entry) => entry.id === "380");
+  encounter.condiciones = [{
+    tipo: "comparacion_estado",
+    campo: "campo_inexistente",
+    operador: "mayor_que",
+    valor: 0,
+    destino: "356",
+  }];
+  assert.throws(() => validateGameData(data), /campo de estado no permitido/);
+});
