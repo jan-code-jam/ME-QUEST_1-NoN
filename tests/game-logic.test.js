@@ -919,3 +919,78 @@ test("location conditions can check an adjacent river hex", async () => {
     tipo: "ubicacion", adyacente_tipo_terreno: "rio",
   }, context), true);
 });
+
+
+test("Wight section 129 rolls once and selects the matching combat profile", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    onAdvanceTime(minutes) { state.minutosTotales += minutes; },
+    random: () => 0,
+  });
+
+  await controller.showEncounter("129");
+
+  assert.equal(panel.options.length, 1);
+  assert.match(panel.options[0].text, /Wight #1/);
+  assert(state.diario.some(entry => entry.text.includes("1 + 1 = 2")));
+  assert(state.diario.some(entry => entry.text.includes("PACC 3, PD 1, PR 42")));
+});
+
+test("Wight section 129 result 12 skips combat and routes to section 110", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    onAdvanceTime(minutes) { state.minutosTotales += minutes; },
+    random: () => 0.999,
+  });
+
+  await controller.showEncounter("129");
+
+  assert.equal(panel.options[0].text, "Volver al mapa");
+  assert.equal(panel.title, "Sección 110 no disponible");
+  assert.equal(panel.modals.length, 1);
+  assert(state.diario.some(entry => entry.text.includes("El Wight huye repentinamente.")));
+});
+
+test("Wight section 135 result 12 skips combat and routes to section 120", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    onAdvanceTime(minutes) { state.minutosTotales += minutes; },
+    random: () => 0.999,
+  });
+
+  await controller.showEncounter("135");
+
+  assert.equal(panel.title, "Sección 120 no disponible");
+  assert.equal(panel.modals.length, 1);
+  assert(state.diario.some(entry => entry.text.includes("El Wight no aparece.")));
+});
+
+test("Wight section 135 selects the correct second combat profile", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0, 0.8];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    onAdvanceTime(minutes) { state.minutosTotales += minutes; },
+    random: () => values.shift() ?? 0,
+  });
+
+  await controller.showEncounter("135");
+
+  assert.match(panel.options[0].text, /Wight #2/);
+  assert(state.diario.some(entry => entry.text.includes("PACC 3, PD 1, PR 33")));
+});
