@@ -238,5 +238,25 @@
     "pr": 31,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "ardillas_387",
+    "nombre": "Grupo de 12 ardillas rabiosas",
+    "tipo": "fijo",
+    "pacc": -3,
+    "pd": 2,
+    "pr": 12,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_388",
+    "nombre": "Troll",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 45,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
