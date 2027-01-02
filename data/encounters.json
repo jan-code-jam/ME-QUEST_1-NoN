@@ -985,5 +985,118 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214."
+  },
+  {
+    "id": "163",
+    "tipo": "decision",
+    "titulo": "Hursoot no cree tu advertencia",
+    "tiempo": 20,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Después de escuchar la descripción del Jinete Negro, Hursoot parece aturdido. Luego frunce el ceño, mira hacia abajo y hace una pausa, evitando cualquier otra historia con un gesto de sus ágiles dedos. Levanta la vista y dice: «No, no te creo». Se da la vuelta y se marcha enfadado, reprochándote que cuentes rumores horribles en un lugar tranquilo como este. Lamentablemente, no logras poner sobre aviso a Scary.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Después de escuchar la descripción del Jinete Negro, Hursoot parece aturdido. Luego frunce el ceño, mira hacia abajo y hace una pausa por un momento, evitando cualquier otra historia con un gesto de sus ágiles dedos. Levanta la vista y dice: «No, no te creo». Mientras se da la vuelta, se marcha con palabras de enfado y reproche: «¡Contar horribles rumores en un lugar tranquilo como este es como mínimo algo cruel! ¡Nuestra ciudad no lo tolerará!». Lamentablemente, no logras poner sobre aviso a Scary. Sigue adelante."
+  },
+  {
+    "id": "164",
+    "tipo": "decision",
+    "titulo": "Botín de los enemigos derrotados",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 22
+    },
+    "texto": "Registras los cuerpos de tus enemigos caídos y encuentras cuatro piezas de plata. Sus espadas yacen junto a ellos. Tu sentido del deber con la misión que te han encomendado te urge a darte prisa.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⛴️ Robar el ferry e intentar llegar a la otra orilla",
+        "destino": "192",
+        "modificador_tirada": 2
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Registras los cuerpos de tus enemigos caídos y encuentras 4 piezas de plata; sus espadas yacen junto a ellos. Tu sentido del deber con la misión que te ha sido encomendada te urge a darte prisa. Si robas el ferry e intentas llegar a la orilla opuesta, pasa al 192 y añade 2 a la tirada de dados de esa sección. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "166",
+    "tipo": "decision",
+    "titulo": "El hombre te ofrece comida",
+    "tiempo": 10,
+    "texto": "«Bueno, eres muy callado. Me rindo», bromea el hombre. «Que te vaya bien, jovencito. Cuidado con los bandidos y las criaturas del bosque. ¡Y toma estos alimentos!». Te arroja dos raciones de comida.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Agradecerle y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": {
+      "ganar_items": [
+        {
+          "id": "comida",
+          "cantidad": 2
+        }
+      ]
+    },
+    "instrucciones_originales": "«Bueno, eres muy callado. Me rindo», bromea el hombre. «Que te vaya bien, jovencito. Cuidado con los bandidos y las criaturas del bosque. ¡Y toma estos alimentos!». Te arroja 2 comidas. Sigue adelante."
+  },
+  {
+    "id": "168",
+    "tipo": "decision",
+    "titulo": "Recuperar el equipo robado",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "¡Estás libre! Sin embargo, los hombres no saben que has desatado tus ataduras y todavía tienen tu equipo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🎒 Intentar recuperar tu equipo",
+        "destino": "tirada_pendiente"
+      },
+      {
+        "texto": "🧭 Seguir adelante sin recuperarlo",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "¡Estás libre! Sin embargo, los hombres, que no saben que has desatado tus ataduras, tienen tu equipo. Si intentas recuperar tu equipo, tira dos dados y añade tu bonificación de Pericia: si es de 2-5, pasa al 158; si es de 6-12, pasa al 232. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "169",
+    "tipo": "decision",
+    "titulo": "La antigua posada abandonada",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Dentro de la antigua posada, las telarañas y el polvo cubren las desvencijadas mesas y sillas. Hay numerosas botellas de vino rotas esparcidas por el suelo. El piso de madera cruje con cada uno de tus pasos y te da escalofríos. El viento silba y gime a través de las grietas de la pared.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Explorar el edificio",
+        "destino": "307"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Dentro de la antigua posada, las telarañas y el polvo cubren las desvencijadas mesas y sillas. Una gran cantidad de botellas de vino rotas se encuentran esparcidas por el suelo. El piso de madera cruje con cada uno de tus pasos y te da escalofríos. El viento silba y gime a través de las grietas en la pared. Si exploras el edificio, pasa al 307; de lo contrario, sigue adelante."
   }
 ]
