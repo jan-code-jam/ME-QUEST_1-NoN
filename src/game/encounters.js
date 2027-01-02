@@ -2,6 +2,7 @@ import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
 import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
 import { logJournal } from "./journal.js";
+import { findMatchingCondition } from "./conditions.js";
 
 const legacySections = {
   sec_trancos: {
@@ -57,15 +58,15 @@ export function createEncounterController({
 
   async function enterLocation(coord) {
     const entryId = ++entrySequence;
-    renderLocation(coord);
     const location = data.mapByCoord.get(coord);
+    await renderLocation(coord, { showOptions: !location?.encuentro_entrada });
     if (!location?.encuentro_entrada) return;
     const encounter = data.encountersById.get(location.encuentro_entrada);
     if (!encounter) throw new Error(`La casilla ${coord} referencia un encuentro de entrada inexistente: "${location.encuentro_entrada}".`);
     await resolveAutomaticEntry(location, encounter, entryId);
   }
 
-  function renderLocation(coord) {
+  async function renderLocation(coord, { showOptions = true } = {}) {
     const location = data.mapByCoord.get(coord) || {
       nombre: "Tierras Salvajes",
       tipo: "llanura",
@@ -78,18 +79,19 @@ export function createEncounterController({
     panel.setNarrative(location.nombre || location.coord || "Tierras Salvajes", location.texto);
     panel.clearOptions();
 
-    if (Array.isArray(location.opciones) && location.opciones.length > 0) {
+    if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
       for (const option of location.opciones) {
         panel.addOption(option.texto.split("(")[0], () => {
           if (!option.destino || option.destino === "mapa") returnToMap();
           else showEncounter(option.destino);
         });
       }
-    } else if (location.encuentro) {
+    } else if (showOptions && location.encuentro) {
       panel.addOption("🔍 Explorar evento en esta casilla", () =>
         showLegacySection(location.encuentro),
       );
     }
+    await panel.presentModal?.({ icon: "🧭" });
   }
 
   async function resolveAutomaticEntry(location, encounter, entryId) {
@@ -168,6 +170,15 @@ export function createEncounterController({
       });
     }
     await encounterTimeSteps.get(encounter.id);
+
+    const matchingCondition = findMatchingCondition(encounter.condiciones, { state, data, completedEncounters });
+    if (matchingCondition?.destino) {
+      completeEncounter(encounter);
+      if (matchingCondition.destino === "mapa") await returnToMap(matchingCondition.mensaje);
+      else if (matchingCondition.destino !== encounter.id) await showEncounter(matchingCondition.destino);
+      return;
+    }
+
     panel.setNarrative(encounter.titulo, encounter.texto);
     panel.clearOptions();
 
@@ -191,8 +202,7 @@ export function createEncounterController({
     }
 
     if (encounter.tipo === "movimiento_aleatorio") {
-      await moveRandomly("Avanzas en una dirección aleatoria.");
-      return;
+      panel.addOption("Continuar", () => moveRandomly("Avanzas en una dirección aleatoria."));
     }
 
     if (encounter.tipo === "combate" && encounter.combate) {
@@ -210,6 +220,7 @@ export function createEncounterController({
     }
 
     addEncounterOptions(encounter);
+    await panel.presentModal?.({ icon: encounter.tipo === "combate" ? "⚔️" : "📜" });
   }
 
   function prepareBelongingsRecovery(encounter) {
@@ -232,8 +243,8 @@ export function createEncounterController({
         state.danoSufrido += step.danio_sufrido_aumentar;
         logJournal(state, "Aumenta tu Daño Sufrido en " + step.danio_sufrido_aumentar + ".");
         onStateChange();
-        const failedCondition = (encounter.condiciones || []).find(condition => condition.si === "danio_sufrido_supera_resistencia");
-        if (failedCondition && state.danoSufrido > state.resistenciaMax) {
+        const failedCondition = findMatchingCondition(encounter.condiciones, { state, data, completedEncounters });
+        if (failedCondition?.destino) {
           completeEncounter(encounter);
           panel.setNarrative(encounter.titulo, encounter.texto + "\\n\\nTu Daño Sufrido supera tu Resistencia.");
           panel.clearOptions();
@@ -339,7 +350,7 @@ export function createEncounterController({
     }
   }
 
-  function resolveDamageRoll(encounter) {
+  async function resolveDamageRoll(encounter) {
     const roll = roll2d6(random);
     const damage = roll.total;
     state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
@@ -349,6 +360,7 @@ export function createEncounterController({
     panel.clearOptions();
     addEncounterOptions(encounter);
     panel.updateHud();
+    await panel.presentModal?.({ icon: "🎲" });
   }
   async function moveAdjacentTo(targetCoord) {
     const from = coordTexto(state.col, state.row);
@@ -379,7 +391,7 @@ export function createEncounterController({
         encounter.titulo,
         `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
       );
-      if (range.destino === "mapa") returnToMap();
+      if (range.destino === "mapa") await returnToMap();
       else await showEncounter(range.destino);
       return;
     }
@@ -436,7 +448,14 @@ export function createEncounterController({
   }
 
   async function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
+    const damageBefore = state.danoSufrido;
     const result = resolveCombatRound(state, enemy);
+    if (encounter?.id) {
+      const previous = state.ultimoCombate?.encuentro_id === encounter.id
+        ? state.ultimoCombate
+        : { encuentro_id: encounter.id, dano_recibido: false };
+      state.ultimoCombate = { ...previous, dano_recibido: previous.dano_recibido || state.danoSufrido > damageBefore };
+    }
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
 
@@ -445,6 +464,7 @@ export function createEncounterController({
         panel.appendNarrative(result.message);
         panel.clearOptions();
         addCombatOption(encounter, enemyIndex + 1);
+        await panel.presentModal?.({ icon: "⚔️" });
       } else {
         completeEncounter(encounter);
         await showCombatResult(destinations.destino_victoria, result.message);
@@ -452,7 +472,7 @@ export function createEncounterController({
     } else if (result.outcome === "defeat") {
       await showCombatResult(destinations.destino_derrota, result.message);
     } else if (result.outcome === "escape") {
-      returnToMap(result.message);
+      await returnToMap(result.message);
     }
   }
 
@@ -461,7 +481,7 @@ export function createEncounterController({
       await showEncounter(destination);
       panel.appendNarrative(message);
     } else {
-      returnToMap(message);
+      await returnToMap(message);
     }
   }
 
@@ -502,7 +522,7 @@ export function createEncounterController({
     onStateChange();
   }
 
-  function showLegacySection(id) {
+  async function showLegacySection(id) {
     const section = legacySections[id];
     if (!section) {
       panel.setNarrative(
@@ -511,6 +531,7 @@ export function createEncounterController({
       );
       panel.clearOptions();
       panel.addOption("Volver al mapa", () => returnToMap());
+      await panel.presentModal?.({ icon: "📜" });
       return;
     }
 
@@ -546,11 +567,12 @@ export function createEncounterController({
       };
       panel.addOption(option.text, action);
     }
+    await panel.presentModal?.({ icon: "📜" });
   }
 
-  function returnToMap(message) {
+  async function returnToMap(message) {
     const coord = coordTexto(state.col, state.row);
-    renderLocation(coord);
+    await renderLocation(coord);
     if (message) panel.appendNarrative(message);
   }
 
