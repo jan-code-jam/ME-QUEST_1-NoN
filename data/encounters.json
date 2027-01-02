@@ -2,9 +2,9 @@
   {
     "id": "tirada_1A",
     "tipo": "tirada",
-    "titulo": "Explorando el Bosque de Chet (1A)",
+    "titulo": "Bosque de Chet",
     "tiempo": 0,
-    "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas. (Tira 2d6 + bonificación General).",
+    "texto": "Te internas entre los altos robles y olmos atento a las vides retorcidas.",
     "habilidad": "General",
     "rangos": [
       {
@@ -22,14 +22,15 @@
     "efectos": null,
     "combate": null,
     "tienda": null,
-    "destino_si_sin_rango": "mapa"
+    "destino_si_sin_rango": "mapa",
+    "instrucciones_originales": "Si exploras, tira dos dados y añade tu bonificación General: si obtienes 2-6, pasa al 152; si es 7-12, pasa al 170; de lo contrario, sigue adelante."
   },
   {
     "id": "tirada_14D",
     "tipo": "tirada",
-    "titulo": "Vigilando el Puente del Brandivino (14D)",
+    "titulo": "Vigilancia del Puente del Brandivino",
     "tiempo": 0,
-    "texto": "Observas el puente y las aguas marrones del Brandivino antes de acercarte. (Tira 2d6 + bonificación Percepción).",
+    "texto": "Al este, puedes ver el Puente y las ondulantes aguas marrones del Brandivino. La Gran Calzada del Este se extiende ante ti. La suave corriente conocida como El Agua fluye al norte del ancho camino. (El Agua se puede cruzar fácilmente por numerosas pasarelas y vados).",
     "habilidad": "Percepcion",
     "rangos": [
       {
@@ -51,14 +52,15 @@
     "opciones": [],
     "efectos": null,
     "combate": null,
-    "tienda": null
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es un 12, sigue adelante, si obtienes 10 o 11, pasa al 289; de lo contrario, pasa al 246."
   },
   {
     "id": "tirada_5D",
     "tipo": "tirada",
-    "titulo": "Esconderse de los jinetes (5D)",
+    "titulo": "Esconderse de los jinetes",
     "tiempo": 0,
-    "texto": "Intentas ocultarte antes de que los jinetes lleguen. (Tira 2d6 + bonificación de Pericia).",
+    "texto": "El camino se extiende ininterrumpidamente delante de ti. Habiendo escuchado historias de bandidos a lo largo del camino, te mantienes alerta siempre ojo a visor buscando posibles coberturas. De repente oyes los sonidos de caballos que se acercan cabalgando a galope.",
     "habilidad": "Pericia",
     "rangos": [
       {
@@ -75,7 +77,8 @@
     "opciones": [],
     "efectos": null,
     "combate": null,
-    "tienda": null
+    "tienda": null,
+    "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214."
   },
   {
     "id": "tiempo_27H",
@@ -106,7 +109,7 @@
   {
     "id": "104",
     "tipo": "combate",
-    "titulo": "104 — Ataque de un Oso Negro",
+    "titulo": "Ataque de un oso negro",
     "tiempo": 10,
     "texto": "Un estruendo a través de la maleza detrás de ti provoca una sacudida de puro miedo a través de tu cuerpo. Te volteas para enfrentarte a un gran oso negro que gruñe a la vez que se alza sobre sus patas traseras. Sacas un arma y te mantienes firme.",
     "habilidad": null,
@@ -125,7 +128,7 @@
   {
     "id": "134",
     "tipo": "decision",
-    "titulo": "134 — El contacto en Archet",
+    "titulo": "El contacto en Archet",
     "tiempo": 10,
     "recompensa": {
       "exp": 2
@@ -155,7 +158,7 @@
   {
     "id": "446",
     "tipo": "tienda",
-    "titulo": "446 — Tienda General de Bree",
+    "titulo": "Tienda General de Bree",
     "tiempo": 30,
     "texto": "La Tienda General posee comida, bebida, armas y accesorios. (1 pieza de plata = 100 piezas de cobre).",
     "habilidad": null,
@@ -175,7 +178,7 @@
   {
     "id": "416",
     "tipo": "tienda",
-    "titulo": "416 — Tienda General de Surcos Blancos",
+    "titulo": "Tienda General de Surcos Blancos",
     "tiempo": 45,
     "texto": "La pequeña tienda general, propiedad de unos Hobbits y atendida por ellos, tiene de todo, desde tabaco para pipa hasta pitones de escalada. Los alimentos ocupan la mayor parte del espacio en el próspero establecimiento. El arrogante propietario te relata su historia familiar mientras completa tu pedido, sin comentar nada sobre tu apariencia o intenciones.",
     "instrucciones_originales": "El tendero Hobbit reúne alegremente tus suministros y toma tu dinero. Anota todo lo que hayas comprado en tu Tarjeta de Identificación del Personaje, deduciendo la cantidad apropiada de dinero. (Una pieza de plata = 100 piezas de cobre.) Luego, sigue adelante.",
@@ -192,9 +195,9 @@
   {
     "id": "5H",
     "tipo": "tirada_encadenada",
-    "titulo": "5H — Tirada automática de entrada",
+    "titulo": "Desorientación entre los túmulos",
     "tiempo": 0,
-    "texto": "Tirada automática al entrar en la casilla 5H.",
+    "texto": "",
     "habilidad": null,
     "tirada_inicial": {
       "dados": 2,
