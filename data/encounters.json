@@ -444,5 +444,64 @@
       "destino_derrota": "124"
     },
     "instrucciones_originales": "(HOMBRE: PACC: 1 PD: 0 PR: 29). Si ganas la pelea, pasa al 125. Si pierdes la pelea, pasa al 124."
+  },
+  {
+    "id": "115",
+    "tipo": "combate",
+    "titulo": "Enfrentamiento con el hombre del pozo",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te apartas de su agarre y te preparas para el ataque, midiendo la velocidad del hombre.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hombre_pozo",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "116",
+      "destino_derrota": "275"
+    },
+    "instrucciones_originales": "(HOMBRE: PACC: -2 PD: 0 PR: 40). Si ganas la pelea, pasa al 116. Si pierdes la pelea, pasa al 275."
+  },
+  {
+    "id": "116",
+    "tipo": "decision",
+    "titulo": "El hombre del pozo ha sido derrotado",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 10
+    },
+    "texto": "Te paras sobre el hombre sangrante, casi lamentas haberlo lastimado después de que te ayudó a salir del pozo. Pero su acción exigió una dura y firme respuesta.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Te paras sobre el hombre sangrante, casi lamentas haberlo lastimado después de que te ayudó a salir del pozo. Pero su acción exigió una dura y firme respuesta. Sigue adelante."
+  },
+  {
+    "id": "119",
+    "tipo": "decision",
+    "titulo": "El oso se retira",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Después de recibir algunas dolorosas heridas, el oso no parece tan inclinado a pelear. Se da la vuelta y se marcha vencido. Sigue adelante."
   }
 ]
