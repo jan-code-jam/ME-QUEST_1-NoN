@@ -861,3 +861,61 @@ test("automatic entry that continues reopens the location modal with its options
   assert.equal(panel.modals[1].title, "5H");
   assert(panel.modals[1].options.length > 0);
 });
+
+
+test("inventory conditions hide encounter options when the item is missing", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("222");
+  assert.equal(panel.options.length, 2);
+
+  const otherState = createGameState();
+  otherState.equipado.daga = "Ninguna";
+  const otherPanel = createPanelSpy();
+  const otherController = createEncounterController({
+    state: otherState, panel: otherPanel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+  await otherController.showEncounter("222");
+  assert.equal(otherPanel.options.length, 1);
+  assert.match(otherPanel.options[0].text, /No mostrar la daga/);
+});
+
+test("history conditions reveal the continue option only after meeting Gildor", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("304");
+  assert.equal(panel.options.length, 1);
+  assert.match(panel.options[0].text, /Acercarte a los cantores/);
+
+  await controller.showEncounter("283");
+  await panel.options[0].action();
+  await controller.showEncounter("304");
+  assert.equal(panel.options.length, 2);
+  assert.match(panel.options[0].text, /Continuar/);
+});
+
+test("location conditions can check an adjacent river hex", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const context = { state, data: { ...rawData, ...indexes }, completedEncounters: new Set() };
+  const { getAdjacentCoordinates } = await import("../src/map/coordinates.js");
+  const adjacent = getAdjacentCoordinates("1D")[0];
+  indexes.mapByCoord.get(adjacent).tipo = "rio";
+
+  assert.equal(evaluateCondition({
+    tipo: "ubicacion", adyacente_tipo_terreno: "rio",
+  }, context), true);
+});
