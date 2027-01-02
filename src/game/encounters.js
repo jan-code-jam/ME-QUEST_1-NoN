@@ -173,6 +173,8 @@ export function createEncounterController({
           : "🎲 Tirar 2d6",
         () => resolveEncounterRoll(encounter),
       );
+    } else if (encounter.tipo === "tirada_dano") {
+      panel.addOption("🎲 Tirar 2d6 para determinar el daño", () => resolveDamageRoll(encounter));
     } else if (encounter.tipo === "tiempo_limite") {
       panel.addOption("⏳ Comprobar el tiempo transcurrido", () =>
         resolveEncounterRoll(encounter),
@@ -193,6 +195,9 @@ export function createEncounterController({
       }
     }
 
+    addEncounterOptions(encounter);  }
+
+  function addEncounterOptions(encounter) {
     for (const option of encounter.opciones || []) {
       panel.addOption(option.texto, () => {
         completeEncounter(encounter);
@@ -204,6 +209,17 @@ export function createEncounterController({
     }
   }
 
+  function resolveDamageRoll(encounter) {
+    const roll = roll2d6(random);
+    const damage = roll.total;
+    state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
+    logJournal(state, `Tirada de daño: ${roll.dice.join(" + ")} = ${damage}. Daño sufrido: ${state.danoSufrido}/${state.resistenciaMax}.`);
+    completeEncounter(encounter);
+    panel.setNarrative(encounter.titulo, `${encounter.texto}\n\nRecibes ${damage} puntos de daño.`);
+    panel.clearOptions();
+    addEncounterOptions(encounter);
+    panel.updateHud();
+  }
   async function moveRandomly(reason) {
     const from = coordTexto(state.col, state.row);
     const destination = chooseRandomAdjacentCoordinate(from, random);
