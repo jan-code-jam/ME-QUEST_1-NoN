@@ -242,9 +242,12 @@ export function createEncounterController({
         }
       }
       const roll = roll2d6(random);
-      const range = step.rangos.find(item => roll.total >= item.min && roll.total <= item.max);
+      const bonus = step.habilidad ? state.habilidades[step.habilidad]?.total || 0 : 0;
+      const total = roll.total + bonus;
+      const range = step.rangos.find(item => total >= item.min && total <= item.max);
       if (!range) throw new Error("La tirada " + stepName + " de " + encounter.id + " no tiene un resultado aplicable.");
-      logJournal(state, "Tirada " + stepName + ": " + roll.dice.join(" + ") + " = " + roll.total + ".");
+      const modifier = step.habilidad ? " + " + bonus + " (" + step.habilidad + ")" : "";
+      logJournal(state, "Tirada " + stepName + ": " + roll.dice.join(" + ") + modifier + " = " + total + ".");
       const result = range.resultado;
       if (result.danio_sufrido_aumentar > 0) {
         state.danoSufrido += result.danio_sufrido_aumentar;
@@ -276,6 +279,14 @@ export function createEncounterController({
         panel.clearOptions();
         panel.updateHud();
         return moveRandomly(range.mensaje || "Avanzas en una dirección aleatoria.");
+      }
+      if (result.tipo === "mostrar_opciones") {
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
+        panel.clearOptions();
+        addEncounterOptions(encounter);
+        panel.updateHud();
+        return;
       }
       if (result.tipo === "continuar") {
         completeEncounter(encounter);
