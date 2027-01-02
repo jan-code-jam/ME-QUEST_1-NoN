@@ -148,7 +148,7 @@ export function createEncounterController({
 
     const encounter = data.encountersById.get(id);
     if (!encounter) {
-      showLegacySection(id);
+      await showLegacySection(id);
       return;
     }
 
@@ -297,6 +297,7 @@ export function createEncounterController({
         panel.clearOptions();
         addEncounterOptions(encounter);
         panel.updateHud();
+        await panel.presentModal?.({ icon: "🎲" });
         return;
       }
       if (result.tipo === "continuar") {
@@ -418,6 +419,7 @@ export function createEncounterController({
           encounter.titulo,
           `${resultText} Ningún resultado coincide.`,
         );
+        await panel.presentModal?.({ icon: "🎲" });
       }
       return;
     }
