@@ -930,7 +930,8 @@ test("returning to the map closes the encounter flow without reopening the curre
     state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
   });
 
-  await controller.enterLocation("5F");
+  panel.setNarrative("5F", "Texto del túmulo.");
+  panel.addOption("Continuar", () => {});
   const modalCountBeforeReturn = panel.modals.length;
   await controller.returnToMap("Has resistido la compulsión.");
 
