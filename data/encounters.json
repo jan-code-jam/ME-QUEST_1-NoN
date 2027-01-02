@@ -1372,6 +1372,284 @@
     "instrucciones_originales": "El limpio y verde sendero en el bosque, bordeado por el mágico matorral que lo despeja, parece llamarte. Un arroyo burbujeante acompaña al camino en cada curva y recodo. Tira dos dados: si obtienes de 2-3, pasa al 348; si es de 4-6, sigue adelante; si es de 7-12, pasa al 128."
   },
   {
+    "id": "190",
+    "tipo": "tirada",
+    "titulo": "La telaraña de la tumba",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "La tumba es oscura y solo mide un par de metros de alto. Esperas a que tus ojos se adapten a la oscuridad y avanzas palpando la pared. Encuentras cuchillos oxidados y espadas cortas inservibles, pero nada de importancia. Cuando te vuelves para salir, una enorme y espesa telaraña te atrapa y te inmoviliza.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "224",
+        "mensaje": "La telaraña te mantiene atrapado."
+      },
+      {
+        "min": 6,
+        "max": 12,
+        "destino": "mapa",
+        "mensaje": "Consigues zafarte de la telaraña y seguir adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "La tumba es oscura y solo mide un par de metros de alto. Esperas a que tus ojos se adapten a la oscuridad, luego palpando la pared te abres camino, encontrando inservibles cuchillos oxidados y espadas cortas, pero nada de importancia. Te volteas para irte cuando te atrapa una enorme y espesa telaraña que te inmoviliza. Tira dos dados. Si sale de 2-5, pasa al 224; de lo contrario, logras zafarte. Sigue adelante."
+  },
+  {
+    "id": "191",
+    "tipo": "decision",
+    "titulo": "Los bandidos te alcanzan",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Corres como el viento. Los cascos de los caballos de los bandidos golpean el suelo detrás de ti. Te giras para hacerles frente. Te presionan con las espadas en alto, ignorando tus ruegos de piedad. Sacas un arma y te agazapas para enfrentarte al primer jinete.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Enfrentarte al primer jinete",
+        "destino": "210"
+      }
+    ],
+    "instrucciones_originales": "Corres como el viento. Los cascos de los caballos de los bandidos golpean el suelo detrás de ti. Te giras para hacerles frente. Te presionan, con las espadas en alto, ignorando tus ruegos de piedad. Sacas un arma y te agazapas para hacer frente al primer jinete. Pasa al 210."
+  },
+  {
+    "id": "192",
+    "tipo": "tirada",
+    "titulo": "A la deriva en el ferry",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Robas el transbordador y te alejas, cortando la cuerda que lo une a ambas orillas. La corriente comienza a arrastrarte río abajo.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "220",
+        "mensaje": "La corriente te arrastra hacia el primer desenlace."
+      },
+      {
+        "min": 6,
+        "max": 8,
+        "destino": "229",
+        "mensaje": "La corriente te lleva hacia otro tramo del río."
+      },
+      {
+        "min": 9,
+        "max": 10,
+        "destino": "212",
+        "mensaje": "Consigues alcanzar la orilla oeste."
+      },
+      {
+        "min": 11,
+        "max": 12,
+        "destino": "204",
+        "mensaje": "La corriente te lleva hacia el último desenlace."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Robas el transbordador y te alejas, cortando la cuerda que une el ferry a ambas orillas, dejándote llevar por la corriente. Tira dos dados y añade tu bonificación General: si es de 2-5, pasa al 220; si es de 6-8, pasa al 229; si es 9 o 10, pasa al 212; si es 11 o 12, pasa al 204."
+  },
+  {
+    "id": "193",
+    "tipo": "decision",
+    "titulo": "Los lobos huyen",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Los lobos aúllan y te lanzan dentelladas al aire, pero ninguno se atreve a atacar seriamente mientras agitas tu espada hacia ellos. Finalmente, se rinden y salen corriendo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Los lobos aúllan y te lanzan dentelladas al aire, pero ninguno se atreve a atacar seriamente mientras agitas tu espada hacia ellos. Finalmente, se rinden y salen corriendo. Sigue adelante."
+  },
+  {
+    "id": "194",
+    "tipo": "decision",
+    "titulo": "El botín de los orcos",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 32
+    },
+    "texto": "Buscando entre los orcos caídos, encuentras dagas, espadas, un martillo de guerra, comida y piezas de plata.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Recoger el botín y seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Buscando entre los orcos caídos, encuentras 3 dagas, 2 espadas, un martillo de guerra, 5 comidas y 6 piezas de plata. Sigue adelante.",
+    "efectos": {
+      "pendiente": "Conceder 3 dagas, 2 espadas, 1 martillo de guerra, 5 comidas y 6 piezas de plata."
+    }
+  },
+  {
+    "id": "195",
+    "tipo": "tirada",
+    "titulo": "Una sombra entre los árboles",
+    "tiempo": 30,
+    "texto": "Los bosques son más profundos de lo que pensabas. Las vides dificultan caminar rápidamente. La sombra en movimiento que viste por el rabillo del ojo parece haber desaparecido.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "104",
+        "mensaje": "La sombra resulta ser un oso que se acerca."
+      },
+      {
+        "min": 6,
+        "max": 12,
+        "destino": "mapa",
+        "mensaje": "La sombra desaparece y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Los bosques son más profundos de lo que pensabas. Las vides hacen que sea difícil caminar rápidamente. La sombra en movimiento que viste por el rabillo del ojo parece haber desaparecido. Tira dos dados: si es de 2-5, pasa al 104; si es de 6-12, sigue adelante."
+  },
+  {
+    "id": "196",
+    "tipo": "tirada",
+    "titulo": "Resistir el hechizo del sueño",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Un impulso antinatural y abrumador de dormir te invade. Intentas luchar contra esta sensación.",
+    "habilidad": "Magica",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "292",
+        "mensaje": "No consigues resistir el hechizo y caes dormido."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Resistes el hechizo y sigues adelante."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Un impulso antinatural y abrumador de dormir te invade. Intentas luchar contra esta sensación. Tira dos dados y suma al resultado tu bonificación Mágica: si es 8 o más, resistes con éxito el hechizo. Sigue adelante; de lo contrario, pasa al 292."
+  },
+  {
+    "id": "197",
+    "tipo": "combate",
+    "titulo": "El orco de la cueva",
+    "tiempo": 5,
+    "texto": "Determina las capacidades del orco con el que estás luchando mediante una tirada de dos dados.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "orco_197",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "176",
+      "destino_derrota": "tirada_197_derrota"
+    },
+    "instrucciones_originales": "Para determinar las capacidades del orco con el que estás luchando, tira dos dados. Si es 2-3, Orco #1 (PACC: 2 PD: 1 PR: 28); si es 4-5, Orco #2 (PACC: 1 PD: 1 PR: 25); si es de 6-9, Orco #3 (PACC: 1 PD: -1 PR: 19); si es 10-11, Orco #4 (PACC: 0 PD: -1 PR: 20); si es 12, el Orco tropieza y cae, golpeándose con una roca en la cabeza, quedando inconsciente. Si lo derrotas en combate o por suerte, pasa al 176. Si eres derrotado, tira dos dados: si es de 2-6, pasa al 223; si es de 7-12, pasa al 239."
+  },
+  {
+    "id": "198",
+    "tipo": "tirada",
+    "titulo": "La manada de lobos",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Escuchas el agudo aullido de criaturas salvajes y te congelas de miedo. Una pequeña manada de bestias de cuatro patas corre hacia ti desde la colina; los lobos se lanzan hacia ti, enloquecidos y babeantes. Mantienes tu posición y sacas un arma.",
+    "habilidad": null,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "159",
+        "mensaje": "Los lobos te muerden antes de retirarse."
+      },
+      {
+        "min": 6,
+        "max": 8,
+        "destino": "181",
+        "mensaje": "Los lobos desgarran tu mochila y roban parte de tus comidas."
+      },
+      {
+        "min": 9,
+        "max": 12,
+        "destino": "193",
+        "mensaje": "Consigues ahuyentar a los lobos."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Escuchas el agudo aullido de criaturas salvajes y te congelas de miedo. Una pequeña manada de bestias de cuatro patas corre hacia ti desde la colina; los lobos se lanzan hacia ti, enloquecidos y babeantes. Mantienes tu posición y sacas un arma. Tira dos dados: si obtienes de 2-5, pasa al 159; si es de 6-8, pasa al 181; si es de 9-12, pasa al 193."
+  },
+  {
+    "id": "199",
+    "tipo": "decision",
+    "titulo": "La visión del ermitaño",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El calor dentro de tu cabeza enciende tus oídos. Como si llegara desde una gran distancia, una imagen tenue comienza a formarse y se vuelve más nítida a cada segundo. En la visión que llena tu mente, un ermitaño desmelenado habla confidencialmente con el Montaraz que conociste en Bree, el hombre llamado Trancos. Ambos sonríen y se abrazan antes de separarse. Emerges de la visión sintiéndote renovado y relajado. Con confianza, te adentras en el bosque hasta encontrar una casa con tejado de paja, construida sobre una pequeña colina y casi oculta por enredaderas y arbustos. Llamas, pero nadie contesta.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Buscar en la casa",
+        "destino": "312"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El calor dentro de tu cabeza enciende tus oídos, entonces como si desde una gran distancia, una tenue imagen comienza a formarse, haciéndose más nítida a cada segundo. En la visión que llena tu mente, un desmelenado ermitaño habla confidencialmente con el Montaraz que conociste en Bree, el hombre llamado Trancos. Ellos sonríen y se abrazan antes de separarse. Emerges de la visión sintiéndote renovado y relajado. Con confianza, te adentras en el bosque hasta que te topas con una casa con el tejado de paja construida sobre una pequeña colina, casi oculta por enredaderas y arbustos. Llamas pero nadie contesta. Si buscas en la casa, pasa al 312. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "200",
+    "tipo": "tirada",
+    "titulo": "El orco da la alarma",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "El orco capta tu olor y grita dando la alarma mientras carga hacia ti. Otros gritos resuenan detrás de él.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 6,
+        "max": 99,
+        "destino": "mapa",
+        "mensaje": "Consigues escapar antes de que los demás orcos te alcancen."
+      },
+      {
+        "min": 2,
+        "max": 5,
+        "destino": "197",
+        "mensaje": "No consigues escapar y el orco te alcanza."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "El Orco capta tu olor y grita dando la alarma mientras carga hacia ti, otros gritos truenan detrás de él. Tira dos dados y añade tu bonificación de Huida: si obtienes 6 o más, sigue adelante; si es menor que 6, pasa al 197."
+  },
+  {
     "id": "416",
     "tipo": "tienda",
     "titulo": "Tienda General de Surcos Blancos",
