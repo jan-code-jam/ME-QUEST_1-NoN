@@ -196,6 +196,10 @@ export function validateGameData(data) {
         for (const stat of ["pacc", "pd", "pr", "exp"]) {
           assertFinite(variant[stat], `enemies[${enemy.id}].variantes_2d6[${index}].${stat}`);
         }
+        if (variant.mensaje_sin_combate !== undefined) {
+          assert(typeof variant.mensaje_sin_combate === "string",
+            `enemies[${enemy.id}].variantes_2d6[${index}].mensaje_sin_combate debe ser texto.`);
+        }
         nextMin = variant.max + 1;
       }
       assert(nextMin === 13, `Las variantes de ${enemy.id} deben cubrir todos los resultados de 2d6 (2–12).`);
