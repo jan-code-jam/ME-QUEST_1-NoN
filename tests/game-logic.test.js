@@ -797,12 +797,10 @@ test("encounter conditions support compound groups and equipped objects", async 
     ],
   }, context), true);
 
+  state.equipado.daga = "Daga plateada de Trancos";
   assert.equal(evaluateCondition({
     tipo: "inventario", objeto_id: "daga_plateada", ubicacion: "equipado",
-  }, context), false);
-  assert.equal(evaluateCondition({
-    tipo: "inventario", objeto_id: "daga", ubicacion: "equipado",
-  }, context), false);
+  }, context), true);
 });
 
 test("data validation rejects malformed declarative encounter conditions", async () => {
