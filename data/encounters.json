@@ -864,5 +864,81 @@
       }
     ],
     "instrucciones_originales": "Te sientas a la mesa y esperas, hojeando los papeles sobre la mesa. Algunas son recetas para pociones, pero ninguna tiene título. Lees unos pocos pergaminos pero nunca has oído hablar de tales hierbas y bayas. Pasa al 136."
+  },
+  {
+    "id": "155",
+    "tipo": "tirada",
+    "titulo": "El jarrón de oro de la torre",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Entras con cuidado en las ruinas de la torre de vigilancia, temeroso de las trampas. El vestíbulo está vacío y frío. En una sala de recepción ves muebles polvorientos cubiertos de telarañas y elegantes tapices. Entonces descubres un pequeño jarrón de oro reluciente sobre una mesa en medio de la sala.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "165",
+        "mensaje": "Al tomar el jarrón, activas una trampa."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "302",
+        "mensaje": "Consigues tomar el jarrón sin caer en la trampa."
+      }
+    ],
+    "opciones": [
+      {
+        "texto": "🏺 Tomar el jarrón",
+        "destino": "tirada"
+      }
+    ],
+    "instrucciones_originales": "Entras en las ruinas de la torre de vigilancia, con cuidado, temeroso de las trampas. El vestíbulo de entrada está vacío y frío. En una sala de recepción, puedes ver polvorientos muebles cubiertos de tela de araña y elegantes tapices, luego ves un pequeño jarrón de oro reluciente sobre una mesa en medio de la sala. Si tomas el jarrón, tira dos dados y añade tu bonificación General: si es de 2-6, pasa al 165; si es de 7-12, pasa al 302. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "157",
+    "tipo": "decision",
+    "titulo": "El oso huye entre los arbustos",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 19
+    },
+    "texto": "Después de herir al oso dos veces, el animal pierde interés en la pelea y huye entre los arbustos.",
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Después de herir al oso dos veces, el animal pierde interés en la pelea y huye entre los arbustos. Sigue adelante."
+  },
+  {
+    "id": "160",
+    "tipo": "tirada",
+    "titulo": "La gran puerta de las ruinas",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te acercas a las ruinas con cautela. Hace mucho tiempo, el castillo debió de pertenecer a un gran señor. Los escalones de mármol que conducen a la entrada principal están derruidos. Cuando investigas cómo abrir la enorme puerta de roble, una sacudida de miedo te atraviesa.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 4,
+        "destino": "268",
+        "mensaje": "No consigues abrir la puerta."
+      },
+      {
+        "min": 5,
+        "max": 99,
+        "destino": "123",
+        "mensaje": "Consigues abrir la puerta."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Te acercas a las ruinas con cautela. Hace mucho tiempo, el castillo debió haber pertenecido a un gran señor. El desmoronamiento de los escalones de mármol hasta la entrada principal se numera por treinta. Cuando investigas para abrir la enorme puerta de roble, sientes una sacudida de miedo que te atraviesa. Tira dos dados y añade tu bonificación de Pericia: si está entre 2-4, pasa al 268; si es de 5-12, pasa al 123."
   }
 ]
