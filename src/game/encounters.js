@@ -1,6 +1,7 @@
 import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
 import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
+import { logJournal } from "./journal.js";
 
 const legacySections = {
   sec_trancos: {
@@ -103,10 +104,11 @@ export function createEncounterController({
       const total = roll.total + bonus;
       const range = step.rangos.find(item => total >= item.min && total <= item.max);
       const modifier = step.habilidad ? ` + ${bonus} (${step.habilidad})` : "";
-      panel.appendNarrative(`Tirada automática: ${roll.dice.join(" + ")}${modifier} = ${total}.`);
+      logJournal(state, `Tirada automática: ${roll.dice.join(" + ")}${modifier} = ${total}.`);
       if (!range?.resultado) throw new Error(`La tirada "${stepName}" del encuentro ${encounter.id} no tiene un resultado válido.`);
 
       const result = range.resultado;
+      logJournal(state, range.mensaje || describeAutomaticResult(result));
       switch (result.tipo) {
         case "ir_a_seccion":
           await showEncounter(result.seccion);
@@ -240,11 +242,14 @@ export function createEncounterController({
       (item) =>
         result >= (item.min ?? 2) && result <= (item.max ?? 999),
     );
-    const resultText = `🎲 ${firstDie}+${secondDie}${bonus >= 0 ? "+" : ""}${bonus} = ${result}.`;
+    const modifier = encounter.habilidad ? ` + ${bonus} (${encounter.habilidad})` : "";
+    const resultText = `Tirada: ${firstDie} + ${secondDie}${modifier} = ${result}.`;
+    const outcomeText = range?.mensaje || (range ? describeDestination(range.destino) : "No se obtiene un resultado aplicable.");
+    logJournal(state, `${resultText} ${outcomeText}`);
 
     if (!range) {
       if (encounter.destino_si_sin_rango === "mapa") {
-        returnToMap(`${resultText} Sigues adelante.`);
+        returnToMap(outcomeText);
       } else {
         panel.setNarrative(
           encounter.titulo,
@@ -255,7 +260,7 @@ export function createEncounterController({
     }
 
     completeEncounter(encounter);
-    panel.setNarrative(encounter.titulo, resultText);
+    panel.setNarrative(encounter.titulo, outcomeText);
     if (range.destino === "mapa") returnToMap();
     else showEncounter(range.destino);
   }
@@ -377,6 +382,18 @@ export function createEncounterController({
   }
 
   return { enterLocation, renderLocation, returnToMap, showEncounter };
+}
+
+function describeAutomaticResult(result) {
+  if (result.tipo === "ir_a_seccion") return `El resultado te lleva a la sección ${result.seccion}.`;
+  if (result.tipo === "movimiento_aleatorio") return "Te pierdes y avanzas en una dirección aleatoria.";
+  if (result.tipo === "continuar") return "Puedes continuar el viaje.";
+  if (result.tipo === "ejecutar_tirada") return "Debes realizar una segunda tirada.";
+  return "Se resuelve el resultado del encuentro.";
+}
+
+function describeDestination(destination) {
+  return destination === "mapa" ? "Puedes continuar el viaje." : `El resultado te lleva a la sección ${destination}.`;
 }
 
 function itemType(item) {
