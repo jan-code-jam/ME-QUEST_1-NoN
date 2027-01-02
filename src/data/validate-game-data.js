@@ -199,7 +199,7 @@ export function validateGameData(data) {
               }
             }
           } else {
-            assert(["movimiento_aleatorio", "continuar"].includes(range.resultado.tipo),
+            assert(["movimiento_aleatorio", "continuar", "mostrar_opciones"].includes(range.resultado.tipo),
               `${path} usa un tipo de resultado desconocido.`);
           }
         }
