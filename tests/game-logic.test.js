@@ -456,20 +456,3 @@ test("automatic entry roll can route directly to its numbered section", async ()
   await controller.enterLocation("5H");
   assert.equal(panel.title, "Sección 304 no disponible");
 });
-
-test("automatic entry roll can route directly to its numbered section", async () => {
-  const rawData = await loadRepositoryGameData();
-  const { indexes } = validateGameData(rawData);
-  const state = createGameState();
-  const panel = createPanelSpy();
-  const controller = createEncounterController({
-    state,
-    panel,
-    data: { ...rawData, ...indexes },
-    random: () => 0,
-    onAdvanceTime() {},
-  });
-
-  await controller.enterLocation("5H");
-  assert.equal(panel.title, "Sección 304 no disponible");
-});
