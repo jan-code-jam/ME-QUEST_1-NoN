@@ -84,7 +84,7 @@ export function createEncounterController({
 
     if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
       const visibleOptions = location.opciones.filter((option) =>
-        !option.condicion || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+        !option.condicion || typeof option.condicion === "string" || evaluateCondition(option.condicion, { state, data, completedEncounters }),
       );
       for (const option of visibleOptions) {
         panel.addOption(option.texto.split("(")[0], () => {
