@@ -48,11 +48,51 @@
     "pr": null,
     "exp": null,
     "variantes_2d6": [
-      { "min": 2, "max": 3, "nombre": "Orco #1", "pacc": 2, "pd": 1, "pr": 28, "exp": 28 },
-      { "min": 4, "max": 5, "nombre": "Orco #2", "pacc": 1, "pd": 1, "pr": 25, "exp": 25 },
-      { "min": 6, "max": 9, "nombre": "Orco #3", "pacc": 1, "pd": -1, "pr": 19, "exp": 19 },
-      { "min": 10, "max": 11, "nombre": "Orco #4", "pacc": 0, "pd": -1, "pr": 20, "exp": 20 },
-      { "min": 12, "max": 12, "nombre": "Orco (Tropieza y cae inconsciente)", "pacc": 0, "pd": 0, "pr": 0, "exp": 0 }
+      {
+        "min": 2,
+        "max": 3,
+        "nombre": "Orco #1",
+        "pacc": 2,
+        "pd": 1,
+        "pr": 28,
+        "exp": 28
+      },
+      {
+        "min": 4,
+        "max": 5,
+        "nombre": "Orco #2",
+        "pacc": 1,
+        "pd": 1,
+        "pr": 25,
+        "exp": 25
+      },
+      {
+        "min": 6,
+        "max": 9,
+        "nombre": "Orco #3",
+        "pacc": 1,
+        "pd": -1,
+        "pr": 19,
+        "exp": 19
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "nombre": "Orco #4",
+        "pacc": 0,
+        "pd": -1,
+        "pr": 20,
+        "exp": 20
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "nombre": "Orco (Tropieza y cae inconsciente)",
+        "pacc": 0,
+        "pd": 0,
+        "pr": 0,
+        "exp": 0
+      }
     ]
   },
   {
@@ -68,6 +108,255 @@
     "espectral": true,
     "intro": "¡Un frío sepulcral envuelve la niebla! Un Tumulario surge ante ti blandiéndote su espada mellada.",
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 29,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_pozo",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": -2,
+    "pd": 0,
+    "pr": 40,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_117",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_carro",
+    "nombre": "Hombre del carro",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_148",
+    "nombre": "Hombre corpulento",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 23,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "oso_180",
+    "nombre": "Oso",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 15,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "gildor_294",
+    "nombre": "Gildor Inglorion",
+    "tipo": "fijo",
+    "pacc": 10,
+    "pd": 13,
+    "pr": 54,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "serpiente_318",
+    "nombre": "Serpiente",
+    "tipo": "fijo",
+    "pacc": -1,
+    "pd": 3,
+    "pr": 8,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_1_328",
+    "nombre": "Troll #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_2_328",
+    "nombre": "Troll #2",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_3_328",
+    "nombre": "Troll #3",
+    "tipo": "fijo",
+    "pacc": 4,
+    "pd": -2,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_342",
+    "nombre": "Hombre de la posada",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": 2,
+    "pr": 36,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_366",
+    "nombre": "Hombre de la posada",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "ardillas_387",
+    "nombre": "Grupo de 12 ardillas rabiosas",
+    "tipo": "fijo",
+    "pacc": -3,
+    "pd": 2,
+    "pr": 12,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "troll_388",
+    "nombre": "Troll",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": -1,
+    "pr": 45,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_173_1",
+    "nombre": "Hombre #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 29,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_173_2",
+    "nombre": "Hombre #2",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 27,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "monje_217",
+    "nombre": "Monje",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 1,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_1",
+    "nombre": "Orco #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 1,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_2",
+    "nombre": "Orco #2",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 1,
+    "pr": 25,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_3",
+    "nombre": "Orco #3",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 19,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_4",
+    "nombre": "Orco #4",
+    "tipo": "fijo",
+    "pacc": 0,
+    "pd": -1,
+    "pr": 20,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "ermitaño",
+    "nombre": "Ermitaño",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": 0,
+    "pr": 32,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "salteador_272_1",
+    "nombre": "Salteador #1",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "salteador_272_2",
+    "nombre": "Salteador #2",
+    "tipo": "fijo",
+    "pacc": 0,
+    "pd": 0,
+    "pr": 24,
+    "exp": 0,
+    "variantes_2d6": []
   }
-
 ]

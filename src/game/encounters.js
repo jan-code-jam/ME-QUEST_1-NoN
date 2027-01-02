@@ -1,6 +1,7 @@
 import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
 import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
+import { logJournal } from "./journal.js";
 
 const legacySections = {
   sec_trancos: {
@@ -51,14 +52,17 @@ export function createEncounterController({
 }) {
   const completedEncounters = new Set();
   const encounterTimeSteps = new Map();
+  const recoverySnapshots = new Map();
   let entrySequence = 0;
 
   async function enterLocation(coord) {
     const entryId = ++entrySequence;
     renderLocation(coord);
     const location = data.mapByCoord.get(coord);
-    if (!location?.evento_entrada) return;
-    await resolveAutomaticEntry(location, entryId);
+    if (!location?.encuentro_entrada) return;
+    const encounter = data.encountersById.get(location.encuentro_entrada);
+    if (!encounter) throw new Error(`La casilla ${coord} referencia un encuentro de entrada inexistente: "${location.encuentro_entrada}".`);
+    await resolveAutomaticEntry(location, encounter, entryId);
   }
 
   function renderLocation(coord) {
@@ -88,51 +92,49 @@ export function createEncounterController({
     }
   }
 
-  async function resolveAutomaticEntry(location, entryId) {
-    const event = location.evento_entrada;
-    if (event.tipo !== "tirada_encadenada") return;
+  async function resolveAutomaticEntry(location, encounter, entryId) {
+    if (encounter.tipo !== "tirada_encadenada") return;
 
-    const first = roll2d6(random);
-    const firstRange = event.tirada_inicial.rangos.find(
-      (range) => first.total >= range.min && first.total <= range.max,
-    );
-    panel.setNarrative(
-      location.nombre || location.coord,
-      `${location.texto}\n\nTirada automática al entrar: ${first.dice.join(" + ")} = ${first.total}.`,
-    );
+    async function resolveStep(stepName) {
+      const step = encounter[stepName];
+      if (!step || step.dados !== 2 || !Array.isArray(step.rangos)) {
+        throw new Error(`La tirada "${stepName}" del encuentro ${encounter.id} no es válida.`);
+      }
+      const roll = roll2d6(random);
+      const bonus = step.habilidad ? state.habilidades[step.habilidad]?.total || 0 : 0;
+      const total = roll.total + bonus;
+      const range = step.rangos.find(item => total >= item.min && total <= item.max);
+      const modifier = step.habilidad ? ` + ${bonus} (${step.habilidad})` : "";
+      logJournal(state, `Tirada automática: ${roll.dice.join(" + ")}${modifier} = ${total}.`);
+      if (!range?.resultado) throw new Error(`La tirada "${stepName}" del encuentro ${encounter.id} no tiene un resultado válido.`);
 
-    if (firstRange?.destino) {
-      await showEncounter(firstRange.destino);
-      panel.appendNarrative(
-        `Resultado de la primera tirada al entrar en ${location.coord}: ${first.dice.join(" + ")} = ${first.total}.`,
-      );
-      return;
+      const result = range.resultado;
+      logJournal(state, range.mensaje || describeAutomaticResult(result));
+      switch (result.tipo) {
+        case "ir_a_seccion":
+          await showEncounter(result.seccion);
+          return;
+        case "ejecutar_tirada":
+          await resolveStep(result.tirada);
+          return;
+        case "movimiento_aleatorio": {
+          const destination = chooseRandomAdjacentCoordinate(location.coord, random);
+          await onRandomMove(destination, {
+            from: location.coord,
+            reason: "Te pierdes y avanzas en una dirección aleatoria",
+            entryId,
+          });
+          return;
+        }
+        case "continuar":
+          return;
+        default:
+          throw new Error(`Tipo de resultado desconocido "${result.tipo}" en ${encounter.id}.`);
+      }
     }
 
-    if (firstRange?.siguiente !== "segunda_tirada") {
-      throw new Error(`La primera tirada automática de ${location.coord} no tiene una consecuencia válida.`);
-    }
-
-    const second = roll2d6(random);
-    const bonus = state.habilidades[event.segunda_tirada.habilidad]?.total || 0;
-    const total = second.total + bonus;
-    const secondRange = event.segunda_tirada.rangos.find(
-      (range) => total >= range.min && total <= range.max,
-    );
-    panel.appendNarrative(
-      `Segunda tirada: ${second.dice.join(" + ")} + ${bonus} (${event.segunda_tirada.habilidad}) = ${total}.`,
-    );
-
-    if (secondRange?.efecto === "movimiento_aleatorio") {
-      const destination = chooseRandomAdjacentCoordinate(location.coord, random);
-      await onRandomMove(destination, {
-        from: location.coord,
-        reason: "Te pierdes y avanzas en una dirección aleatoria",
-        entryId,
-      });
-    } else if (secondRange?.efecto !== "continuar") {
-      throw new Error(`La segunda tirada automática de ${location.coord} no tiene una consecuencia válida.`);
-    }
+    panel.setNarrative(location.nombre || location.coord, location.texto);
+    await resolveStep("tirada_inicial");
   }
 
   async function showEncounter(id) {
@@ -146,6 +148,10 @@ export function createEncounterController({
     if (!encounter) {
       showLegacySection(id);
       return;
+    }
+
+    if (encounter.recuperar_pertenencias && !recoverySnapshots.has(encounter.id)) {
+      prepareBelongingsRecovery(encounter);
     }
 
     // Share one in-flight time step between repeated opens of the same encounter.
@@ -167,8 +173,16 @@ export function createEncounterController({
 
     if (encounter.tipo === "tirada") {
       panel.addOption(
-        `🎲 Tirar 2d6 + ${encounter.habilidad || "habilidad"}`,
+        encounter.habilidad
+          ? `🎲 Tirar 2d6 + ${encounter.habilidad}`
+          : "🎲 Tirar 2d6",
         () => resolveEncounterRoll(encounter),
+      );
+    } else if (encounter.tipo === "tirada_dano") {
+      panel.addOption("🎲 Tirar 2d6 para determinar el daño", () => resolveDamageRoll(encounter));
+    } else if (encounter.tipo === "tirada_encadenada") {
+      panel.addOption("🎲 Tirar 2d6 para recuperar tus pertenencias", () =>
+        resolveManualChainedEncounter(encounter),
       );
     } else if (encounter.tipo === "tiempo_limite") {
       panel.addOption("⏳ Comprobar el tiempo transcurrido", () =>
@@ -176,21 +190,13 @@ export function createEncounterController({
       );
     }
 
-    if (encounter.tipo === "combate" && encounter.combate) {
-      const enemyTemplate = data.enemiesById.get(encounter.combate.enemigo_id);
-      const enemy = resolveEnemyVariant(enemyTemplate);
-      if (enemy.pr === 0) {
-        completeEncounter(encounter);
-        showCombatResult(
-          encounter.combate.destino_victoria,
-          `${enemy.nombre} no puede luchar.`,
-        );
-        return;
-      }
+    if (encounter.tipo === "movimiento_aleatorio") {
+      await moveRandomly("Avanzas en una dirección aleatoria.");
+      return;
+    }
 
-      panel.addOption(`⚔️ Combatir contra ${enemy.nombre}`, () =>
-        resolveCombat(enemy, encounter.combate, encounter),
-      );
+    if (encounter.tipo === "combate" && encounter.combate) {
+      addCombatOption(encounter, 0);
     }
 
     if (encounter.tipo === "tienda") {
@@ -203,16 +209,162 @@ export function createEncounterController({
       }
     }
 
+    addEncounterOptions(encounter);
+  }
+
+  function prepareBelongingsRecovery(encounter) {
+    const snapshot = {
+      mochila: structuredClone(state.mochila || []),
+      equipado: structuredClone(state.equipado || {}),
+      dinero: structuredClone(state.dinero || { plata: 0, cobre: 0 }),
+    };
+    recoverySnapshots.set(encounter.id, snapshot);
+    state.mochila = [];
+    state.dinero = { plata: 0, cobre: 0 };
+    state.equipado = { ...state.equipado, armadura: "Ninguna", capa: "Ninguna", daga: "Ninguna", bolsa: "Ninguna" };
+    onStateChange();
+  }
+
+  async function resolveManualChainedEncounter(encounter) {
+    async function resolveStep(stepName) {
+      const step = encounter[stepName];
+      if (step.danio_sufrido_aumentar > 0) {
+        state.danoSufrido += step.danio_sufrido_aumentar;
+        logJournal(state, "Aumenta tu Daño Sufrido en " + step.danio_sufrido_aumentar + ".");
+        onStateChange();
+        const failedCondition = (encounter.condiciones || []).find(condition => condition.si === "danio_sufrido_supera_resistencia");
+        if (failedCondition && state.danoSufrido > state.resistenciaMax) {
+          completeEncounter(encounter);
+          panel.setNarrative(encounter.titulo, encounter.texto + "\\n\\nTu Daño Sufrido supera tu Resistencia.");
+          panel.clearOptions();
+          panel.updateHud();
+          return showEncounter(failedCondition.destino);
+        }
+      }
+      const roll = roll2d6(random);
+      const bonus = step.habilidad ? state.habilidades[step.habilidad]?.total || 0 : 0;
+      const total = roll.total + bonus;
+      const range = step.rangos.find(item => total >= item.min && total <= item.max);
+      if (!range) throw new Error("La tirada " + stepName + " de " + encounter.id + " no tiene un resultado aplicable.");
+      const modifier = step.habilidad ? " + " + bonus + " (" + step.habilidad + ")" : "";
+      logJournal(state, "Tirada " + stepName + ": " + roll.dice.join(" + ") + modifier + " = " + total + ".");
+      const result = range.resultado;
+      if (result.danio_sufrido_aumentar > 0) {
+        state.danoSufrido += result.danio_sufrido_aumentar;
+        logJournal(state, "Aumenta tu Daño Sufrido en " + result.danio_sufrido_aumentar + ".");
+        onStateChange();
+      }
+      if (range.mensaje) logJournal(state, range.mensaje);
+      if (result.tipo === "ejecutar_tirada") return resolveStep(result.tirada);
+      if (result.tipo === "ir_a_seccion") {
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
+        panel.clearOptions();
+        panel.updateHud();
+        return showEncounter(result.seccion);
+      }
+      if (result.tipo === "recuperar_pertenencias") {
+        restoreBelongings(encounter, result);
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || "Recuperas parte de tus pertenencias."));
+        panel.clearOptions();
+        panel.updateHud();
+        if (result.movimiento_aleatorio) {
+          return moveRandomly("Tras recuperar tus pertenencias, avanzas en una dirección aleatoria.");
+        }
+        return;
+      }
+      if (result.tipo === "movimiento_aleatorio") {
+        completeEncounter(encounter);
+        panel.clearOptions();
+        panel.updateHud();
+        return moveRandomly(range.mensaje || "Avanzas en una dirección aleatoria.");
+      }
+      if (result.tipo === "mostrar_opciones") {
+        completeEncounter(encounter);
+        panel.setNarrative(encounter.titulo, encounter.texto + "\n\n" + (range.mensaje || ""));
+        panel.clearOptions();
+        addEncounterOptions(encounter);
+        panel.updateHud();
+        return;
+      }
+      if (result.tipo === "continuar") {
+        completeEncounter(encounter);
+        return returnToMap(range.mensaje || "Sigues adelante.");
+      }
+      throw new Error("Tipo de resultado desconocido en " + encounter.id + ": " + result.tipo);
+    }
+    await resolveStep("tirada_inicial");
+  }
+
+  function restoreBelongings(encounter, result) {
+    const snapshot = recoverySnapshots.get(encounter.id);
+    if (!snapshot) throw new Error("No existe una copia de las pertenencias para el encuentro " + encounter.id + ".");
+    if (result.todo) {
+      state.mochila = structuredClone(snapshot.mochila);
+      state.equipado = structuredClone(snapshot.equipado);
+      state.dinero = structuredClone(snapshot.dinero);
+      recoverySnapshots.delete(encounter.id);
+      onStateChange();
+      return;
+    }
+    state.mochila = [];
+    state.dinero = { plata: 0, cobre: 0 };
+    state.equipado = { ...state.equipado, armadura: "Ninguna", capa: "Ninguna", daga: "Ninguna", bolsa: "Ninguna" };
+    if (result.bolsa) state.equipado.bolsa = snapshot.equipado.bolsa || "Ninguna";
+    if (result.daga) state.equipado.daga = snapshot.equipado.daga || "Ninguna";
+    const food = snapshot.mochila.find(item => item.tipo === "comida" || data.itemsById.get(item.id)?.efecto_uso === "comida");
+    if (food && result.comidas > 0) {
+      const quantity = Math.min(food.cantidad || 1, result.comidas);
+      state.mochila.push({ ...food, cantidad: quantity });
+    }
+    if (result.arma) {
+      const weapon = snapshot.mochila.find(item => data.itemsById.get(item.id)?.categoria === "arma");
+      if (weapon) state.mochila.push({ ...weapon, cantidad: 1 });
+    }
+    recoverySnapshots.delete(encounter.id);
+    onStateChange();
+  }
+  function addEncounterOptions(encounter) {
     for (const option of encounter.opciones || []) {
       panel.addOption(option.texto, () => {
         completeEncounter(encounter);
         if (!option.destino || option.destino === "mapa") returnToMap();
-        else showEncounter(option.destino);
+        else if (option.destino === "movimiento_aleatorio") {
+          return moveRandomly("Huyes y avanzas en una dirección aleatoria.");
+        } else if (option.destino.startsWith("movimiento_adyacente_")) {
+          return moveAdjacentTo(option.destino.slice("movimiento_adyacente_".length));
+        } else return showEncounter(option.destino);
       });
     }
   }
 
-  function resolveEncounterRoll(encounter) {
+  function resolveDamageRoll(encounter) {
+    const roll = roll2d6(random);
+    const damage = roll.total;
+    state.danoSufrido = Math.min(state.resistenciaMax, state.danoSufrido + damage);
+    logJournal(state, `Tirada de daño: ${roll.dice.join(" + ")} = ${damage}. Daño sufrido: ${state.danoSufrido}/${state.resistenciaMax}.`);
+    completeEncounter(encounter);
+    panel.setNarrative(encounter.titulo, `${encounter.texto}\n\nRecibes ${damage} puntos de daño.`);
+    panel.clearOptions();
+    addEncounterOptions(encounter);
+    panel.updateHud();
+  }
+  async function moveAdjacentTo(targetCoord) {
+    const from = coordTexto(state.col, state.row);
+    const destination = chooseRandomAdjacentCoordinate(targetCoord, random);
+    await onRandomMove(destination, {
+      from,
+      reason: "Tom te guía hasta un espacio adyacente a " + targetCoord + ".",
+    });
+  }
+  async function moveRandomly(reason) {
+    const from = coordTexto(state.col, state.row);
+    const destination = chooseRandomAdjacentCoordinate(from, random);
+    await onRandomMove(destination, { from, reason });
+  }
+
+  async function resolveEncounterRoll(encounter) {
     if (encounter.tipo === "tiempo_limite") {
       const elapsedMinutes = state.minutosTotales - state.minutosInicio;
       const range = encounter.rangos.find(
@@ -228,7 +380,7 @@ export function createEncounterController({
         `Tiempo transcurrido desde la salida: ${elapsedMinutes} minutos.`,
       );
       if (range.destino === "mapa") returnToMap();
-      else showEncounter(range.destino);
+      else await showEncounter(range.destino);
       return;
     }
 
@@ -241,11 +393,14 @@ export function createEncounterController({
       (item) =>
         result >= (item.min ?? 2) && result <= (item.max ?? 999),
     );
-    const resultText = `🎲 ${firstDie}+${secondDie}${bonus >= 0 ? "+" : ""}${bonus} = ${result}.`;
+    const modifier = encounter.habilidad ? ` + ${bonus} (${encounter.habilidad})` : "";
+    const resultText = `Tirada: ${firstDie} + ${secondDie}${modifier} = ${result}.`;
+    const outcomeText = range?.mensaje || (range ? describeDestination(range.destino) : "No se obtiene un resultado aplicable.");
+    logJournal(state, `${resultText} ${outcomeText}`);
 
     if (!range) {
       if (encounter.destino_si_sin_rango === "mapa") {
-        returnToMap(`${resultText} Sigues adelante.`);
+        returnToMap(outcomeText);
       } else {
         panel.setNarrative(
           encounter.titulo,
@@ -256,32 +411,54 @@ export function createEncounterController({
     }
 
     completeEncounter(encounter);
-    panel.setNarrative(encounter.titulo, resultText);
+    panel.setNarrative(encounter.titulo, outcomeText);
     if (range.destino === "mapa") returnToMap();
-    else showEncounter(range.destino);
+    else if (range.destino === "movimiento_aleatorio") await moveRandomly(outcomeText);
+    else await showEncounter(range.destino);
   }
 
-  function resolveCombat(enemy, destinations = {}, encounter) {
+  function addCombatOption(encounter, enemyIndex) {
+    const combat = encounter.combate;
+    const enemyIds = combat.enemigos_ids || [combat.enemigo_id];
+    const enemyTemplate = data.enemiesById.get(enemyIds[enemyIndex]);
+    if (!enemyTemplate) throw new Error(`El combate ${encounter.id} referencia un enemigo inexistente: ${enemyIds[enemyIndex]}.`);
+    const enemy = resolveEnemyVariant(enemyTemplate);
+    if (enemy.pr === 0) {
+      if (enemyIndex + 1 < enemyIds.length) return addCombatOption(encounter, enemyIndex + 1);
+      completeEncounter(encounter);
+      showCombatResult(combat.destino_victoria, `${enemy.nombre} no puede luchar.`);
+      return;
+    }
+    const groupLabel = enemyIds.length > 1 ? ` (${enemyIndex + 1} de ${enemyIds.length})` : "";
+    panel.addOption(`⚔️ Combatir contra ${enemy.nombre}${groupLabel}`, () =>
+      resolveCombat(enemy, combat, encounter, enemyIndex, enemyIds),
+    );
+  }
+
+  async function resolveCombat(enemy, destinations = {}, encounter, enemyIndex = 0, enemyIds = [enemy.id]) {
     const result = resolveCombatRound(state, enemy);
     panel.setCombatLog(`🎲 ${result.log}`);
     panel.updateHud();
 
-    if (result.outcome === "victory" || result.outcome === "defeat") {
-      if (result.outcome === "victory") completeEncounter(encounter);
-      showCombatResult(
-        result.outcome === "victory"
-          ? destinations.destino_victoria
-          : destinations.destino_derrota,
-        result.message,
-      );
+    if (result.outcome === "victory") {
+      if (enemyIndex + 1 < enemyIds.length) {
+        panel.appendNarrative(result.message);
+        panel.clearOptions();
+        addCombatOption(encounter, enemyIndex + 1);
+      } else {
+        completeEncounter(encounter);
+        await showCombatResult(destinations.destino_victoria, result.message);
+      }
+    } else if (result.outcome === "defeat") {
+      await showCombatResult(destinations.destino_derrota, result.message);
     } else if (result.outcome === "escape") {
       returnToMap(result.message);
     }
   }
 
-  function showCombatResult(destination, message) {
+  async function showCombatResult(destination, message) {
     if (destination && destination !== "mapa") {
-      showEncounter(destination);
+      await showEncounter(destination);
       panel.appendNarrative(message);
     } else {
       returnToMap(message);
@@ -378,6 +555,18 @@ export function createEncounterController({
   }
 
   return { enterLocation, renderLocation, returnToMap, showEncounter };
+}
+
+function describeAutomaticResult(result) {
+  if (result.tipo === "ir_a_seccion") return `El resultado te lleva a la sección ${result.seccion}.`;
+  if (result.tipo === "movimiento_aleatorio") return "Te pierdes y avanzas en una dirección aleatoria.";
+  if (result.tipo === "continuar") return "Puedes continuar el viaje.";
+  if (result.tipo === "ejecutar_tirada") return "Debes realizar una segunda tirada.";
+  return "Se resuelve el resultado del encuentro.";
+}
+
+function describeDestination(destination) {
+  return destination === "mapa" ? "Puedes continuar el viaje." : `El resultado te lleva a la sección ${destination}.`;
 }
 
 function itemType(item) {

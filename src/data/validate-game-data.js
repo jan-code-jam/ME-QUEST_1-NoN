@@ -4,10 +4,16 @@ const ENCOUNTER_SKILLS = new Set([
 
 const ENCOUNTER_TYPES = new Set([
   "tirada",
+  "tirada_dano",
   "tiempo_limite",
   "decision",
   "combate",
   "tienda",
+  "tirada_encadenada",
+  "final",
+  "narrativo",
+  "movimiento_aleatorio",
+  "efecto",
 ]);
 
 function assert(condition, message) {
@@ -52,9 +58,12 @@ export function validateGameData(data) {
     );
     if (
       destination === "mapa" ||
+      destination === "movimiento_aleatorio" ||
       destination === "dialogue_trancos" ||
       destination === "dialogue_cebadilla" ||
-      encountersById.has(destination)
+      /^movimiento_adyacente_\d+[A-H]$/.test(destination) ||
+      encountersById.has(destination) ||
+      mapByCoord.has(destination)
     ) return;
     if (/^\d+$/.test(destination)) {
       warnings.add(`La sección ${destination} aún no está en encounters.json.`);
@@ -82,37 +91,12 @@ export function validateGameData(data) {
       assertFinite(location.tiempo_calzada, `map[${location.coord}].tiempo_calzada`);
     }
     validateOptions(location.opciones, `map[${location.coord}].opciones`);
-    if (location.evento_entrada !== undefined) {
-      const event = location.evento_entrada;
-      assert(event.tipo === "tirada_encadenada",
-        `El evento de entrada de ${location.coord} tiene un tipo desconocido.`);
-      assert(event.tirada_inicial?.dados === 2,
-        `La primera tirada automática de ${location.coord} debe usar dos dados.`);
-      assert(Array.isArray(event.tirada_inicial.rangos) && event.tirada_inicial.rangos.length > 0,
-        `La primera tirada automática de ${location.coord} necesita rangos.`);
-      for (const range of event.tirada_inicial.rangos) {
-        assertFinite(range.min, `map[${location.coord}].evento_entrada.tirada_inicial.min`);
-        assertFinite(range.max, `map[${location.coord}].evento_entrada.tirada_inicial.max`);
-        assert(range.max >= range.min, `Rango no válido en el evento de entrada de ${location.coord}.`);
-        if (range.destino) validateDestination(range.destino, `map[${location.coord}].evento_entrada.destino`);
-        else assert(range.siguiente === "segunda_tirada",
-          `El rango de entrada de ${location.coord} necesita destino o segunda tirada.`);
-      }
-      if (event.segunda_tirada) {
-        assert(event.segunda_tirada.dados === 2,
-          `La segunda tirada automática de ${location.coord} debe usar dos dados.`);
-        assert(ENCOUNTER_SKILLS.has(event.segunda_tirada.habilidad),
-          `La segunda tirada automática de ${location.coord} usa una habilidad desconocida.`);
-        assert(Array.isArray(event.segunda_tirada.rangos) && event.segunda_tirada.rangos.length > 0,
-          `La segunda tirada automática de ${location.coord} necesita rangos.`);
-        for (const range of event.segunda_tirada.rangos) {
-          assertFinite(range.min, `map[${location.coord}].evento_entrada.segunda_tirada.min`);
-          assertFinite(range.max, `map[${location.coord}].evento_entrada.segunda_tirada.max`);
-          assert(range.max >= range.min, `Rango no válido en la segunda tirada de ${location.coord}.`);
-          assert(["movimiento_aleatorio", "continuar"].includes(range.efecto),
-            `Efecto desconocido en la segunda tirada de ${location.coord}.`);
-        }
-      }
+    if (location.encuentro_entrada !== undefined) {
+      assert(typeof location.encuentro_entrada === "string" && encountersById.has(location.encuentro_entrada),
+        `La casilla ${location.coord} referencia un encuentro de entrada inexistente.`);
+      const entryEncounter = encountersById.get(location.encuentro_entrada);
+      assert(entryEncounter.tipo === "tirada_encadenada",
+        `El encuentro de entrada de ${location.coord} debe ser una tirada_encadenada.`);
     }
   }
 
@@ -172,10 +156,63 @@ export function validateGameData(data) {
       `encounters[${encounter.id}] debe usar recompensa.exp en lugar del campo exp.`);
     validateOptions(encounter.opciones || [], `encounters[${encounter.id}].opciones`);
 
+    if (encounter.tipo === "tirada_encadenada") {
+      const pending = ["tirada_inicial"];
+      for (let index = 0; index < pending.length; index += 1) {
+        const stepName = pending[index];
+        const step = encounter[stepName];
+        assert(step && step.dados === 2, `La tirada ${stepName} de ${encounter.id} debe usar dos dados.`);
+        if (step.habilidad != null) assert(ENCOUNTER_SKILLS.has(step.habilidad),
+          `La tirada ${stepName} de ${encounter.id} usa una habilidad desconocida.`);
+        if (step.danio_sufrido_aumentar !== undefined) {
+          assertFinite(step.danio_sufrido_aumentar, `encounters[${encounter.id}].${stepName}.danio_sufrido_aumentar`);
+          assert(step.danio_sufrido_aumentar >= 0, `encounters[${encounter.id}].${stepName}.danio_sufrido_aumentar no puede ser negativo.`);
+        }
+        assert(Array.isArray(step.rangos) && step.rangos.length > 0,
+          `La tirada ${stepName} de ${encounter.id} necesita rangos.`);
+        for (const [rangeIndex, range] of step.rangos.entries()) {
+          const path = `encounters[${encounter.id}].${stepName}.rangos[${rangeIndex}]`;
+          assertFinite(range.min, `${path}.min`);
+          assertFinite(range.max, `${path}.max`);
+          assert(range.max >= range.min, `${path} tiene un rango no válido.`);
+          if (range.mensaje !== undefined) assert(typeof range.mensaje === "string", `${path}.mensaje debe ser texto.`);
+          assert(range.resultado && typeof range.resultado.tipo === "string", `${path}.resultado necesita un tipo.`);
+          if (range.resultado.tipo === "ir_a_seccion") {
+            validateDestination(range.resultado.seccion, `${path}.resultado.seccion`);
+          } else if (range.resultado.tipo === "ejecutar_tirada") {
+            assert(typeof range.resultado.tirada === "string" && encounter[range.resultado.tirada],
+              `${path} referencia una tirada inexistente.`);
+            if (!pending.includes(range.resultado.tirada)) pending.push(range.resultado.tirada);
+            if (range.resultado.danio_sufrido_aumentar !== undefined) {
+              assertFinite(range.resultado.danio_sufrido_aumentar, `${path}.resultado.danio_sufrido_aumentar`);
+              assert(range.resultado.danio_sufrido_aumentar >= 0, `${path}.resultado.danio_sufrido_aumentar no puede ser negativo.`);
+            }
+          } else if (range.resultado.tipo === "recuperar_pertenencias") {
+            assert(range.resultado.todo === true || Number.isInteger(range.resultado.comidas),
+              `${path} debe indicar las comidas recuperadas o todo: true.`);
+            if (range.resultado.comidas !== undefined) {
+              assert(range.resultado.comidas >= 0, `${path}.comidas no puede ser negativo.`);
+            }
+            for (const key of ["bolsa", "daga", "arma", "movimiento_aleatorio", "todo"]) {
+              if (range.resultado[key] !== undefined) {
+                assert(typeof range.resultado[key] === "boolean", `${path}.${key} debe ser booleano.`);
+              }
+            }
+          } else {
+            assert(["movimiento_aleatorio", "continuar", "mostrar_opciones"].includes(range.resultado.tipo),
+              `${path} usa un tipo de resultado desconocido.`);
+          }
+        }
+      }
+    }
+
     if (encounter.tipo === "tirada") {
-      assert(typeof encounter.habilidad === "string", `La tirada ${encounter.id} necesita habilidad.`);
-      assert(ENCOUNTER_SKILLS.has(encounter.habilidad),
-        `La tirada ${encounter.id} usa una habilidad desconocida "${encounter.habilidad}".`);
+      assert(encounter.habilidad == null || typeof encounter.habilidad === "string",
+        `La habilidad de la tirada ${encounter.id} debe ser texto o null.`);
+      if (encounter.habilidad != null) {
+        assert(ENCOUNTER_SKILLS.has(encounter.habilidad),
+          `La tirada ${encounter.id} usa una habilidad desconocida "${encounter.habilidad}".`);
+      }
       assert(Array.isArray(encounter.rangos) && encounter.rangos.length > 0,
         `La tirada ${encounter.id} necesita rangos.`);
       let nextMin = encounter.rangos[0].min;
@@ -186,10 +223,18 @@ export function validateGameData(data) {
         assert(range.min === nextMin && range.max >= range.min,
           `Los rangos de ${encounter.id} deben estar en orden, sin huecos ni solapamientos.`);
         validateDestination(range.destino, `${path}.destino`);
+        if (range.mensaje !== undefined) assert(typeof range.mensaje === "string", `${path}.mensaje debe ser texto.`);
         nextMin = range.max + 1;
       }
-      assert(encounter.rangos.at(-1).max >= 99,
-        `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`);
+      const maximumRoll = encounter.habilidad ? 99 : 12;
+      assert(encounter.rangos.at(-1).max >= maximumRoll,
+        encounter.habilidad
+          ? `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`
+          : `El último rango de ${encounter.id} debe cubrir todos los resultados de 2d6 (max: 12).`);
+    }
+
+    if (encounter.tipo === "tirada_dano") {
+      assert(encounter.dados === 2, `La tirada de daño ${encounter.id} debe usar dos dados.`);
     }
 
     if (encounter.tipo === "tiempo_limite") {
@@ -207,8 +252,9 @@ export function validateGameData(data) {
     }
 
     if (encounter.tipo === "combate") {
-      assert(encounter.combate && enemiesById.has(encounter.combate.enemigo_id),
-        `El combate ${encounter.id} referencia un enemigo inexistente.`);
+      const enemyIds = encounter.combate?.enemigos_ids || [encounter.combate?.enemigo_id];
+      assert(encounter.combate && enemyIds.length > 0 && enemyIds.every(id => typeof id === "string" && enemiesById.has(id)),
+        `El combate ${encounter.id} referencia uno o más enemigos inexistentes.`);
       for (const key of ["destino_victoria", "destino_derrota"]) {
         if (encounter.combate[key]) {
           validateDestination(encounter.combate[key], `encounters[${encounter.id}].combate.${key}`);

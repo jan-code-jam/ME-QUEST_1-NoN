@@ -136,7 +136,7 @@ test("repository data has valid cross-file references", async () => {
   assert.equal(indexes.encountersById.get("446").tienda.tienda_id, "tienda_446");
   assert(indexes.itemsById.has("pipa"));
   assert(initialState.mochila.every((item) => indexes.itemsById.has(item.id)));
-  assert(warnings.some((warning) => warning.includes("sección 119")));
+  assert(Array.isArray(warnings));
   assert(warnings.every((warning) => warning.includes("aún no está")));
 });
 
@@ -177,9 +177,9 @@ test("time-limit encounters select by campaign minutes without rolling", async (
 
   await controller.showEncounter("tiempo_27H");
   assert.equal(panel.options[0].text, "⏳ Comprobar el tiempo transcurrido");
-  panel.options[0].action();
+  await panel.options[0].action();
 
-  assert.equal(panel.title, "Sección 175 no disponible");
+  assert.equal(panel.title, indexes.encountersById.get("175").titulo);
 });
 
 test("encounter rewards use catalog IDs and are applied only once", async () => {
@@ -332,22 +332,218 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("encounter 357 ends the mission when repeated damage exceeds resistance", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.danoSufrido = 39;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, random: () => 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("357");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 42);
+  assert.equal(panel.title, indexes.encountersById.get("337").titulo);
+});
+
+test("encounter 364 adds damage again when the roll repeats", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.4, 0.4, 0.99, 0.99];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("364");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 6);
+  assert.equal(panel.title, indexes.encountersById.get("386").titulo);
+});
+test("encounter 308 adds damage on repeated rolls before reaching its outcome", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.4, 0.4, 0, 0];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("308");
+  await panel.options[0].action();
+  assert.equal(state.danoSufrido, 1);
+  assert.equal(state.exp, 2);
+  assert.equal(panel.title, indexes.encountersById.get("277").titulo);
+});
+test("encounter 253 recovers belongings according to its 2d6 result", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+
+  async function play(random) {
+    const state = createGameState();
+    state.mochila = [
+      { id: "espada", tipo: "arma" },
+      { id: "lembas", tipo: "comida", cantidad: 5 },
+      { id: "hierba_curativa", tipo: "curacion", cantidad: 2 },
+      { id: "mapa", tipo: "especial" },
+    ];
+    state.equipado = { armadura: "Cota de Malla", capa: "Capa de viaje", daga: "Daga plateada (de Trancos)", bolsa: "Cinturón con bolsa" };
+    state.dinero = { plata: 3, cobre: 12 };
+    const panel = createPanelSpy();
+    let moved = false;
+    const controller = createEncounterController({
+      state, panel, data: { ...rawData, ...indexes }, random, onAdvanceTime() {},
+      async onRandomMove() { moved = true; },
+    });
+    await controller.showEncounter("253");
+    assert.equal(state.mochila.length, 0);
+    await panel.options[0].action();
+    assert.equal(moved, true);
+    assert.equal(state.exp, 4);
+    return state;
+  }
+
+  const low = await play(() => 0);
+  assert.deepEqual(low.mochila, [{ id: "lembas", tipo: "comida", cantidad: 2 }]);
+  assert.equal(low.equipado.bolsa, "Cinturón con bolsa");
+  assert.equal(low.equipado.daga, "Daga plateada (de Trancos)");
+  assert.equal(low.equipado.armadura, "Ninguna");
+  assert.equal(low.dinero.plata, 0);
+
+  const middle = await play(() => 0.5);
+  assert.deepEqual(middle.mochila, [
+    { id: "lembas", tipo: "comida", cantidad: 3 },
+    { id: "espada", tipo: "arma", cantidad: 1 },
+  ]);
+  assert.equal(middle.equipado.bolsa, "Cinturón con bolsa");
+  assert.equal(middle.equipado.daga, "Daga plateada (de Trancos)");
+
+  const high = await play(() => 0.99);
+  assert.equal(high.mochila.length, 4);
+  assert.equal(high.mochila.find(item => item.id === "lembas").cantidad, 5);
+  assert.equal(high.equipado.armadura, "Cota de Malla");
+  assert.equal(high.equipado.capa, "Capa de viaje");
+  assert.equal(high.dinero.plata, 3);
+  assert.equal(high.dinero.cobre, 12);
+});
+test("damage-roll encounters apply 2d6 damage before showing their choices", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, random: () => 0, onAdvanceTime() {},
+  });
+  await controller.showEncounter("268");
+  panel.options[0].action();
+  assert.equal(state.danoSufrido, 2);
+  assert.match(panel.narrative, /Recibes 2 puntos de daño/);
+  assert.equal(panel.options.length, 2);
+});
+test("group combat resolves each enemy before the victory destination", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.pa = 100;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.99;
+    await controller.showEncounter("173");
+    assert.match(panel.options[0].text, /Hombre #1/);
+    await panel.options[0].action();
+    assert.match(panel.options[0].text, /Hombre #2/);
+    await panel.options[0].action();
+    assert.equal(panel.title, indexes.encountersById.get("164").titulo);
+  } finally {
+    Math.random = originalRandom;
+  }
+});
+
+test("decision options reuse linked roll encounters and random movement actions", async () => {
+  const data = await loadRepositoryGameData();
+  const byId = new Map(data.encounters.map((encounter) => [encounter.id, encounter]));
+
+  const vase = byId.get("155");
+  assert.equal(vase.tipo, "decision");
+  assert.equal(vase.opciones[0].destino, "tirada_155");
+  assert.equal(byId.get("tirada_155").tipo, "tirada");
+  assert.deepEqual(byId.get("tirada_155").rangos.map(({ min, max, destino }) => [min, max, destino]),
+    [[2, 6, "165"], [7, 99, "302"]]);
+
+  const theft = byId.get("273");
+  assert.equal(theft.opciones[1].destino, "tirada_273");
+  assert.equal(byId.get("tirada_273").tipo, "tirada");
+  assert.deepEqual(byId.get("tirada_273").rangos.map(({ min, max, destino }) => [min, max, destino]),
+    [[2, 9, "281"], [10, 99, "314"]]);
+
+  assert.equal(byId.get("192").rangos.at(-1).max, 99);
+  assert.equal(byId.get("216").opciones[1].destino, "movimiento_aleatorio");
+
+  for (const encounter of data.encounters) {
+    for (const option of encounter.opciones || []) {
+      if (!option.destino.startsWith("tirada_")) continue;
+      assert(["tirada", "tirada_encadenada"].includes(byId.get(option.destino)?.tipo),
+        `La opción de ${encounter.id} debe apuntar a una tirada auxiliar existente.`);
+    }
+  }
+});
+
+test("decision options can trigger random movement without rolling dice", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.col = 13;
+  state.row = 3;
+  const panel = createPanelSpy();
+  const moves = [];
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => 0,
+    onRandomMove: async (destination, details) => moves.push({ destination, details }),
+    onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("216");
+  await panel.options[1].action();
+
+  assert.equal(moves.length, 1);
+  assert.equal(moves[0].details.from, "14D");
+  assert.equal(moves[0].details.reason, "Huyes y avanzas en una dirección aleatoria.");
+  assert(indexes.mapByCoord.has(moves[0].destination));
+});
+
 test("skill-check encounters use canonical skill IDs and cover boosted 2d6 totals", async () => {
   const data = await loadRepositoryGameData();
   const checks = data.encounters.filter((encounter) => encounter.tipo === "tirada");
 
   assert(checks.length > 0);
   for (const encounter of checks) {
-    assert.equal(typeof createGameState().habilidades[encounter.habilidad], "object",
-      `La habilidad ${encounter.habilidad} de ${encounter.id} debe existir en el estado.`);
-    assert(encounter.rangos.at(-1).max >= 99,
-      `La tirada ${encounter.id} debe contemplar resultados superiores a 12.`);
+    if (encounter.habilidad == null) {
+      assert.equal(encounter.rangos.at(-1).max, 12,
+        `La tirada simple ${encounter.id} debe cubrir los resultados de 2d6.`);
+    } else {
+      assert.equal(typeof createGameState().habilidades[encounter.habilidad], "object",
+        `La habilidad ${encounter.habilidad} de ${encounter.id} debe existir en el estado.`);
+      assert(encounter.rangos.at(-1).max >= 99,
+        `La tirada ${encounter.id} debe contemplar resultados superiores a 12.`);
+    }
   }
+  const simpleRoll = checks.find((encounter) => encounter.id === "189");
+  assert(simpleRoll, "La sección 189 debe estar catalogada.");
+  assert.equal(simpleRoll.habilidad, null);
+  assert.deepEqual(simpleRoll.rangos.map(({ min, max }) => [min, max]), [[2, 3], [4, 6], [7, 12]]);
 });
 
 test("data validation rejects unknown skill IDs and incomplete skill-check ranges", async () => {
   const data = await loadRepositoryGameData();
-  const check = data.encounters.find((encounter) => encounter.tipo === "tirada" && encounter.rangos.length > 1);
+  const check = data.encounters.find((encounter) => encounter.tipo === "tirada" && encounter.habilidad != null && encounter.rangos.length > 1);
 
   const originalSkill = check.habilidad;
   check.habilidad = "Percepción";
@@ -385,18 +581,21 @@ test("random travel directions include only adjacent hexes inside map boundaries
   assert(fromCenter.includes(selected));
 });
 
-test("5H defines its chained automatic entry roll in map data", async () => {
+test("5H references a chained automatic entry encounter with unified results", async () => {
   const data = await loadRepositoryGameData();
-  const location = data.map.find((entry) => entry.coord === "5H");
-  assert.equal(location.evento_entrada.tipo, "tirada_encadenada");
-  assert.deepEqual(location.evento_entrada.tirada_inicial.rangos, [
-    { min: 2, max: 4, destino: "304" },
-    { min: 5, max: 12, siguiente: "segunda_tirada" },
+  const location = data.map.find(entry => entry.coord === "5H");
+  const encounter = data.encounters.find(entry => entry.id === "5H");
+  assert.equal(location.encuentro_entrada, "5H");
+  assert.equal(Object.hasOwn(location, "evento_entrada"), false);
+  assert.equal(encounter.tipo, "tirada_encadenada");
+  assert.deepEqual(encounter.tirada_inicial.rangos, [
+    { min: 2, max: 4, resultado: { tipo: "ir_a_seccion", seccion: "304" } },
+    { min: 5, max: 12, resultado: { tipo: "ejecutar_tirada", tirada: "segunda_tirada" } },
   ]);
-  assert.equal(location.evento_entrada.segunda_tirada.habilidad, "General");
-  assert.deepEqual(location.evento_entrada.segunda_tirada.rangos, [
-    { min: 2, max: 7, efecto: "movimiento_aleatorio" },
-    { min: 8, max: 99, efecto: "continuar" },
+  assert.equal(encounter.segunda_tirada.habilidad, "General");
+  assert.deepEqual(encounter.segunda_tirada.rangos, [
+    { min: 2, max: 7, resultado: { tipo: "movimiento_aleatorio" } },
+    { min: 8, max: 99, resultado: { tipo: "continuar" } },
   ]);
 });
 
@@ -451,5 +650,41 @@ test("automatic entry roll can route directly to its numbered section", async ()
   });
 
   await controller.enterLocation("5H");
-  assert.equal(panel.title, "Sección 304 no disponible");
+  assert.equal(panel.title, indexes.encountersById.get("304").titulo);
+});
+
+
+test("skill-check encounter rolls and player-facing outcomes are recorded in the journal", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const values = [0.5, 0.5]; // 4 + 4; General bonus decides final result.
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => values.shift() ?? 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.showEncounter("tirada_1A");
+  await panel.options[0].action();
+  assert.equal(state.diario.length, 1);
+  assert.match(state.diario[0].text, /Tirada: 4 \+ 4 \+ .*\(General\) = .*Te pierdes entre la maleza|Encuentras el camino/);
+});
+
+
+test("automatic chained entry rolls and their outcomes are recorded in the journal", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes },
+    random: () => 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert(state.diario.some(entry => /Tirada automática: 1 \+ 1 = 2/.test(entry.text)));
+  assert(state.diario.some(entry => /El resultado te lleva a la sección 304/.test(entry.text)));
 });
