@@ -128,5 +128,15 @@
     "pr": 40,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_117",
+    "nombre": "Hombre",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 0,
+    "pr": 26,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
