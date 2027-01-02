@@ -7,7 +7,6 @@ const STATE_FIELDS = new Set([
   "minutosInicio",
   "col",
   "row",
-  "danoRecibidoEnCombate",
 ]);
 
 const OPERATORS = {
@@ -56,10 +55,7 @@ export function evaluateCondition(condition, { state, data, completedEncounters 
 
     case "ubicacion": {
       if (condition.coord) {
-        const { coordTexto } = data.coordinateHelpers || {};
-        return typeof coordTexto === "function"
-          ? coordTexto(state.col, state.row) === condition.coord
-          : false;
+        return coordTexto(state.col, state.row) === condition.coord;
       }
       if (condition.tipo_terreno) {
         const location = data.mapByCoord?.get(coordTexto(state.col, state.row));
