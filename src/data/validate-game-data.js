@@ -4,6 +4,7 @@ const ENCOUNTER_SKILLS = new Set([
 
 const ENCOUNTER_TYPES = new Set([
   "tirada",
+  "tirada_dano",
   "tiempo_limite",
   "decision",
   "combate",
@@ -206,6 +207,10 @@ export function validateGameData(data) {
         encounter.habilidad
           ? `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`
           : `El último rango de ${encounter.id} debe cubrir todos los resultados de 2d6 (max: 12).`);
+    }
+
+    if (encounter.tipo === "tirada_dano") {
+      assert(encounter.dados === 2, `La tirada de daño ${encounter.id} debe usar dos dados.`);
     }
 
     if (encounter.tipo === "tiempo_limite") {
