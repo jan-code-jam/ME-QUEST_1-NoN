@@ -90,6 +90,10 @@ export function validateGameData(data) {
 
   function validateCondition(condition, path) {
     assert(condition && typeof condition === "object", `${path} debe ser un objeto.`);
+    if (!condition.tipo && condition.si === "tiene_hierba_curativa") {
+      validateDestination(condition.destino, `${path}.destino`);
+      return;
+    }
     assert(typeof condition.tipo === "string", `${path}.tipo es obligatorio.`);
     if (condition.destino !== undefined) validateDestination(condition.destino, `${path}.destino`);
 
