@@ -1,4 +1,4 @@
-import { coordTexto } from "../map/coordinates.js";
+import { coordTexto, getAdjacentCoordinates } from "../map/coordinates.js";
 
 const STATE_FIELDS = new Set([
   "danoSufrido",
@@ -81,9 +81,15 @@ export function evaluateCondition(condition, { state, data, completedEncounters 
       if (condition.coord) {
         return coordTexto(state.col, state.row) === condition.coord;
       }
+      const currentCoord = coordTexto(state.col, state.row);
       if (condition.tipo_terreno) {
-        const location = data.mapByCoord?.get(coordTexto(state.col, state.row));
-        return location?.tipo === condition.tipo_terreno;
+        const location = data.mapByCoord?.get(currentCoord);
+        if (location?.tipo === condition.tipo_terreno) return true;
+      }
+      if (condition.adyacente_tipo_terreno) {
+        return getAdjacentCoordinates(currentCoord).some(
+          (coordinate) => data.mapByCoord?.get(coordinate)?.tipo === condition.adyacente_tipo_terreno,
+        );
       }
       return false;
     }
