@@ -304,6 +304,7 @@ export function createEncounterController({
       state.mochila = structuredClone(snapshot.mochila);
       state.equipado = structuredClone(snapshot.equipado);
       state.dinero = structuredClone(snapshot.dinero);
+      recoverySnapshots.delete(encounter.id);
       onStateChange();
       return;
     }
@@ -321,6 +322,7 @@ export function createEncounterController({
       const weapon = snapshot.mochila.find(item => data.itemsById.get(item.id)?.categoria === "arma");
       if (weapon) state.mochila.push({ ...weapon, cantidad: 1 });
     }
+    recoverySnapshots.delete(encounter.id);
     onStateChange();
   }
   function addEncounterOptions(encounter) {
