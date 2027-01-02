@@ -223,8 +223,9 @@ export function validateGameData(data) {
     }
 
     if (encounter.tipo === "combate") {
-      assert(encounter.combate && enemiesById.has(encounter.combate.enemigo_id),
-        `El combate ${encounter.id} referencia un enemigo inexistente.`);
+      const enemyIds = encounter.combate?.enemigos_ids || [encounter.combate?.enemigo_id];
+      assert(encounter.combate && enemyIds.length > 0 && enemyIds.every(id => typeof id === "string" && enemiesById.has(id)),
+        `El combate ${encounter.id} referencia uno o más enemigos inexistentes.`);
       for (const key of ["destino_victoria", "destino_derrota"]) {
         if (encounter.combate[key]) {
           validateDestination(encounter.combate[key], `encounters[${encounter.id}].combate.${key}`);
