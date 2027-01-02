@@ -332,6 +332,29 @@ test("travel crossing 20:00 triggers night once and applies night travel rules a
 });
 
 
+test("group combat resolves each enemy before the victory destination", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  state.pa = 100;
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state, panel, data: { ...rawData, ...indexes }, onAdvanceTime() {},
+  });
+  const originalRandom = Math.random;
+  try {
+    Math.random = () => 0.99;
+    await controller.showEncounter("173");
+    assert.match(panel.options[0].text, /Hombre #1/);
+    panel.options[0].action();
+    assert.match(panel.options[0].text, /Hombre #2/);
+    panel.options[0].action();
+    assert.equal(panel.title, "Sección 164 no disponible");
+  } finally {
+    Math.random = originalRandom;
+  }
+});
+
 test("decision options reuse linked roll encounters and random movement actions", async () => {
   const data = await loadRepositoryGameData();
   const byId = new Map(data.encounters.map((encounter) => [encounter.id, encounter]));
