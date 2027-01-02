@@ -55,7 +55,8 @@ export function validateGameData(data) {
       destination === "mapa" ||
       destination === "dialogue_trancos" ||
       destination === "dialogue_cebadilla" ||
-      encountersById.has(destination)
+      encountersById.has(destination) ||
+      mapByCoord.has(destination)
     ) return;
     if (/^\d+$/.test(destination)) {
       warnings.add(`La sección ${destination} aún no está en encounters.json.`);
@@ -180,9 +181,12 @@ export function validateGameData(data) {
     }
 
     if (encounter.tipo === "tirada") {
-      assert(typeof encounter.habilidad === "string", `La tirada ${encounter.id} necesita habilidad.`);
-      assert(ENCOUNTER_SKILLS.has(encounter.habilidad),
-        `La tirada ${encounter.id} usa una habilidad desconocida "${encounter.habilidad}".`);
+      assert(encounter.habilidad == null || typeof encounter.habilidad === "string",
+        `La habilidad de la tirada ${encounter.id} debe ser texto o null.`);
+      if (encounter.habilidad != null) {
+        assert(ENCOUNTER_SKILLS.has(encounter.habilidad),
+          `La tirada ${encounter.id} usa una habilidad desconocida "${encounter.habilidad}".`);
+      }
       assert(Array.isArray(encounter.rangos) && encounter.rangos.length > 0,
         `La tirada ${encounter.id} necesita rangos.`);
       let nextMin = encounter.rangos[0].min;
@@ -196,8 +200,11 @@ export function validateGameData(data) {
         if (range.mensaje !== undefined) assert(typeof range.mensaje === "string", `${path}.mensaje debe ser texto.`);
         nextMin = range.max + 1;
       }
-      assert(encounter.rangos.at(-1).max >= 99,
-        `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`);
+      const maximumRoll = encounter.habilidad ? 99 : 12;
+      assert(encounter.rangos.at(-1).max >= maximumRoll,
+        encounter.habilidad
+          ? `El último rango de ${encounter.id} debe cubrir resultados de 2d6 más bonificación (max: 99).`
+          : `El último rango de ${encounter.id} debe cubrir todos los resultados de 2d6 (max: 12).`);
     }
 
     if (encounter.tipo === "tiempo_limite") {
