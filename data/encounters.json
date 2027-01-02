@@ -5860,5 +5860,515 @@
     "combate": null,
     "tienda": null,
     "instrucciones_originales": "Si te escondes, tira dos dados y añade tu bonificación de Pericia: si es 10 o más, pasa al 363; de lo contrario, pasa al 214."
+  },
+  {
+    "id": "371",
+    "tipo": "decision",
+    "titulo": "Despertar tras el ataque de las ardillas",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Te despiertas atontado. Las ardillas se han marchado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "356"
+      }
+    ],
+    "instrucciones_originales": "Te despiertas atontado, las ardillas se han marchado. Pasa al 356."
+  },
+  {
+    "id": "372",
+    "tipo": "tirada",
+    "titulo": "Esquivar al troll que se abalanza",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "El troll gruñe de rabia y avanza hacia ti. Extiende una mano carnosa como una garra para agarrarte y sostiene con la otra un garrote más grande que tú.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "388",
+        "mensaje": "No consigues escapar del troll y debes enfrentarte a él."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "395",
+        "mensaje": "Consigues escapar del troll."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "El trol gruñe de rabia y camina hacia ti, con una mano carnosa extendida como una garra para agarrarte, la otra sosteniendo un garrote más grande que tú. Tira dos dados y añade tu bonificación de Huida: si es menor de 8, pasa al 388; si es 8 o más, pasa al 395."
+  },
+  {
+    "id": "373",
+    "tipo": "decision",
+    "titulo": "Descubierto por dos jinetes",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te arrojas rápidamente al suelo, ocultándote entre la maleza, y observas a dos hombres de aspecto rudo montados a caballo. Uno de ellos mira en tu dirección y te ordena salir antes de que vayan a buscarte.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Salir y hablar con los hombres",
+        "destino": "402"
+      },
+      {
+        "texto": "👁️ Permanecer escondido",
+        "destino": "214"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "191"
+      }
+    ],
+    "instrucciones_originales": "Te arrojas rápidamente al suelo, ocultándote entre la maleza y observas a dos hombres de rudo aspecto montando a caballo. Un hombre mira hacia abajo en tu dirección y grita con voz amenazante: “¡Te vimos! ¡Ahora sal de ahí antes de que vayamos a buscarte!”. Si sales y hablas con los hombres, pasa al 402. Si te quedas escondido, pasa al 214. Si huyes, pasa al 191."
+  },
+  {
+    "id": "374",
+    "tipo": "decision",
+    "titulo": "El hombre te impide marcharte",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Te das la vuelta para irte, pero el hombre te agarra bruscamente. Su mano te sujeta con firmeza; después saca un cuchillo. Forcejeas para librarte de su agarre.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Enfrentarte al hombre",
+        "destino": "366"
+      }
+    ],
+    "instrucciones_originales": "Te das la vuelta para irte, justo entonces el hombre te agarra bruscamente, su agarre es firme como el hierro. Después alcanza y saca su cuchillo. Te arremolinas para librarte de su agarre. Pasa al 366."
+  },
+  {
+    "id": "375",
+    "tipo": "decision",
+    "titulo": "Los Hobbits aceptan tu explicación",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "Los Hobbits escuchan atentamente mientras les relatas tu viaje y tu misión. El líder te cree y ordena que te liberen. Uno de los medianos corta tus ataduras, pero te exige que prometas regresar para responder ante la justicia cuando hayas completado tu aventura. Juras regresar y te devuelven todas tus pertenencias.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "Los Hobbits escuchan atentamente mientras les relatas tu viaje y tu misión. “Te creo”, dice el líder. “Liberadlo”. Otro mediano corta tus ataduras. “Pero debes darnos tu palabra de que volverás a enfrentarte a la justicia después de completar tu aventura”. Juras regresar y te entregan todas tus pertenencias. Sigue adelante."
+  },
+  {
+    "id": "376",
+    "tipo": "tirada",
+    "titulo": "La corriente te devuelve a la orilla",
+    "tiempo": 30,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Braceas valientemente contra la corriente, pero comprendes que no puedes cruzar. La corriente te devuelve a la orilla oriental del río.",
+    "habilidad": null,
+    "dados": 2,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "La corriente te arrastra dos espacios río abajo, hacia el sur."
+      },
+      {
+        "min": 7,
+        "max": 12,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "La corriente te arrastra un espacio río abajo, hacia el sur."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Valientemente braceas contra la corriente pero te das cuenta de que no puedes cruzar. Terminas de nuevo en la orilla oriental del río. Tira dos dados: si es de 2-6, nadas 2 espacios río abajo (sur); si obtienes entre 7 y 12, nadas un espacio aguas abajo (sur). Lee el texto correspondiente al nuevo espacio o casilla en el que te encuentras. (Mapa)"
+  },
+  {
+    "id": "377",
+    "tipo": "tirada",
+    "titulo": "El último esfuerzo en las arenas movedizas",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Solo tu cabeza y tus hombros permanecen fuera de las pesadas arenas movedizas. Nadie responde a tus llamadas de auxilio. Demasiado cansado para moverte, haces un último esfuerzo para evitar hundirte.",
+    "habilidad": "General",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "351",
+        "mensaje": "No consigues evitar que las arenas te hundan más."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "331",
+        "mensaje": "Consigues resistir un poco más."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Solo tu cabeza y hombros permanecen libres de las pesadas y succionadoras arenas movedizas. Nadie responde a tus llamadas de auxilio; estás demasiado cansado para moverte. Intentas maniobrar en un último esfuerzo para minimizar el efecto del hundimiento. Tira dos dados y añade tu bonificación General: si es menos de 8, pasa al 351; si es 8 o más, pasa al 331."
+  },
+  {
+    "id": "378",
+    "tipo": "decision",
+    "titulo": "La serpiente se ha marchado",
+    "tiempo": 60,
+    "recompensa": {
+      "exp": 2
+    },
+    "texto": "Cuando despiertas, la serpiente se ha marchado. Te encuentras algo mejor y recuperas parte de tus fuerzas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "385"
+      }
+    ],
+    "efectos": {
+      "reducir_dano_sufrido": 15
+    },
+    "instrucciones_originales": "Cuando despiertas, la serpiente se ha ido. Reduce tu Daño Sufrido en 15. Pasa al 385."
+  },
+  {
+    "id": "379",
+    "tipo": "tirada",
+    "titulo": "Intentar despertar del sueño encantado",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Intentas liberarte del sueño mágico que te mantiene atrapado.",
+    "habilidad": "Mágica",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "final_379",
+        "mensaje": "No consigues despertar. Tu sueño se vuelve permanente."
+      },
+      {
+        "min": 7,
+        "max": 99,
+        "destino": "128",
+        "mensaje": "Consigues liberarte del sueño y despertar."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación Mágica: si obtienes menos de 7, tu sueño es permanente. ¡Tu búsqueda ha terminado! Si obtienes 7 o más, pasa al 128."
+  },
+  {
+    "id": "final_379",
+    "tipo": "final",
+    "titulo": "El sueño permanente",
+    "tiempo": 0,
+    "texto": "No consigues despertar. El sueño se vuelve permanente y tu búsqueda ha terminado.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": {
+      "terminar_mision": true
+    },
+    "instrucciones_originales": "Tu sueño es permanente. ¡Tu búsqueda ha terminado!"
+  },
+  {
+    "id": "380",
+    "tipo": "decision",
+    "titulo": "Las ardillas rabiosas huyen",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 6
+    },
+    "texto": "Algunas ardillas huyen hacia los árboles. Los cuerpos ensangrentados de las ardillas rabiosas que han muerto te entristecen.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "condiciones": [
+      {
+        "si": "dano_sufrido_mayor_que_cero",
+        "destino": "356"
+      }
+    ],
+    "instrucciones_originales": "Algunas ardillas se lanzan huyendo hacia los árboles; los cuerpos ensangrentados de las rabiosas ardillas muertas te entristecen. Si sufriste algún daño, pasa al 356; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "381",
+    "tipo": "decision",
+    "titulo": "El troll cae derrotado",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 19
+    },
+    "texto": "El troll yace inmóvil a tus pies y su sangre negra se extiende por el suelo. Mientras consideras buscar algún tesoro, unos gruñidos estridentes procedentes del fondo de la cueva te advierten de que hay muchos más trolls.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🔍 Quedarte y explorar la cueva",
+        "destino": "317"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El Troll yace inmóvil a tus pies, mientras su sangre negra inunda el suelo a tu alrededor. Consideras tratar de agarrar algún tesoro cuando una serie de estridentes gruñidos procedentes de la parte trasera de la cueva te alertan de la presencia de muchos más Trolls. Si te quedas, pasa al 317, de lo contrario, sigue adelante."
+  },
+  {
+    "id": "382",
+    "tipo": "decision",
+    "titulo": "Un enjambre de ardillas rabiosas",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Una docena de ardillas babeantes y de colas tupidas corre por el tronco de un roble directamente hacia ti. ¡Son ardillas rabiosas!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "⚔️ Luchar contra las ardillas",
+        "destino": "387"
+      },
+      {
+        "texto": "🏃 Huir",
+        "destino": "tirada_382"
+      }
+    ],
+    "instrucciones_originales": "Un grupo de castañeantes ardillas sobre ti en los árboles de repente levanta un ruido alarmante. Miras hacia arriba ¡Una docena de babeantes ardillas de cola tupida corren por el tronco de un roble justo hacia ti! ¡Ardillas rabiosas! Si luchas contra las ardillas, pasa al 387. Si huyes, tira dos dados y añade tu bonificación de Huida: si es de 2-3, pasa al 322; si es de 4-12, pasa al 401."
+  },
+  {
+    "id": "tirada_382",
+    "tipo": "tirada",
+    "titulo": "Huir de las ardillas rabiosas",
+    "tiempo": 0,
+    "texto": "Intentas escapar de las ardillas rabiosas.",
+    "habilidad": "Huida",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 3,
+        "destino": "322",
+        "mensaje": "Las ardillas te alcanzan."
+      },
+      {
+        "min": 4,
+        "max": 99,
+        "destino": "401",
+        "mensaje": "Consigues escapar de las ardillas."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Huida: si es de 2-3, pasa al 322; si es de 4-12, pasa al 401."
+  },
+  {
+    "id": "383",
+    "tipo": "decision",
+    "titulo": "El mensajero confiesa su engaño",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 15
+    },
+    "texto": "El hombre yace sangrando ante ti. El mensajero Hobbit huye y se disculpa: asegura que ignoraba que aquel hombre fuera un malhechor y que le había pagado para llevarle a cualquiera que preguntara por el Shirriff.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🗣️ Advertir a los ciudadanos de Cepeda",
+        "destino": "391"
+      },
+      {
+        "texto": "🧭 Seguir adelante",
+        "destino": "mapa"
+      }
+    ],
+    "instrucciones_originales": "El hombre yace sangrando ante ti. Delante de ti, el mensajero Hobbit sale corriendo. “¡Lo siento mucho!”, dice mientras huye. “¡No tenía ni idea de que era un malhechor! Dijo que me pagaría por traer ante él a cualquiera que preguntara por el Shirriff”. Si quieres advertir a los ciudadanos de Cepeda, pasa al 391. De lo contrario, sigue adelante."
+  },
+  {
+    "id": "384",
+    "tipo": "combate",
+    "titulo": "Enfrentamiento con seis Hobbits enfurecidos",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Los Hobbits enfurecidos forman un semicírculo a tu alrededor, blandiendo sus armas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "hobbits_384",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "398",
+      "destino_derrota": "392",
+      "destino_huida": "mapa"
+    },
+    "instrucciones_originales": "Los enfurecidos Hobbits forman un semicírculo a tu alrededor, blandiendo sus armas. (Grupo de 6 HOBBITS: PACC: 1 PD: 2 PR: 60). Si ganas el combate, pasa al 398. Si pierdes el combate, pasa al 392. Si huyes con éxito, sigue adelante."
+  },
+  {
+    "id": "385",
+    "tipo": "decision",
+    "titulo": "La mordedura de la serpiente te debilita",
+    "tiempo": 15,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Te sientes débil y febril. ¡La serpiente debía de ser venenosa!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🌿 Aplicarte una hierba curativa",
+        "destino": "mapa"
+      },
+      {
+        "texto": "🧭 Continuar sin tratar la herida",
+        "destino": "357"
+      }
+    ],
+    "condiciones": [
+      {
+        "si": "tiene_hierba_curativa",
+        "destino": "mapa",
+        "efectos": {
+          "curar_veneno": true
+        }
+      }
+    ],
+    "instrucciones_originales": "Te sientes débil y febril. ¡La serpiente debía de ser venenosa! Si tienes una hierba curativa, aplícatela ahora y neutralizará el veneno, sigue adelante. De lo contrario, pasa al 357."
+  },
+  {
+    "id": "386",
+    "tipo": "decision",
+    "titulo": "Despertar del encantamiento del sauce",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 3
+    },
+    "texto": "Te liberas del malévolo poder que había tomado el control de tu espíritu. Estás despierto, perdido y aturdido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Avanzar en una dirección aleatoria",
+        "destino": "movimiento_aleatorio"
+      }
+    ],
+    "instrucciones_originales": "Te liberas del malévolo poder que había tomado el control de tu espíritu. Estás despierto, perdido y aturdido. Avanza en una dirección aleatoria."
+  },
+  {
+    "id": "387",
+    "tipo": "combate",
+    "titulo": "Ataque de las ardillas rabiosas",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 0
+    },
+    "texto": "Empuñas tu arma y te enfrentas a la furiosa masa de pequeños animales perversos. Atacan sin descanso.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "ardillas_387",
+      "sorprendido": false,
+      "permite_huir": true,
+      "destino_victoria": "380",
+      "destino_derrota": "371",
+      "destino_huida": "401"
+    },
+    "instrucciones_originales": "Empuñas tu arma y te enfrentas a la furiosa masa de pequeños animales perversos. Atacan sin descanso. (Grupo de 12 ARDILLAS: PACC: -3 PD: 2 PR: 12). Si ganas la pelea, pasa al 380. Si pierdes la pelea, pasa al 371. Si huyes con éxito, pasa al 401."
+  },
+  {
+    "id": "388",
+    "tipo": "combate",
+    "titulo": "Combate contra el troll de la cueva",
+    "tiempo": 5,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "¡El troll está a tu alcance! Cuando intenta agarrarte, empuñas tu arma y lo golpeas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "combate": {
+      "enemigo_id": "troll_388",
+      "sorprendido": false,
+      "permite_huir": false,
+      "destino_victoria": "381",
+      "destino_derrota": "362"
+    },
+    "instrucciones_originales": "¡El Troll está a tu alcance! Cuando él intenta agarrarte, empuñas tu arma y lo golpeas. (TROLL: PACC: 3 PD: -1 PR: 45). Si ganas la lucha, pasa al 381. Si pierdes la lucha, pasa al 362."
+  },
+  {
+    "id": "389",
+    "tipo": "tirada",
+    "titulo": "Salir del río por la orilla occidental",
+    "tiempo": 45,
+    "recompensa": {
+      "exp": 4
+    },
+    "texto": "¡Has logrado cruzar el río! Ahora debes averiguar dónde alcanzas tierra en la orilla occidental.",
+    "habilidad": null,
+    "dados": 2,
+    "rangos": [
+      {
+        "min": 2,
+        "max": 6,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "La corriente te deja en tierra un espacio río abajo, hacia el sur."
+      },
+      {
+        "min": 7,
+        "max": 12,
+        "destino": "movimiento_aleatorio",
+        "mensaje": "La corriente te deja en tierra dos espacios río abajo, hacia el sur."
+      }
+    ],
+    "opciones": [],
+    "instrucciones_originales": "¡Has logrado cruzar el río! Para ver por dónde sales del agua en la orilla occidental, tira dos dados: si es de 2-6, cruzas y tocas tierra 1 espacio río abajo (sur); si obtienes de 7-12, cruzas y aterrizas 2 espacios río abajo (sur). (Ver: Mapa 01 / Mapa 02). Lee el texto del nuevo espacio en el que te encuentras."
+  },
+  {
+    "id": "390",
+    "tipo": "decision",
+    "titulo": "Pedir auxilio desde la trampa",
+    "tiempo": 10,
+    "recompensa": {
+      "exp": 1
+    },
+    "texto": "Gritas pidiendo ayuda durante lo que parecen horas, pero nadie acude.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "🧭 Continuar",
+        "destino": "377"
+      }
+    ],
+    "instrucciones_originales": "Gritas por lo que parecen horas, pero nadie viene a ayudarte. Pasa al 377."
   }
 ]
