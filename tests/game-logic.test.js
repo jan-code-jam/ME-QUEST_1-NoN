@@ -105,6 +105,33 @@ async function loadRepositoryGameData() {
   return Object.fromEntries(entries);
 }
 
+test("Wight and tumulario profiles keep their encounter-specific combat stats", async () => {
+  const data = await loadRepositoryGameData();
+  const byId = new Map(data.enemies.map((enemy) => [enemy.id, enemy]));
+  const encounter224 = data.encounters.find((encounter) => encounter.id === "224");
+
+  assert.deepEqual(
+    [byId.get("tumulario_wight").pacc, byId.get("tumulario_wight").pd, byId.get("tumulario_wight").pr],
+    [6, 4, 45],
+  );
+  assert.equal(byId.get("tumulario_wight").exp, 0);
+  assert.deepEqual(
+    [byId.get("wight_invisible_224").pacc, byId.get("wight_invisible_224").pd, byId.get("wight_invisible_224").pr],
+    [2, 2, 29],
+  );
+  assert.equal(byId.get("wight_invisible_224").exp, 0);
+  assert.equal(encounter224.combate.enemigo_id, "wight_invisible_224");
+
+  assert.deepEqual(
+    byId.get("wight_129").variantes_2d6.map(({ min, max, pacc, pd, pr }) => [min, max, pacc, pd, pr]),
+    [[2, 3, 3, 1, 42], [4, 7, 2, 2, 34], [8, 11, 1, 3, 23], [12, 12, 0, 0, 0]],
+  );
+  assert.deepEqual(
+    byId.get("wight_135").variantes_2d6.map(({ min, max, pacc, pd, pr }) => [min, max, pacc, pd, pr]),
+    [[2, 4, 4, 0, 38], [5, 8, 3, 1, 33], [9, 11, 2, 1, 29], [12, 12, 0, 0, 0]],
+  );
+});
+
 function createPanelSpy() {
   const panel = {
     options: [],
