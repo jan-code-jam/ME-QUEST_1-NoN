@@ -3396,5 +3396,346 @@
       "exp": 2
     },
     "instrucciones_originales": "Todo tu Daño Sufrido, enfermedad o cualquier otro problema se cura mágicamente. Baya de Oro te entrega el pequeño y simple tazón de madera, que proporciona una comida al día, todos los días. Pasa al 298."
+  },
+  {
+    "id": "271",
+    "tipo": "narrativo",
+    "titulo": "El queso de Blatt",
+    "tiempo": 15,
+    "texto": "«Hola. Mi nombre es Blatt», te dice el anciano confidencialmente. «Solía ser una cabra, pero ahora soy un hombre. Voy a comercializar con el queso de mi cabra. ¿Quieres probarlo?» Levanta un pedazo de queso mohoso de debajo del asiento y te lo pone debajo de la nariz. La carreta vibra por el camino a paso de caracol. Estás perdiendo un tiempo precioso. «¡Tengo que irme ya!», le gritas al hombre sobre tu hombro, mientras saltas del carro.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Continúa tu viaje.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "272",
+    "tipo": "combate",
+    "titulo": "Ataque de los dos salteadores",
+    "tiempo": 5,
+    "texto": "Rápidamente, con espada y garrote, desmontan con agilidad para atacarte.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": {
+      "enemigo_id": "salteadores_duo",
+      "victoria": "182",
+      "derrota": "188",
+      "modificador_huida": -2
+    },
+    "tienda": null,
+    "instrucciones_originales": "Resta 2 de cualquier intento de huida. Salteador #1: PACC 1, PD -1, PR 28. Salteador #2: PACC 0, PD 0, PR 24. Si ganas la pelea, pasa al 182; si pierdes la pelea, pasa al 188."
+  },
+  {
+    "id": "273",
+    "tipo": "narrativo",
+    "titulo": "La casa de Tom Bombadil",
+    "tiempo": 0,
+    "texto": "Te encuentras en el umbral de piedra de una antigua casa, bien iluminada y natural como el bosque que la rodea, y resistente como una estructura puede serlo. El lugar parece atemporal. «¡Entra!», dice Tom, «¡conoce a la bella dama, Baya de Oro!». En la alargada habitación de techo bajo ves a Baya de Oro, la hija del Río, una doncella de cabello dorado con un largo vestido verde atravesado con plata como rocío, que sonríe en señal de saludo. Aturdido, no puedes decir ni una palabra. «No temas nada», dice Baya de Oro, tomando tu mano. «Ahora estás bajo el techo del viejo Tom Bombadil». Te lleva a una larga mesa repleta de jarras con crema y tazones de panal, pan grueso y mantequilla amarilla, leche, queso, hierbas verdes y bayas rojas maduras. Se te hace agua la boca. «Primero quítate el cansancio, joven amigo», grita Tom. Tom te guía por una puerta hasta una pequeña habitación de techo inclinado, donde puedes lavarte la suciedad del viaje. Encima de los colchones ves una varita de avellano, un tazón de madera vacío y una flauta sencilla.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Regresar a la cocina",
+        "destino": "265"
+      },
+      {
+        "texto": "Intentar robar uno de los objetos",
+        "destino": "tirada_273"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si regresas a la cocina para unirte a Tom y Baya de Oro, pasa al 265. Si quieres robar alguno de los objetos, tira dos dados y añade tu bonificación de Pericia: menos de 10, pasa al 281; 10 o más, pasa al 314.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "275",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Despertar sin pertenencias",
+    "tiempo": 90,
+    "texto": "Te despiertas aturdido y dolorido, con un fuerte palpitar en tu cráneo. Al incorporarte, ves que todas tus posesiones —tus armas, tu bolsa y tu comida— han desaparecido. Te mueves tropezando con tus propios pies y vagas fuera, confundido y aturdido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Has perdido todas tus posesiones. Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 4
+    }
+  },
+  {
+    "id": "276",
+    "tipo": "narrativo",
+    "titulo": "Tom Bombadil derrota al Tumulario",
+    "tiempo": 90,
+    "texto": "De repente, la luz fluye hacia el interior de la tumba. Debes estar soñando. Hay un hombre extrovertido de pie con un sombrero de plumas, vestido con una chaqueta azul brillante y botas amarillas, con las manos en jarra apoyadas en sus caderas. Quitándose el sombrero, el hombre se acerca a ti, cantando para expulsar al Tumulario. Con un grito y un estruendo, el Tumulario desaparece. El hombre te desata —identificándose como Tom Bombadil— y te lleva a la luz del sol. Cuando se va, saltando como un ciervo, le das las gracias.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Continúa tu viaje.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "277",
+    "tipo": "final",
+    "titulo": "Atrapado por el Viejo Sauce",
+    "tiempo": 15,
+    "texto": "Tus gritos no son escuchados; tu última visión es la «boca» del gran sauce que se cierra contigo atrapado en la oscuridad de su interior, luchando y llorando. ¡Tu misión ha terminado!",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tu misión ha terminado."
+  },
+  {
+    "id": "278",
+    "tipo": "decision",
+    "titulo": "En busca de un poni en la ciudad",
+    "tiempo": 30,
+    "texto": "Pasas media docena de casas de piedra y las fértiles colinas de heno y maíz que se extienden detrás de ellas hacia el horizonte. En el centro de la ciudad, pides ayuda para localizar un poni o un caballo. Ninguno de los Hobbits con los que hablas conoce de ningún poni o caballo en venta. Las indagaciones en busca del agente Shirriffs te llevan a un próspero comerciante Hobbit.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Si tienes la daga de Trancos, ir al comerciante",
+        "destino": "134"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si tienes la daga que te dio Trancos, pasa al 134; de lo contrario, continúa.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "279",
+    "tipo": "decision",
+    "titulo": "El pasillo del segundo piso",
+    "tiempo": 30,
+    "texto": "Subes la mitad de las escaleras, pisando cuidadosamente por encima y alrededor de los agujeros abiertos. Doblas el recodo de la escalera y no ves a nadie. En el segundo piso, haces una pausa en el amplio pasillo abierto al cielo y ves cuatro puertas de roble que parecen cerradas. Desde detrás de la puerta más cercana, la que está en la parte superior de la escalera, oyes el estruendo y el golpe sordo de una mesa volcada y la rotura de cristales.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Investigar la habitación",
+        "destino": "130"
+      },
+      {
+        "texto": "Abandonar el castillo y continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si investigas la habitación, pasa al 130; de lo contrario, abandona el castillo y continúa.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "280",
+    "tipo": "efecto",
+    "titulo": "Cruzar el río exhausto",
+    "tiempo": 30,
+    "texto": "Estás exhausto, débil y mojado. Te encuentras en el lado opuesto del río desde donde empezaste, un espacio más aguas abajo. Has perdido todas tus armas y armaduras, si las tenías, excepto tu daga, pero aún conservas el resto de tu equipo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Has perdido todas tus armas y armaduras, excepto la daga. Dirígete al texto correspondiente a tu nuevo espacio en el mapa.",
+    "recompensa": {
+      "exp": 3
+    }
+  },
+  {
+    "id": "281",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Tom descubre el robo",
+    "tiempo": 180,
+    "texto": "En silencio, Tom Bombadil entra en la habitación justo cuando arrebatas un objeto. «¡Esta no es forma de comportarse, joven necio!», grita Tom, furioso. Escuchas un chasquido como una ramita grande y seca que se rompe bajo los pies y pierdes el conocimiento. Te despiertas rodeado por un sombrío y profundo bosque, bañado por una densa neblina. Estás en el espacio 10G.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "284",
+    "tipo": "tirada",
+    "titulo": "Liberarse del Viejo Sauce",
+    "tiempo": 60,
+    "texto": "Te despiertas sobresaltado y luchas por liberarte de la raíz del sauce que te estrangula. Te las arreglas para escapar de su mortal agarre, aunque te duele mucho la garganta. Lanzas un último puñetazo de pura rabia contra el sauce antes de apresurarte.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y aumenta tu Daño Sufrido en esa cantidad. Sigue adelante.",
+    "recompensa": {
+      "exp": 3
+    }
+  },
+  {
+    "id": "285",
+    "tipo": "decision",
+    "titulo": "El Jinete Negro en el Puente",
+    "tiempo": 15,
+    "texto": "Apoyado sobre las manos y las rodillas, te diriges al Puente y comienzas a cruzar, manteniéndote cerca de un borde. Has recorrido solo quince metros cuando un jinete vestido de negro corre hacia ti desde el otro lado del puente y se detiene delante de ti, con su gran corcel negro erigiéndose ante ti. Te agazapas y luego te levantas como un resorte, listo para la acción.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra el Jinete",
+        "destino": "295"
+      },
+      {
+        "texto": "Hablar con el Jinete",
+        "destino": "267"
+      },
+      {
+        "texto": "Intentar escapar saltando al río",
+        "destino": "tirada_285"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si luchas contra el jinete, pasa al 295; si hablas con él, pasa al 267; si intentas escapar saltando al río, tira dos dados y añade tu bonificación General: con 2-8 debes luchar y pasar al 295; con 9-12 logras saltar al río y pasas al 290.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "286",
+    "tipo": "narrativo",
+    "titulo": "El botín del hombre derrotado",
+    "tiempo": 10,
+    "texto": "El hombre yace sangrando e inmóvil a tus pies. Lo registras y encuentras solo una pieza de plata y su cuchillo. Buscas en la habitación y no encuentras nada de interés excepto la lanza. Continúas tu viaje.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Recoges una pieza de plata y el cuchillo. Sigue adelante.",
+    "recompensa": {
+      "exp": 15
+    }
+  },
+  {
+    "id": "287",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Tom Bombadil recupera lo robado",
+    "tiempo": 60,
+    "texto": "Tus piernas se cansan; tus ojos se llenan de lágrimas de culpa. ¡Le has robado a Tom Bombadil! Tropiezas y caes, lastimándote la rodilla. Cuando miras hacia arriba, ahí está Tom Bombadil, con las manos en jarra sobre sus caderas. «¡Qué joven más tonto eres!», dice fríamente. «Tendré lo que es mío». Devuelves lo que robaste sin pensar siquiera en pelear o desafiarlo. «Será mejor que aprendas cómo tratar a tus amigos», dice Tom, «o no tendrás ninguno». Estás perdido y solo. Estás en el espacio 10G.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Devuelves lo que robaste. Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "288",
+    "tipo": "decision",
+    "titulo": "Gildor exige que devuelvas la espada",
+    "tiempo": 15,
+    "texto": "Corres por el bosque, la oscuridad se intensifica a tu alrededor. La espada se vuelve pesada en tu mano, tan pesada que necesitas ambas manos para portarla. Corres por el camino y te encuentras cara a cara con Gildor, un elfo muy alto y también muy enojado. «¡Devuélveme la espada, ladrón!», exige, frunciéndote el ceño.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Luchar contra Gildor",
+        "destino": "294"
+      },
+      {
+        "texto": "Huir",
+        "destino": "266"
+      },
+      {
+        "texto": "Devolver la espada a Gildor",
+        "destino": "254"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si luchas contra Gildor, pasa al 294; si huyes, pasa al 266; si le das la espada a Gildor, pasa al 254.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "289",
+    "tipo": "narrativo",
+    "titulo": "El Puente parece desierto",
+    "tiempo": 10,
+    "texto": "El antiguo puente aparenta estar tranquilo y sin vigilancia. Las profundas aguas marrones del Brandivino parecen llamarte para ser cruzadas, simple y directamente.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": ""
   }
 ]
