@@ -61,6 +61,7 @@ export function validateGameData(data) {
       destination === "movimiento_aleatorio" ||
       destination === "dialogue_trancos" ||
       destination === "dialogue_cebadilla" ||
+      /^movimiento_adyacente_\\d+[A-H]$/.test(destination) ||
       encountersById.has(destination) ||
       mapByCoord.has(destination)
     ) return;
