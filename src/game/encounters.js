@@ -2,7 +2,7 @@ import { resolveCombatRound } from "./combat.js";
 import { resolveEnemyVariant } from "./enemies.js";
 import { chooseRandomAdjacentCoordinate, coordTexto, parseCoord } from "../map/coordinates.js";
 import { logJournal } from "./journal.js";
-import { findMatchingCondition } from "./conditions.js";
+import { evaluateCondition, findMatchingCondition } from "./conditions.js";
 
 const legacySections = {
   sec_trancos: {
@@ -83,7 +83,10 @@ export function createEncounterController({
     panel.clearOptions();
 
     if (showOptions && Array.isArray(location.opciones) && location.opciones.length > 0) {
-      for (const option of location.opciones) {
+      const visibleOptions = location.opciones.filter((option) =>
+        !option.condicion || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+      );
+      for (const option of visibleOptions) {
         panel.addOption(option.texto.split("(")[0], () => {
           if (!option.destino || option.destino === "mapa") return;
           return showEncounter(option.destino);
@@ -346,7 +349,10 @@ export function createEncounterController({
     onStateChange();
   }
   function addEncounterOptions(encounter) {
-    for (const option of encounter.opciones || []) {
+    const visibleOptions = (encounter.opciones || []).filter((option) =>
+      !option.condicion || evaluateCondition(option.condicion, { state, data, completedEncounters }),
+    );
+    for (const option of visibleOptions) {
       panel.addOption(option.texto, () => {
         completeEncounter(encounter);
         if (!option.destino || option.destino === "mapa") returnToMap();
