@@ -2852,5 +2852,388 @@
     ],
     "opciones": [],
     "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es de 2-6, pasa al 230; si es de 7-12, pasa al 453."
+  },
+  {
+    "id": "248",
+    "tipo": "decision",
+    "titulo": "Ruinas de la casa señorial",
+    "tiempo": 30,
+    "texto": "Entras en las ruinas de una antigua casa señorial. Las sombras parecen seguirte. Encuentras los restos de una fogata sobre el viejo piso de mármol y restos de alimentos que han sido desechados. ¿A quién puede pertenecer este improvisado campamento? ¿Será amigo o enemigo?",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Explorar más las ruinas",
+        "destino": "250"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si exploras más las ruinas, pasa al 250; de lo contrario, sigue adelante."
+  },
+  {
+    "id": "249",
+    "tipo": "tirada",
+    "titulo": "El orco del saco",
+    "tiempo": 10,
+    "texto": "Llegas a un claro en el bosque y te detienes para espiar a un orco que va arrastrando un pesado saco de tela detrás de él. Parece estar solo y no se ha percatado de tu llegada.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "197",
+        "mensaje": "El orco se da cuenta de tu presencia y debes luchar."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "206",
+        "mensaje": "El orco no se ha percatado de que lo vigilas."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es de 2-7, el orco está al tanto de tu presencia; si es de 8-12, no es consciente de que lo vigilas. Realiza una acción: luchar contra el Orco, pasa al 197; burlarlo, pasa al 206."
+  },
+  {
+    "id": "250",
+    "tipo": "narrativo",
+    "titulo": "El mendigo de las ruinas",
+    "tiempo": 10,
+    "texto": "Un crujido por el pasillo principal te conduce con cautela hacia la cocina, ahora cubierta de polvo. Un movimiento llama tu atención; empuñas tu daga contra lo que ahora parece ser un mendigo en harapos acurrucado en la oscuridad al lado del viejo horno. Él balbucea sobre el destino y la oscuridad y las tormentas de fuego que se avecinan. Sintiendo lástima por el hombre, le das la comida de que dispones y sigues adelante.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Le das al mendigo toda la comida de que dispones y sigues adelante."
+  },
+  {
+    "id": "251",
+    "tipo": "decision",
+    "titulo": "El botín de las ruinas",
+    "tiempo": 10,
+    "texto": "Encuentras una espada, un garrote, joyas por valor de 5 piezas de plata y un estropeado mapa manchado con tinta roja —¿o es sangre?— dibujado sobre un pedazo de tela sucia.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      },
+      {
+        "texto": "Examinar el mapa",
+        "destino": "185"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si continúas tu viaje, sigue adelante; si examinas el mapa más de cerca, pasa al 185."
+  },
+  {
+    "id": "252",
+    "tipo": "narrativo",
+    "titulo": "Llegada a Hobbiton",
+    "tiempo": 15,
+    "texto": "«BIENVENIDO A HOBBITON», puede leerse en el cartel que hay a la entrada del pueblo, y nunca antes habías leído palabras más felices en tu vida. Preguntas por el Shirriff o su ayudante a varios hobbits que encuentras a la entrada del poblado. Al oírte que andas buscando al Shirriff, un Hobbit de aspecto próspero te evalúa fijamente de pies a cabeza antes de invitarte a unirte a él en una taberna.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Pasa al 274.",
+    "recompensa": {
+      "exp": 2
+    },
+    "destino": "274"
+  },
+  {
+    "id": "253",
+    "tipo": "tirada_encadenada",
+    "titulo": "Despertar tras el ataque del oso",
+    "tiempo": 134,
+    "texto": "Te despiertas sangrando y aturdido, con tus pertenencias esparcidas por el suelo. Te esfuerzas por ponerte en pie y recoger tus cosas.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados: con 2-4 recuperas dos comidas, tu bolsa y la daga; con 5-8 recuperas tres comidas, tu bolsa, la daga y otra arma; con 9-12 recuperas todas tus pertenencias. Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 4
+    }
+  },
+  {
+    "id": "254",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Disculpas a Gildor",
+    "tiempo": 10,
+    "texto": "Le entregas la espada a Gildor con una mano temblorosa y le pides perdón. «Es tan hermosa», dices, como para perdonar tu crimen. «Perdí el juicio». Gildor no dice nada para aliviar tu culpa, asintiendo en una dirección. Empiezas a andar y de repente te giras para pedirle perdón otra vez, pero él y los Elfos se han ido.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "255",
+    "tipo": "tirada",
+    "titulo": "Resistir el sueño antinatural",
+    "tiempo": 30,
+    "texto": "Luchas para liberarte del sueño antinatural.",
+    "habilidad": "Magia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 7,
+        "destino": "308",
+        "mensaje": "No consigues liberarte del sueño."
+      },
+      {
+        "min": 8,
+        "max": 99,
+        "destino": "284",
+        "mensaje": "Consigues liberarte del sueño antinatural."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y agrega tu bonificación Mágica: si es menos de 8, pasa al 308; si es 8 o más, pasa al 284."
+  },
+  {
+    "id": "256",
+    "tipo": "narrativo",
+    "titulo": "Escapar de la vista del Jinete",
+    "tiempo": 30,
+    "texto": "Te arrastras sobre las manos y las rodillas a través de la alta hierba hasta escapar de la visión —y esperanzado, de su olfato también— del jinete. Luego te pones de pie y decides qué hacer a continuación.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Sigue adelante.",
+    "recompensa": {
+      "exp": 2
+    }
+  },
+  {
+    "id": "257",
+    "tipo": "narrativo",
+    "titulo": "Derrotar al Nazgûl junto al agua",
+    "tiempo": 10,
+    "texto": "Peleas al borde de la corriente de agua. El Jinete resbala y cae, desapareciendo bajo la superficie del agua. Enrojecido de orgullo, te revisas las heridas y no encuentras nada demasiado serio. ¡Has derrotado a un Nazgûl! (Aunque sea momentáneamente).",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Sigue adelante.",
+    "recompensa": {
+      "exp": 90
+    }
+  },
+  {
+    "id": "258",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Gildor descubre el robo de la espada",
+    "tiempo": 5,
+    "texto": "Agarras la empuñadura de la espada y te das la vuelta para alejarte cuando una firme y delgada mano sobre tu hombro te hace girar sobre ti mismo. Es Gildor, enojado e imponente sobre ti. «¡Ladrón! ¡Suelta esa espada y vete! ¡Nunca acudas a un Elfo en busca de ayuda otra vez!» Gildor te quita la espada y te empuja hacia el bosque, donde deambulas perdido y solo.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Gildor te quita la espada. Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "259",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Despertar herido bajo el sol",
+    "tiempo": 90,
+    "texto": "Te despiertas asándote al sol, con un dolor hueco en el cráneo y sientes la sangre que sale de la herida en tu costado. Te detienes el flujo con un trozo de tela de tu camisa. Mareado, te tambaleas, confundido y débil.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 5
+    }
+  },
+  {
+    "id": "260",
+    "tipo": "combate",
+    "titulo": "El ermitaño se defiende",
+    "tiempo": 5,
+    "texto": "El ermitaño levanta una mano para advertirte, sus ojos brillan. «¡No toleraré ningún ataque, joven loco!», grita.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": {
+      "enemigo_id": "ermitaño",
+      "victoria": "138",
+      "derrota": "118"
+    },
+    "tienda": null,
+    "instrucciones_originales": "Ermitaño: PACC 3, PD 0, PR 32. Si ganas la pelea, pasa al 138; si pierdes, pasa al 118."
+  },
+  {
+    "id": "261",
+    "tipo": "tirada",
+    "titulo": "Robar la espada del Elfo",
+    "tiempo": 5,
+    "texto": "Te acercas sigilosamente al Elfo más cercano, que está de espaldas, mientras alcanzas su resplandeciente espada.",
+    "habilidad": "Pericia",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 10,
+        "destino": "258",
+        "mensaje": "El Elfo te descubre robando la espada."
+      },
+      {
+        "min": 11,
+        "max": 99,
+        "destino": "315",
+        "mensaje": "Consigues hacerte con la espada."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Pericia: si es menor de 11, pasa al 258; si obtienes 11 o más, pasa al 315."
+  },
+  {
+    "id": "262",
+    "tipo": "tirada",
+    "titulo": "Gamyi escucha tu historia",
+    "tiempo": 15,
+    "texto": "«Ahora que estamos solos, ¿cuál es ese gran secreto que mis amigos no pueden escuchar?», pregunta Gamyi, encendiendo su pipa. Le cuentas todo sobre tu largo y arduo viaje, de la llegada de los Jinetes Negros a la Comarca y del grave peligro que representan. Gamyi asiente solemnemente durante tu discurso, pero no estás seguro de que él te crea.",
+    "habilidad": "Percepcion",
+    "rangos": [
+      {
+        "min": 2,
+        "max": 3,
+        "destino": "306",
+        "mensaje": "Gamyi no termina de creerse tu historia."
+      },
+      {
+        "min": 4,
+        "max": 99,
+        "destino": "293",
+        "mensaje": "Gamyi parece creer lo que le cuentas."
+      }
+    ],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Tira dos dados y añade tu bonificación de Percepción: si es menos de 4, pasa al 306; si es 4 o más, pasa al 293."
+  },
+  {
+    "id": "263",
+    "tipo": "narrativo",
+    "titulo": "La hospitalidad de Gildor",
+    "tiempo": 60,
+    "texto": "Después de otra canción que te relaja y te adormece, un Elfo te pide que te unas a ellos para comer. Bajo las ramas de los altos árboles, entras en el improvisado comedor al aire libre y te unes a la pequeña fiesta de los Elfos, que disfrutan de la comida y la bebida. Te sirven un pan ligero y nutritivo, bayas que te vigorizan y una copa llena de un líquido frío y dorado. Descansas brevemente y te agitas al poco tiempo, sorprendido de encontrar a Gildor parado sobre ti. «Incluso los apacibles animales de estos bosques han despertado su inquietud por el mal que nos rodea. Ven, debes partir de inmediato», dice, guiándote hacia el camino.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Gildor reduce tu Daño Sufrido a 0 y cura cualquier enfermedad o lesión especial. Te entrega 5 comidas (lembas) y, si no tienes arma, también te da una daga. Estás en el espacio 22G. Si sigues a Gildor, pasa al 452.",
+    "recompensa": {
+      "exp": 1
+    },
+    "destino": "452"
+  },
+  {
+    "id": "266",
+    "tipo": "movimiento_aleatorio",
+    "titulo": "Los Elfos te expulsan del grupo",
+    "tiempo": 5,
+    "texto": "Logras dar solo dos pasos antes de que un Elfo te detenga, abofeteándote y agarrando la espada en un solo movimiento. Los Elfos se congregan a tu alrededor para obligarte a adentrarte en el bosque.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Avanza en una dirección aleatoria.",
+    "recompensa": {
+      "exp": 1
+    }
+  },
+  {
+    "id": "270",
+    "tipo": "decision",
+    "titulo": "Acercarse al conductor del carro",
+    "tiempo": 10,
+    "texto": "Con cautela, avanzas por la colina hacia el carro de lento movimiento. El conductor parece ser un viejo granjero; su carro está lleno de heno.",
+    "habilidad": null,
+    "rangos": [],
+    "opciones": [
+      {
+        "texto": "Acercarte sigilosamente al conductor",
+        "destino": "131"
+      },
+      {
+        "texto": "Saludar al hombre",
+        "destino": "187"
+      },
+      {
+        "texto": "Continuar",
+        "destino": "mapa"
+      }
+    ],
+    "efectos": null,
+    "combate": null,
+    "tienda": null,
+    "instrucciones_originales": "Si te acercas sigilosamente al conductor del carro, pasa al 131; si saludas al hombre, pasa al 187; de lo contrario, sigue adelante."
   }
 ]
