@@ -109,7 +109,7 @@ export function createStoryPanel(state, characterSheet) {
       : [{ id: "continue", label: "Continuar" }];
     const selected = await showModal({
       title: title.textContent,
-      body: narrative.textContent,
+      body: [narrative.textContent, combatLog.textContent].filter(Boolean).join("\n\n"),
       icon,
       choices,
     });
