@@ -385,18 +385,21 @@ test("random travel directions include only adjacent hexes inside map boundaries
   assert(fromCenter.includes(selected));
 });
 
-test("5H defines its chained automatic entry roll in map data", async () => {
+test("5H references a chained automatic entry encounter with unified results", async () => {
   const data = await loadRepositoryGameData();
-  const location = data.map.find((entry) => entry.coord === "5H");
-  assert.equal(location.evento_entrada.tipo, "tirada_encadenada");
-  assert.deepEqual(location.evento_entrada.tirada_inicial.rangos, [
-    { min: 2, max: 4, destino: "304" },
-    { min: 5, max: 12, siguiente: "segunda_tirada" },
+  const location = data.map.find(entry => entry.coord === "5H");
+  const encounter = data.encounters.find(entry => entry.id === "5H");
+  assert.equal(location.encuentro_entrada, "5H");
+  assert.equal(Object.hasOwn(location, "evento_entrada"), false);
+  assert.equal(encounter.tipo, "tirada_encadenada");
+  assert.deepEqual(encounter.tirada_inicial.rangos, [
+    { min: 2, max: 4, resultado: { tipo: "ir_a_seccion", seccion: "304" } },
+    { min: 5, max: 12, resultado: { tipo: "ejecutar_tirada", tirada: "segunda_tirada" } },
   ]);
-  assert.equal(location.evento_entrada.segunda_tirada.habilidad, "General");
-  assert.deepEqual(location.evento_entrada.segunda_tirada.rangos, [
-    { min: 2, max: 7, efecto: "movimiento_aleatorio" },
-    { min: 8, max: 99, efecto: "continuar" },
+  assert.equal(encounter.segunda_tirada.habilidad, "General");
+  assert.deepEqual(encounter.segunda_tirada.rangos, [
+    { min: 2, max: 7, resultado: { tipo: "movimiento_aleatorio" } },
+    { min: 8, max: 99, resultado: { tipo: "continuar" } },
   ]);
 });
 
@@ -435,6 +438,23 @@ test("5H resolves chained automatic rolls and random movement only on entry", as
   // Re-rendering the same location must not execute the entry event again.
   controller.renderLocation("5H");
   assert.equal(randomMoves.length, 1);
+});
+
+test("automatic entry roll can route directly to its numbered section", async () => {
+  const rawData = await loadRepositoryGameData();
+  const { indexes } = validateGameData(rawData);
+  const state = createGameState();
+  const panel = createPanelSpy();
+  const controller = createEncounterController({
+    state,
+    panel,
+    data: { ...rawData, ...indexes },
+    random: () => 0,
+    onAdvanceTime() {},
+  });
+
+  await controller.enterLocation("5H");
+  assert.equal(panel.title, "Sección 304 no disponible");
 });
 
 test("automatic entry roll can route directly to its numbered section", async () => {
