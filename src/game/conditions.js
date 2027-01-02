@@ -9,6 +9,12 @@ const STATE_FIELDS = new Set([
   "row",
 ]);
 
+const normalizeItemName = (value) => String(value || "")
+  .normalize("NFD")
+  .replace(/[\\u0300-\\u036f]/g, "")
+  .toLowerCase()
+  .replace(/[^a-z0-9]/g, "");
+
 const OPERATORS = {
   igual: (left, right) => left === right,
   distinto: (left, right) => left !== right,
@@ -37,8 +43,9 @@ export function evaluateCondition(condition, { state, data, completedEncounters 
         (item) => item.id === condition.objeto_id && (item.cantidad ?? 1) >= minimum,
       );
       const itemName = data.itemsById?.get(condition.objeto_id)?.nombre;
+      const expectedName = normalizeItemName(itemName);
       const equipped = Object.values(state.equipado || {}).some(
-        (item) => item === condition.objeto_id || (itemName && item === itemName),
+        (item) => item === condition.objeto_id || (expectedName && normalizeItemName(item) === expectedName),
       );
       if (condition.ubicacion === "equipado") return equipped;
       if (condition.ubicacion === "cualquiera") return inBag || equipped;
