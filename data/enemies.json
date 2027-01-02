@@ -258,5 +258,105 @@
     "pr": 45,
     "exp": 0,
     "variantes_2d6": []
+  },
+  {
+    "id": "hombre_173_1",
+    "nombre": "Hombre #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 0,
+    "pr": 29,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "hombre_173_2",
+    "nombre": "Hombre #2",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 27,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "monje_217",
+    "nombre": "Monje",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 1,
+    "pr": 31,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_1",
+    "nombre": "Orco #1",
+    "tipo": "fijo",
+    "pacc": 2,
+    "pd": 1,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_2",
+    "nombre": "Orco #2",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": 1,
+    "pr": 25,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_3",
+    "nombre": "Orco #3",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 19,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "orco_245_4",
+    "nombre": "Orco #4",
+    "tipo": "fijo",
+    "pacc": 0,
+    "pd": -1,
+    "pr": 20,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "ermitaño",
+    "nombre": "Ermitaño",
+    "tipo": "fijo",
+    "pacc": 3,
+    "pd": 0,
+    "pr": 32,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "salteador_272_1",
+    "nombre": "Salteador #1",
+    "tipo": "fijo",
+    "pacc": 1,
+    "pd": -1,
+    "pr": 28,
+    "exp": 0,
+    "variantes_2d6": []
+  },
+  {
+    "id": "salteador_272_2",
+    "nombre": "Salteador #2",
+    "tipo": "fijo",
+    "pacc": 0,
+    "pd": 0,
+    "pr": 24,
+    "exp": 0,
+    "variantes_2d6": []
   }
 ]
